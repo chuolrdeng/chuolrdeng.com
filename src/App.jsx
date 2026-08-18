@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from 'react'
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import {
   bioContent,
   cvSummary,
@@ -13,6 +14,7 @@ import {
   organizationEntries,
 } from './data'
 import { FaGithub, FaLinkedinIn, FaInstagram, FaEnvelope } from 'react-icons/fa'
+import { BankeromPage, BankeromLearnPage, BankeromServicesPage } from './Bankerom'
 import './App.css'
 
 const footerIconMap = {
@@ -25,6 +27,7 @@ const footerIconMap = {
 const navLinks = [
   { label: 'CV', path: '/cv' },
   { label: 'Projects', path: '/projects' },
+  { label: 'Bankerom', path: '/bankerom', emphasis: true },
   { label: 'About', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ]
@@ -41,8 +44,8 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   return (
     <header className="header">
-      <Link to="/" className="header-name" aria-label="Chuol Ruei Deng – Home">
-        Chuol Ruei Deng
+      <Link to="/" className="header-logo-link" aria-label="Chuol Ruei Deng – Home">
+        <img src="/chuol-logo-full.png" alt="Chuol Ruei Deng" className="header-logo" />
       </Link>
       <button
         type="button"
@@ -65,7 +68,10 @@ function Header() {
           <NavLink
             key={link.path}
             to={link.path}
-            className={({ isActive }) => `header-link ${isActive ? 'active' : ''}`}
+            end={!link.emphasis}
+            className={({ isActive }) =>
+              `header-link${link.emphasis ? ' header-link-emphasis' : ''}${isActive ? ' active' : ''}`
+            }
             onClick={() => setMenuOpen(false)}
           >
             {link.label}
@@ -138,40 +144,41 @@ function renderWithHighlights(text) {
   const escaped = highlightWords.map(h => h.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
   const regex = new RegExp(`(${escaped.join('|')})`)
   const parts = text.split(regex)
-  return parts.map((part, i) =>
-    highlightWords.includes(part)
-      ? <span key={i} className="highlight-word">{part}</span>
-      : part
-  )
+  return parts.map((part, i) => {
+    if (highlightWords.includes(part)) {
+      const nextPart = parts[i + 1]
+      const needsSpace = nextPart && nextPart.length > 0 && !nextPart.match(/^[\s,.\-;:'"\)]/)
+      return <span key={i} className="highlight-word active">{part}{needsSpace ? ' ' : ''}</span>
+    }
+    return part
+  })
 }
 
 function SectionCard({ image, imageAlt, children, index }) {
-  const viewportOpts = { once: true, margin: '-60px' }
-  const slideX = index % 2 === 0 ? -40 : 40
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: '-60px' })
 
   return (
     <motion.div
+      ref={ref}
       className="info-card"
-      initial={{ opacity: 0, x: slideX, y: 20 }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={viewportOpts}
-      transition={{ duration: 0.65, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.15, ease: [0.22, 1, 0.36, 1] }}
     >
       <motion.div
         className="info-card-image"
-        initial={{ opacity: 0, scale: 0.85, rotate: index % 2 === 0 ? -3 : 3 }}
-        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-        viewport={viewportOpts}
-        transition={{ duration: 0.55, delay: index * 0.12 + 0.15, ease: 'easeOut' }}
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={isInView ? { opacity: 1, scale: 1 } : {}}
+        transition={{ duration: 0.5, delay: index * 0.15 + 0.2 }}
       >
         <img src={image} alt={imageAlt} />
       </motion.div>
       <motion.div
         className="info-card-content"
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={viewportOpts}
-        transition={{ duration: 0.5, delay: index * 0.12 + 0.25 }}
+        initial={{ opacity: 0, x: 30 }}
+        animate={isInView ? { opacity: 1, x: 0 } : {}}
+        transition={{ duration: 0.5, delay: index * 0.15 + 0.3 }}
       >
         {children}
       </motion.div>
@@ -181,8 +188,50 @@ function SectionCard({ image, imageAlt, children, index }) {
 
 function LandingPage() {
   usePageTitle('')
+  const location = useLocation()
   const heroRef = useRef(null)
   const heroInView = useInView(heroRef, { once: true, margin: '-80px' })
+  const photoContainerRef = useRef(null)
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [glare, setGlare] = useState({ x: 0, y: 0 })
+  const [isTouchDevice, setIsTouchDevice] = useState(false)
+
+  useEffect(() => {
+    const checkTouchDevice = () => {
+      setIsTouchDevice(window.matchMedia('(hover: none)').matches)
+    }
+    checkTouchDevice()
+    window.addEventListener('resize', checkTouchDevice)
+    return () => window.removeEventListener('resize', checkTouchDevice)
+  }, [])
+
+  const handlePhotoMouseMove = (e) => {
+    if (isTouchDevice || !photoContainerRef.current) return
+
+    const rect = photoContainerRef.current.getBoundingClientRect()
+    const x = e.clientX - rect.left
+    const y = e.clientY - rect.top
+
+    const centerX = rect.width / 2
+    const centerY = rect.height / 2
+
+    const rotateX = ((y - centerY) / centerY) * 7
+    const rotateY = ((centerX - x) / centerX) * 7
+
+    setTilt({ x: rotateX, y: rotateY })
+    setGlare({ x: (x / rect.width) * 100, y: (y / rect.height) * 100 })
+  }
+
+  const handlePhotoMouseLeave = () => {
+    setTilt({ x: 0, y: 0 })
+    setGlare({ x: 0, y: 0 })
+  }
+
+  useEffect(() => {
+    if (location.hash !== '#organizations') return
+    const el = document.getElementById('organizations')
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+  }, [location.hash])
 
   const typewriterLines = ["Hi, I'm Chuol.", 'Researcher, builder, and first-generation dreamer.']
   const { displayed, done, currentLine } = useTypewriter(typewriterLines, 55, 500)
@@ -200,26 +249,15 @@ function LandingPage() {
     if (!typingDone) return
     const words = document.querySelectorAll('.highlight-word')
     const totalWords = words.length
-    const timers = []
-    words.forEach((word, index) => {
-      const t1 = setTimeout(() => {
-        word.classList.add('active')
-        if (progressRef.current) {
-          const progress = ((index + 1) / totalWords) * 100
-          progressRef.current.style.width = `${progress}%`
-        }
-        const t2 = setTimeout(() => {
-          word.classList.remove('active')
-          word.classList.add('visited')
-        }, 2000)
-        timers.push(t2)
-      }, 800 + index * 2800)
-      timers.push(t1)
-    })
-    return () => timers.forEach(t => clearTimeout(t))
+    if (progressRef.current && totalWords > 0) {
+      progressRef.current.style.width = '100%'
+    }
   }, [typingDone])
 
-  const sectionViewport = { once: true, margin: '-80px' }
+  const eduRef = useRef(null)
+  const eduInView = useInView(eduRef, { once: true, margin: '-80px' })
+  const orgRef = useRef(null)
+  const orgInView = useInView(orgRef, { once: true, margin: '-80px' })
 
   return (
     <>
@@ -237,11 +275,32 @@ function LandingPage() {
             animate={heroInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
           >
-            <img
-              src="/photo.png"
-              alt="Chuol Ruei Deng"
-              className="landing-image"
-            />
+            <div
+              ref={photoContainerRef}
+              className="photo-perspective-container"
+              onMouseMove={handlePhotoMouseMove}
+              onMouseLeave={handlePhotoMouseLeave}
+              style={{
+                perspective: '1200px',
+              }}
+            >
+              <div
+                className="photo-tilt-wrapper"
+                style={{
+                  transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                  transition: tilt.x === 0 && tilt.y === 0 ? 'transform 0.15s ease-out' : 'none',
+                }}
+              >
+                <img
+                  src="/photo.png"
+                  alt="Chuol Ruei Deng"
+                  className="landing-image"
+                  style={{
+                    backgroundImage: !isTouchDevice ? `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.4), transparent 45%)` : 'none',
+                  }}
+                />
+              </div>
+            </div>
           </motion.div>
           <motion.div
             className="landing-bio"
@@ -277,30 +336,15 @@ function LandingPage() {
         </div>
       </motion.section>
 
-      <section className="landing-sections">
+      <section className="landing-sections" ref={eduRef}>
         <motion.div
           className="landing-section-header"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={sectionViewport}
-          transition={{ duration: 0.4 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={eduInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
         >
-          <motion.h2
-            className="landing-section-title"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={sectionViewport}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Education
-          </motion.h2>
-          <motion.div
-            className="landing-section-line"
-            initial={{ scaleX: 0, originX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={sectionViewport}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          />
+          <h2 className="landing-section-title">Education</h2>
+          <div className="landing-section-line" />
         </motion.div>
         <div className="info-cards">
           {educationEntries.map((edu, i) => (
@@ -313,38 +357,19 @@ function LandingPage() {
               {edu.programs && (
                 <div className="info-card-programs">
                   {edu.programs.map((prog, j) => (
-                    <motion.div
-                      key={j}
-                      className={`program-item ${!prog.image ? 'no-image' : ''}`}
-                      initial={{ opacity: 0, x: j % 2 === 0 ? -30 : 30, y: 12 }}
-                      whileInView={{ opacity: 1, x: 0, y: 0 }}
-                      viewport={{ once: true, margin: '-40px' }}
-                      transition={{ duration: 0.5, delay: j * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    >
+                    <div key={j} className={`program-item ${!prog.image ? 'no-image' : ''}`}>
                       {prog.image && (
-                        <motion.div
-                          className="program-image"
-                          initial={{ opacity: 0, scale: 0.8, rotate: -4 }}
-                          whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-                          viewport={{ once: true, margin: '-40px' }}
-                          transition={{ duration: 0.45, delay: j * 0.12 + 0.15, ease: 'easeOut' }}
-                        >
+                        <div className="program-image">
                           <img src={prog.image} alt={prog.school} />
-                        </motion.div>
+                        </div>
                       )}
-                      <motion.div
-                        className="program-content"
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true, margin: '-40px' }}
-                        transition={{ duration: 0.4, delay: j * 0.12 + 0.2 }}
-                      >
+                      <div className="program-content">
                         <span className="program-tag">{prog.years}</span>
                         <p className="program-field">{prog.field}</p>
                         <p className="program-school">{prog.school}</p>
                         <p className="program-desc">{prog.desc}</p>
-                      </motion.div>
-                    </motion.div>
+                      </div>
+                    </div>
                   ))}
                 </div>
               )}
@@ -353,30 +378,15 @@ function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-sections">
+      <section className="landing-sections" ref={orgRef} id="organizations">
         <motion.div
           className="landing-section-header"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={sectionViewport}
-          transition={{ duration: 0.4 }}
+          initial={{ opacity: 0, y: 30 }}
+          animate={orgInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
         >
-          <motion.h2
-            className="landing-section-title"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={sectionViewport}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            Organizations
-          </motion.h2>
-          <motion.div
-            className="landing-section-line"
-            initial={{ scaleX: 0, originX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={sectionViewport}
-            transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          />
+          <h2 className="landing-section-title">Organizations</h2>
+          <div className="landing-section-line" />
         </motion.div>
         <div className="info-cards">
           {organizationEntries.map((org, i) => (
@@ -496,13 +506,57 @@ function StatNumber({ target, suffix = '', prefix = '', duration = 2000, inView 
 
 const cvWorkExperience = [
   {
+    company: 'Civic Access OS (Claro)',
+    location: 'Berkeley, CA, USA',
+    title: 'Co-Founder & Developer',
+    dates: 'Sept 2026 – Present',
+    bullets: [
+      'Built a mobile-first platform matching seniors to government benefits using Next.js, Supabase, Prisma, and the Claude API',
+      'Developed eligibility-matching logic through a Democracy^Tech course affiliated with SCET, winning first place at Demo Day and advancing to the Collider Cup',
+    ],
+    tags: ['Next.js', 'Supabase', 'Prisma', 'Claude API'],
+  },
+  {
+    company: 'Navajo Technical University',
+    location: 'Crownpoint, NM, USA',
+    title: 'Course Developer, AI and Indigenous Innovations',
+    dates: 'Jun 2026 – Jul 2026',
+    bullets: [
+      'Developed a complete 16-week AI and Indigenous Innovations curriculum in partnership with UC Berkeley, structured around the Diné Philosophy of Education and designed for student capstone projects grounded in Indigenous innovation',
+      'Facilitated a Socratic seminar series as student facilitator, producing pre-reading reflections and materials on AI and Indigenous communities',
+    ],
+    tags: ['Curriculum Design', 'Indigenous Education', 'AI Ethics'],
+  },
+  {
+    company: 'Naath AI',
+    location: 'Berkeley, CA, USA',
+    title: 'AI and Software Engineer',
+    dates: 'Mar 2026 – Present',
+    bullets: [
+      'Built a low-resource NLP pipeline for Thok Nath, assembling 183,000+ aligned sentence pairs through automated web scraping',
+      'Developed thoknath.org, a full-stack learning platform with student authentication, an admin dashboard, and an AI tutor',
+    ],
+    tags: ['Python', 'NLP', 'Next.js', 'Supabase'],
+  },
+  {
+    company: 'Jow Calendar',
+    location: 'Berkeley, CA, USA',
+    title: 'AI Engineer',
+    dates: 'Feb 2026 – Present',
+    bullets: [
+      'Architected a full-stack AI calendar app from zero to closed beta using Next.js, Supabase, and the Claude API',
+      'Designed booking logic from individual availability checks to group scheduling, using Supabase Realtime and syncToken-based incremental sync to cut server load and latency',
+    ],
+    tags: ['Next.js', 'Supabase', 'Claude API', 'Realtime'],
+  },
+  {
     company: 'Tabiya — Open-Source',
     location: 'London, UK · Remote',
     title: 'Data Engineer',
-    dates: 'Aug 2025 — Dec 2025',
+    dates: 'Aug 2025 – Dec 2025',
     bullets: [
-      'Developed Python NLP pipelines using TF-IDF embeddings and cosine similarity to map ESCO occupations and skills.',
-      'Built a Streamlit AI dashboard to visualize labor-market skill patterns and job categorization results.',
+      'Developed Python NLP pipelines using TF-IDF embeddings and cosine similarity to map ESCO occupations and skills',
+      'Built a Streamlit AI dashboard to visualize labor-market skill patterns and job categorization results',
     ],
     tags: ['Python', 'NLP', 'TF-IDF', 'Streamlit', 'Google Sheets API'],
   },
@@ -510,32 +564,21 @@ const cvWorkExperience = [
     company: 'NYU Research Center for Technology and Economic Development',
     location: 'Abu Dhabi, UAE',
     title: 'Research Assistant',
-    dates: 'March 2024 — Aug 2024',
+    dates: 'Mar 2024 – Aug 2024',
     bullets: [
-      'Analyzed large-scale blockchain and commodity market datasets using Python to extract patterns for economic development.',
-      'Prototyped a data-driven commodity market application deployed in Ghana, enabling farmers to access analytics-backed insights.',
+      'Analyzed large-scale blockchain and commodity market datasets using Python to extract patterns for economic development',
+      'Prototyped a data-driven commodity market application deployed in Ghana, enabling farmers to access analytics-backed insights',
     ],
     tags: ['Python', 'Blockchain', 'Data Pipelines', 'Financial Modeling'],
-  },
-  {
-    company: 'Pangae Education Development',
-    location: 'New York, USA',
-    title: 'Data Analyst',
-    dates: 'June 2021 — Dec 2023',
-    bullets: [
-      'Developed predictive models in Python and R, improving educational outcomes by 20% through targeted interventions.',
-      'Presented insights to World School, securing $50K funding to support 500 underserved students in Uganda.',
-    ],
-    tags: ['Python', 'R', 'Predictive Modeling', 'Data Visualization'],
   },
   {
     company: 'Milken Institute — Milken Center for Advancing the American Dream',
     location: 'Washington D.C., USA',
     title: 'Economic Analyst Intern',
-    dates: 'June 2022 — Aug 2022',
+    dates: 'Jun 2022 – Aug 2022',
     bullets: [
-      'Synthesized data from 15+ sources to inform reports presented to 1,000+ stakeholders, increasing funding and program reach.',
-      'Conducted statistical analysis to improve community access to resources for over 300,000 individuals.',
+      'Synthesized data from 15+ sources to inform reports presented to 1,000+ stakeholders, increasing funding and program reach',
+      'Conducted statistical analysis to improve community access to resources for over 300,000 individuals',
     ],
     tags: ['Statistical Analysis', 'Data Visualization', 'Dashboards'],
   },
@@ -543,12 +586,23 @@ const cvWorkExperience = [
     company: 'Massachusetts Institute of Technology',
     location: 'Boston, USA',
     title: 'Project Coordinator, MIT Emerging Talent Program',
-    dates: 'Oct 2021 — May 2022',
+    dates: 'Oct 2021 – May 2022',
     bullets: [
-      'Trained 30+ refugee learners in programming, data analysis, and tech skills, improving job readiness by 40%.',
-      'Coordinated multi-organization programs to enhance refugee education, digital literacy, and technical skill development.',
+      'Trained 30+ refugee learners in programming, data analysis, and tech skills, improving job readiness by 40%',
+      'Coordinated multi-organization programs to enhance refugee education, digital literacy, and technical skill development',
     ],
-    tags: ['Education Technology', 'Program Coordination', 'Data Analytics'],
+    tags: ['Education Technology', 'Program Coordination'],
+  },
+  {
+    company: 'Pangae Education Development',
+    location: 'New York, USA',
+    title: 'Data Analyst',
+    dates: 'Jun 2021 – Dec 2023',
+    bullets: [
+      'Developed predictive models in Python and R, improving educational outcomes by 20% through targeted interventions',
+      'Presented insights to World School, securing $50K funding to support 500 underserved students in Uganda',
+    ],
+    tags: ['Python', 'R', 'Predictive Modeling', 'Data Visualization'],
   },
 ]
 
@@ -829,7 +883,7 @@ function CVPage() {
           animate={timelineInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5 }}
         >
-          Relevant Work Experience
+          Work Experience
         </motion.h2>
         <div className="cv-timeline-zigzag" ref={timelineLineRef}>
           <div className="cv-timeline-zigzag-line" style={{ transform: `scaleY(${timelineProgress})` }} />
@@ -1019,7 +1073,7 @@ const startupsProjects = [
     title: 'Naath Book Store',
     type: 'Platform',
     tags: ['Next.js', 'Flask', 'PostgreSQL', 'Stripe', 'Paystack'],
-    description: 'A community-driven online marketplace for Nuer literature and cultural content. Built and designed to put earning power directly in the hands of the authors and creators.',
+    description: 'A community-driven online marketplace for Nuer literature and cultural content. Built with a 70/30 revenue split designed to put earning power directly in the hands of Nuer authors and creators.',
   },
   {
     title: 'Thok Nath E-Learning',
@@ -1311,6 +1365,9 @@ function AnimatedRoutes() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/cv" element={<CVPage />} />
       <Route path="/projects" element={<ProjectsPage />} />
+      <Route path="/bankerom" element={<BankeromPage />} />
+      <Route path="/bankerom/learn" element={<BankeromLearnPage />} />
+      <Route path="/bankerom/services" element={<BankeromServicesPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
     </Routes>
@@ -1326,6 +1383,7 @@ export default function App() {
         <AnimatedRoutes />
       </div>
       <Footer />
+      <Analytics />
     </div>
   )
 }
