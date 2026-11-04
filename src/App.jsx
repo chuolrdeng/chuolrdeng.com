@@ -977,6 +977,14 @@ const startupsProjects = [
     description: 'An NLP pipeline and 1.5M+ sentence-pair Nuer–English corpus for a RAG-based Thok Nath language model. One of the first machine learning efforts targeting this critically under-resourced language spoken by millions across South Sudan and Ethiopia.',
   },
   {
+    title: 'Jow Nath',
+    type: 'Music Platform',
+    tags: ['Music', 'East Africa', 'Next.js'],
+    description: 'A music platform for listeners in East Africa. Shipped end to end at jownath.com, with 500 signups in the first week and 250 active listeners.',
+    link: 'https://jownath.com',
+    external: true,
+  },
+  {
     title: 'Naath Book Store',
     type: 'Platform',
     tags: ['Next.js', 'Flask', 'PostgreSQL', 'Stripe', 'Paystack'],
