@@ -1,20 +1,33 @@
 import { useRef, useState, useEffect } from 'react'
-import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, NavLink, useLocation, useSearchParams } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { Analytics } from '@vercel/analytics/react'
 import {
   bioContent,
-  cvSummary,
-  cvEntries,
   cvPdfUrl,
+  cvEducationEntries,
   researchPaper,
   projects,
   footerSocials,
   educationEntries,
   organizationEntries,
+  aboutBackground,
+  aboutCoverage,
 } from './data'
+import { bankeromContactInterests } from './bankeromData'
 import { FaGithub, FaLinkedinIn, FaInstagram, FaEnvelope } from 'react-icons/fa'
 import { BankeromPage, BankeromLearnPage, BankeromServicesPage } from './Bankerom'
+import {
+  cvExperienceGroups,
+  cvSkillGroups,
+  cvRoleCount,
+  cvAwards,
+  cvLanguages,
+  cvLeadership,
+  cvSummaryParagraphs,
+  cvThesisAbstractLines,
+  cvWebBulletLimit,
+} from './cvData'
 import './App.css'
 
 const footerIconMap = {
@@ -119,7 +132,7 @@ const highlightWords = [
   'Master of Development Engineering',
   'human-centered technology',
   'economic self-sufficiency',
-  'Economics and Mathematics',
+  'Economics',
   'Bangtigow in Education',
   'development economics',
   'community engagement',
@@ -193,7 +206,6 @@ function LandingPage() {
   const heroInView = useInView(heroRef, { once: true, margin: '-80px' })
   const photoContainerRef = useRef(null)
   const [tilt, setTilt] = useState({ x: 0, y: 0 })
-  const [glare, setGlare] = useState({ x: 0, y: 0 })
   const [isTouchDevice, setIsTouchDevice] = useState(false)
 
   useEffect(() => {
@@ -219,12 +231,10 @@ function LandingPage() {
     const rotateY = ((centerX - x) / centerX) * 7
 
     setTilt({ x: rotateX, y: rotateY })
-    setGlare({ x: (x / rect.width) * 100, y: (y / rect.height) * 100 })
   }
 
   const handlePhotoMouseLeave = () => {
     setTilt({ x: 0, y: 0 })
-    setGlare({ x: 0, y: 0 })
   }
 
   useEffect(() => {
@@ -295,9 +305,6 @@ function LandingPage() {
                   src="/photo.png"
                   alt="Chuol Ruei Deng"
                   className="landing-image"
-                  style={{
-                    backgroundImage: !isTouchDevice ? `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.4), transparent 45%)` : 'none',
-                  }}
                 />
               </div>
             </div>
@@ -504,205 +511,228 @@ function StatNumber({ target, suffix = '', prefix = '', duration = 2000, inView 
   return <>{prefix}{count.toLocaleString()}{suffix}</>
 }
 
-const cvWorkExperience = [
-  {
-    company: 'Civic Access OS (Claro)',
-    location: 'Berkeley, CA, USA',
-    title: 'Co-Founder & Developer',
-    dates: 'Sept 2026 – Present',
-    bullets: [
-      'Built a mobile-first platform matching seniors to government benefits using Next.js, Supabase, Prisma, and the Claude API',
-      'Developed eligibility-matching logic through a Democracy^Tech course affiliated with SCET, winning first place at Demo Day and advancing to the Collider Cup',
-    ],
-    tags: ['Next.js', 'Supabase', 'Prisma', 'Claude API'],
-  },
-  {
-    company: 'Navajo Technical University',
-    location: 'Crownpoint, NM, USA',
-    title: 'Course Developer, AI and Indigenous Innovations',
-    dates: 'Jun 2026 – Jul 2026',
-    bullets: [
-      'Developed a complete 16-week AI and Indigenous Innovations curriculum in partnership with UC Berkeley, structured around the Diné Philosophy of Education and designed for student capstone projects grounded in Indigenous innovation',
-      'Facilitated a Socratic seminar series as student facilitator, producing pre-reading reflections and materials on AI and Indigenous communities',
-    ],
-    tags: ['Curriculum Design', 'Indigenous Education', 'AI Ethics'],
-  },
-  {
-    company: 'Naath AI',
-    location: 'Berkeley, CA, USA',
-    title: 'AI and Software Engineer',
-    dates: 'Mar 2026 – Present',
-    bullets: [
-      'Built a low-resource NLP pipeline for Thok Nath, assembling 183,000+ aligned sentence pairs through automated web scraping',
-      'Developed thoknath.org, a full-stack learning platform with student authentication, an admin dashboard, and an AI tutor',
-    ],
-    tags: ['Python', 'NLP', 'Next.js', 'Supabase'],
-  },
-  {
-    company: 'Jow Calendar',
-    location: 'Berkeley, CA, USA',
-    title: 'AI Engineer',
-    dates: 'Feb 2026 – Present',
-    bullets: [
-      'Architected a full-stack AI calendar app from zero to closed beta using Next.js, Supabase, and the Claude API',
-      'Designed booking logic from individual availability checks to group scheduling, using Supabase Realtime and syncToken-based incremental sync to cut server load and latency',
-    ],
-    tags: ['Next.js', 'Supabase', 'Claude API', 'Realtime'],
-  },
-  {
-    company: 'Tabiya — Open-Source',
-    location: 'London, UK · Remote',
-    title: 'Data Engineer',
-    dates: 'Aug 2025 – Dec 2025',
-    bullets: [
-      'Developed Python NLP pipelines using TF-IDF embeddings and cosine similarity to map ESCO occupations and skills',
-      'Built a Streamlit AI dashboard to visualize labor-market skill patterns and job categorization results',
-    ],
-    tags: ['Python', 'NLP', 'TF-IDF', 'Streamlit', 'Google Sheets API'],
-  },
-  {
-    company: 'NYU Research Center for Technology and Economic Development',
-    location: 'Abu Dhabi, UAE',
-    title: 'Research Assistant',
-    dates: 'Mar 2024 – Aug 2024',
-    bullets: [
-      'Analyzed large-scale blockchain and commodity market datasets using Python to extract patterns for economic development',
-      'Prototyped a data-driven commodity market application deployed in Ghana, enabling farmers to access analytics-backed insights',
-    ],
-    tags: ['Python', 'Blockchain', 'Data Pipelines', 'Financial Modeling'],
-  },
-  {
-    company: 'Milken Institute — Milken Center for Advancing the American Dream',
-    location: 'Washington D.C., USA',
-    title: 'Economic Analyst Intern',
-    dates: 'Jun 2022 – Aug 2022',
-    bullets: [
-      'Synthesized data from 15+ sources to inform reports presented to 1,000+ stakeholders, increasing funding and program reach',
-      'Conducted statistical analysis to improve community access to resources for over 300,000 individuals',
-    ],
-    tags: ['Statistical Analysis', 'Data Visualization', 'Dashboards'],
-  },
-  {
-    company: 'Massachusetts Institute of Technology',
-    location: 'Boston, USA',
-    title: 'Project Coordinator, MIT Emerging Talent Program',
-    dates: 'Oct 2021 – May 2022',
-    bullets: [
-      'Trained 30+ refugee learners in programming, data analysis, and tech skills, improving job readiness by 40%',
-      'Coordinated multi-organization programs to enhance refugee education, digital literacy, and technical skill development',
-    ],
-    tags: ['Education Technology', 'Program Coordination'],
-  },
-  {
-    company: 'Pangae Education Development',
-    location: 'New York, USA',
-    title: 'Data Analyst',
-    dates: 'Jun 2021 – Dec 2023',
-    bullets: [
-      'Developed predictive models in Python and R, improving educational outcomes by 20% through targeted interventions',
-      'Presented insights to World School, securing $50K funding to support 500 underserved students in Uganda',
-    ],
-    tags: ['Python', 'R', 'Predictive Modeling', 'Data Visualization'],
-  },
-]
+function updateCvTimelineProgress(root) {
+  if (!root) return
+  const windowH = window.innerHeight
+  root.querySelectorAll('.cv-timeline-zigzag').forEach((el) => {
+    const rect = el.getBoundingClientRect()
+    const start = windowH * 0.85
+    const end = windowH * 0.15 - rect.height
+    const progress = Math.min(Math.max((start - rect.top) / (start - end), 0), 1)
+    el.style.setProperty('--line-progress', String(progress))
+    el.querySelectorAll('.cv-timeline-card:not(.entered)').forEach((card) => {
+      const r = card.getBoundingClientRect()
+      if (r.top < windowH * 0.85) card.classList.add('entered')
+    })
+  })
+}
 
-const cvSkillGroups = [
-  { label: 'Programming and Tools', skills: ['Python', 'R', 'STATA', 'SQL', 'Jupyter', 'Power BI', 'LaTeX'] },
-  { label: 'Data and Machine Learning', skills: ['NLP', 'Clustering', 'Time-Series', 'ETL Pipelines', 'scikit-learn', 'statsmodels'] },
-  { label: 'Visualization', skills: ['Plotly', 'Matplotlib', 'Seaborn', 'Streamlit'] },
-  { label: 'Cloud and GIS', skills: ['Google Earth Engine', 'Remote Sensing', 'Landsat', 'NDVI'] },
-]
+function CvSectionHeading({ children }) {
+  return (
+    <div className="cv-section-heading">
+      <h2 className="cv-section-title">{children}</h2>
+      <div className="cv-section-gold-bar" aria-hidden="true" />
+    </div>
+  )
+}
 
-const cvAwards = [
-  { name: 'National Science Foundation Fellowship', detail: 'NSF Fellow' },
-  { name: 'Mastercard Foundation Scholars Program', detail: '2% acceptance rate', rate: 2 },
-  { name: 'New York University Scholarship', detail: '$325,000 · 4% acceptance rate', rate: 4 },
-  { name: 'Ethiopian Education Foundation Scholarship', detail: '2% acceptance rate', rate: 2 },
-]
+function CvEducationList({ inView }) {
+  return (
+    <div className="cv-education-list">
+      {cvEducationEntries.map((edu) => (
+        <motion.article
+          key={edu.school}
+          className="cv-education-card"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <div className="cv-education-header">
+            <div>
+              <h3 className="cv-education-school">{edu.school}</h3>
+              <p className="cv-education-degree">{edu.degree}</p>
+              {edu.detail && <p className="cv-education-detail">{edu.detail}</p>}
+            </div>
+            <span className="cv-education-dates">{edu.dates}</span>
+          </div>
+          <ul className="cv-education-bullets">
+            {edu.bullets.map((b) => (
+              <li key={b}>{b}</li>
+            ))}
+          </ul>
+        </motion.article>
+      ))}
+    </div>
+  )
+}
 
-const cvLanguages = [
-  { lang: 'English', level: 'Fluent' },
-  { lang: 'Amharic', level: 'Fluent' },
-  { lang: 'Nuer', level: 'Native' },
-]
+function CvExperienceSubnav({ groups, activeId, onSelect }) {
+  return (
+    <nav className="cv-experience-subnav" aria-label="Experience sections">
+      {groups.map((group) => (
+        <a
+          key={group.id}
+          href={`#cv-exp-${group.id}`}
+          className={`cv-experience-subnav-link${activeId === group.id ? ' is-active' : ''}`}
+          onClick={(e) => {
+            e.preventDefault()
+            onSelect(group.id)
+          }}
+        >
+          {group.navLabel}
+        </a>
+      ))}
+    </nav>
+  )
+}
 
-const cvLeadership = [
-  {
-    org: 'Thok Nath Research Institute',
-    location: 'Abu Dhabi, UAE',
-    role: 'Co-Founder and Language Technology Strategist',
-    dates: 'October 2023 — Present',
-    stats: [
-      { target: 6000000, label: 'Nuer speakers reached via Google Translate' },
-      { target: 2000000, label: 'South Sudanese reached via BBC World News' },
-    ],
-    desc: 'Partnered with Google to integrate the Nuer language into Google Translate and collaborated with BBC World News to translate critical documents for South Sudanese communities.',
-  },
-  {
-    org: 'Bangtigow Foundation',
-    location: 'Dover, USA',
-    role: 'Founder and Executive Director',
-    dates: 'April 2020 — Present',
-    stats: [
-      { target: 300, label: 'underserved students benefited', suffix: '+' },
-    ],
-    descExtra: 'Partnerships with NYU Abu Dhabi and African Leadership University',
-    desc: 'Established educational programs and partnerships in East Africa, building collaborations with leading universities to expand access to higher education.',
-  },
-]
+function TimelineCard({ role }) {
+  const bullets = role.bullets.slice(0, cvWebBulletLimit)
+  const hiddenCount = role.bullets.length - bullets.length
+
+  return (
+    <div className="cv-timeline-card">
+      <h3 className="cv-timeline-company">{role.company}</h3>
+      <p className="cv-timeline-location">{role.location}</p>
+      <span className="cv-timeline-dates">{role.dates}</span>
+      <p className="cv-timeline-role-title">{role.title}</p>
+      <ul className="cv-timeline-bullets">
+        {bullets.map((b, bi) => <li key={bi}>{b}</li>)}
+      </ul>
+      {hiddenCount > 0 && (
+        <p className="cv-timeline-more">
+          +{hiddenCount} more in{' '}
+          <a href={cvPdfUrl} target="_blank" rel="noopener noreferrer">
+            PDF CV
+          </a>
+        </p>
+      )}
+      <div className="cv-timeline-tags">
+        {role.tags.map(tag => <span key={tag} className="cv-timeline-tag">{tag}</span>)}
+      </div>
+    </div>
+  )
+}
+
+function ExperienceTimeline({ items }) {
+  return (
+    <div className="cv-timeline-zigzag">
+      <div className="cv-timeline-zigzag-line" aria-hidden="true">
+        <span className="cv-timeline-line-track" />
+        <span className="cv-timeline-line-fill" />
+        <span className="cv-timeline-line-light" />
+      </div>
+      {items.map((role, i) => {
+        const isLeft = i % 2 === 0
+        return (
+          <motion.div
+            key={`${role.company}-${role.title}`}
+            className={`cv-timeline-zigzag-item ${isLeft ? 'left' : 'right'}`}
+            initial={{ opacity: 0, x: isLeft ? -24 : 24 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.55, delay: i * 0.15, ease: 'easeOut' }}
+          >
+            {isLeft && <TimelineCard role={role} />}
+            <div className="cv-timeline-dot-col">
+              <div className="cv-timeline-dot" />
+            </div>
+            {!isLeft && <TimelineCard role={role} />}
+          </motion.div>
+        )
+      })}
+    </div>
+  )
+}
+
+function LeadershipCard({ card, index }) {
+  const cardRef = useRef(null)
+  const cardInView = useInView(cardRef, { once: true, margin: '-60px' })
+
+  return (
+    <motion.div
+      ref={cardRef}
+      className="cv-leadership-card"
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: index * 0.15 }}
+    >
+      <div className="cv-leadership-header">
+        <div>
+          <h3 className="cv-leadership-org">{card.org}</h3>
+          <p className="cv-leadership-role">{card.role}</p>
+          <p className="cv-leadership-location">{card.location}</p>
+        </div>
+        <span className="cv-leadership-dates">{card.dates}</span>
+      </div>
+      <div className="cv-leadership-stats">
+        {card.stats.map((s, si) => (
+          <div key={si} className="cv-leadership-stat">
+            <span className="cv-leadership-stat-number">
+              <StatNumber target={s.target} inView={cardInView} duration={2500} />
+              {s.suffix || ''}
+            </span>
+            <span className="cv-leadership-stat-label">{s.label}</span>
+          </div>
+        ))}
+      </div>
+      {card.descExtra && <p className="cv-leadership-extra">{card.descExtra}</p>}
+      <p className="cv-leadership-desc">{card.desc}</p>
+    </motion.div>
+  )
+}
 
 function CVPage() {
   usePageTitle('CV')
 
-  const summaryRef = useRef(null)
-  const summaryInView = useInView(summaryRef, { once: true, margin: '-60px' })
   const statsRef = useRef(null)
-  const statsInView = useInView(statsRef, { once: true, margin: '-60px' })
-  const calloutRef = useRef(null)
-  const calloutInView = useInView(calloutRef, { once: true, margin: '-60px' })
-  const columnsRef = useRef(null)
-  const columnsInView = useInView(columnsRef, { once: true, margin: '-60px' })
-  const timelineRef = useRef(null)
-  const timelineInView = useInView(timelineRef, { once: true, margin: '-60px' })
-  const researchRef = useRef(null)
-  const researchInView = useInView(researchRef, { once: true, margin: '-60px' })
-  const leadershipRef = useRef(null)
-  const leadershipInView = useInView(leadershipRef, { once: true, margin: '-60px' })
+  const statsInView = useInView(statsRef, { once: true, margin: '-40px' })
+  const experienceRef = useRef(null)
+  const educationRef = useRef(null)
+  const educationInView = useInView(educationRef, { once: true, margin: '-40px' })
+  const pageRef = useRef(null)
+  const [activeExpId, setActiveExpId] = useState(cvExperienceGroups[0].id)
 
-  const [timelineProgress, setTimelineProgress] = useState(0)
-  const timelineLineRef = useRef(null)
+  const scrollToExperience = (id) => {
+    const el = document.getElementById(`cv-exp-${id}`)
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setActiveExpId(id)
+    }
+  }
 
   useEffect(() => {
-    const el = timelineLineRef.current
-    if (!el) return
-    const onScroll = () => {
-      const rect = el.getBoundingClientRect()
-      const windowH = window.innerHeight
-      const start = windowH * 0.8
-      const end = -rect.height * 0.2
-      const progress = Math.min(Math.max((start - rect.top) / (start - end), 0), 1)
-      setTimelineProgress(progress)
+    const root = pageRef.current
+    if (!root) return
 
-      el.querySelectorAll('.cv-timeline-card:not(.entered)').forEach(card => {
-        const r = card.getBoundingClientRect()
-        if (r.top < windowH * 0.85) card.classList.add('entered')
-      })
+    const syncActiveExperience = () => {
+      const marker = 140
+      let current = cvExperienceGroups[0].id
+      for (const group of cvExperienceGroups) {
+        const el = document.getElementById(`cv-exp-${group.id}`)
+        if (el && el.getBoundingClientRect().top <= marker) {
+          current = group.id
+        }
+      }
+      setActiveExpId(current)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
-  const abstractLines = [
-    'Globally, 1.7 billion adults lack access to formal financial services, primarily in South Asia and Sub-Saharan Africa.',
-    'This study investigates the impact of digital technology and financial literacy on financial inclusion in 56 countries across South Asia and Sub-Saharan Africa from 2009 to 2019.',
-    'The study employs IV-TOBIT regression to handle the limited financial inclusion variable range and mitigate endogeneity concerns.',
-    'Findings reveal that digital technology, measured by ICT indicators and a composite indicator of digitalization, significantly and positively affects financial inclusion.',
-    'The study emphasizes the need for increased investments in financial, technological infrastructures, and human capital sectors, as financial literacy plays a crucial role in promoting stability and inclusive finance in emerging economies.',
-  ]
+    const onScroll = () => {
+      updateCvTimelineProgress(root)
+      syncActiveExperience()
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   return (
     <motion.main
+      ref={pageRef}
       className="page-layout cv-page"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -723,132 +753,149 @@ function CVPage() {
       </section>
 
       {/* 2. Professional Summary */}
-      <section className="section" ref={summaryRef}>
+      <section className="section">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={summaryInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
         >
-          <h2 className="cv-section-title">Professional Summary</h2>
+          <CvSectionHeading>Professional Summary</CvSectionHeading>
           <div className="cv-summary-text">
-            <p>I am a graduate of New York University with a degree in Economics and Mathematics, currently pursuing a Master of Development Engineering at UC Berkeley with a focus on AI and Data Science for corporate, NGO, and government applications. I have worked as a Data Engineer at Tabiya where I built NLP pipelines and AI-powered dashboards to map labor-market skills and occupations at scale, a Project Coordinator with MIT's Emerging Talent Program, an Economic Analyst with the Milken Institute, a Research Assistant at NYU Abu Dhabi's Center for Technology and Economic Development, and a Data Analyst with Pangea Educational Development. These roles have allowed me to bridge research, data, and policy to address development and economic challenges at both local and global levels.</p>
-            <p>Beyond my academic and professional experience, I run two nonprofit organizations: the Romro Foundation, which supports underprivileged students with access to education and mentorship, and the Thok Nath Research Institute, which advances cultural preservation, education, and technology initiatives. Through these initiatives, I have collaborated with Google and the BBC, highlighting my commitment to driving innovation and impact across diverse sectors.</p>
+            {cvSummaryParagraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
           </div>
         </motion.div>
       </section>
 
-      {/* 3. Stats Banner */}
-      <div className="cv-stats-ring-wrapper" ref={statsRef}>
-        <svg className="cv-stats-ring-svg" xmlns="http://www.w3.org/2000/svg">
-          <rect
-            className="cv-stats-ring-rect"
-            x="1" y="1"
-            width="calc(100% - 2px)" height="calc(100% - 2px)"
-            rx="9" ry="9"
-            fill="none"
-            stroke="url(#ringGradient)"
-            strokeWidth="2"
-          />
-          <defs>
-            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#6b1a1a" />
-              <stop offset="50%" stopColor="#c8a96e" />
-              <stop offset="100%" stopColor="#ff0000" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <motion.div
-          className="cv-stats-inner"
-          initial={{ opacity: 0, y: 24 }}
-          animate={statsInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="cv-stat">
-            <span className="cv-stat-number"><StatNumber target={5} inView={statsInView} /></span>
-            <span className="cv-stat-label">Roles</span>
-          </div>
-          <div className="cv-stat-divider" />
-          <div className="cv-stat">
-            <span className="cv-stat-number">$<StatNumber target={500} inView={statsInView} />K+</span>
-            <span className="cv-stat-label">in Scholarships</span>
-          </div>
-          <div className="cv-stat-divider" />
-          <div className="cv-stat">
-            <span className="cv-stat-number"><StatNumber target={2} inView={statsInView} />+</span>
-            <span className="cv-stat-label">Organizations Founded</span>
-          </div>
-          <div className="cv-stat-divider" />
-          <div className="cv-stat">
-            <span className="cv-stat-number"><StatNumber target={2} inView={statsInView} />+</span>
-            <span className="cv-stat-label">Degrees</span>
-          </div>
-        </motion.div>
-      </div>
-
-      {/* 4. Scholarship Callout */}
-      <section className="section" ref={calloutRef}>
-        <motion.div
-          className="cv-callout"
-          initial={{ opacity: 0, y: 20 }}
-          animate={calloutInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="cv-callout-main">Awarded over $500,000 in scholarships through the <strong>Mastercard Foundation Scholars Program</strong>, <strong>New York University</strong>, and the <strong>Ethiopian Education Foundation</strong>.</p>
-          <p className="cv-nsf-statement">National Science Foundation Fellow.</p>
-        </motion.div>
-      </section>
-
-      {/* 5. Three Column Row */}
-      <section className="section" ref={columnsRef}>
-        <motion.div
-          className="cv-three-cols"
-          initial={{ opacity: 0, y: 24 }}
-          animate={columnsInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="cv-col">
-            <h3 className="cv-col-title">Scholarships and Awards</h3>
-            <div className="cv-awards-list">
-              {cvAwards.map((a, i) => (
-                <motion.div
-                  key={i}
-                  className="cv-award"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={columnsInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
-                >
-                  <p className="cv-award-name">{a.name}</p>
-                  {a.rate != null ? (
-                    <p className="cv-award-stat">
-                      <StatNumber target={a.rate} inView={columnsInView} />% acceptance rate
-                    </p>
-                  ) : (
-                    <p className="cv-award-tag">{a.detail}</p>
-                  )}
-                  {a.name === 'New York University Scholarship' && (
-                    <p className="cv-award-amount">$<StatNumber target={325} inView={columnsInView} duration={2000} />,000</p>
-                  )}
-                </motion.div>
-              ))}
+      {/* 3. Credibility stats (single scholarship beat — details in Awards below) */}
+      <section className="section cv-stats-section" ref={statsRef}>
+        <div className="cv-stats-ring-wrapper">
+          <svg className="cv-stats-ring-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect
+              className="cv-stats-ring-rect"
+              x="1" y="1"
+              width="100%" height="100%"
+              rx="9" ry="9"
+              fill="none"
+              stroke="url(#ringGradient)"
+              strokeWidth="2"
+            />
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#6b1a1a" />
+                <stop offset="50%" stopColor="#c8a96e" />
+                <stop offset="100%" stopColor="#ff0000" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <motion.div
+            className="cv-stats-inner"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="cv-stat">
+              <span className="cv-stat-number"><StatNumber target={cvRoleCount} inView={statsInView} /></span>
+              <span className="cv-stat-label">Roles</span>
             </div>
-          </div>
+            <div className="cv-stat-divider" />
+            <div className="cv-stat">
+              <span className="cv-stat-number">$<StatNumber target={500} inView={statsInView} />K+</span>
+              <span className="cv-stat-label">in Scholarships</span>
+            </div>
+            <div className="cv-stat-divider" />
+            <div className="cv-stat">
+              <span className="cv-stat-number"><StatNumber target={2} inView={statsInView} />+</span>
+              <span className="cv-stat-label">Organizations Founded</span>
+            </div>
+            <div className="cv-stat-divider" />
+            <div className="cv-stat">
+              <span className="cv-stat-number"><StatNumber target={2} inView={statsInView} />+</span>
+              <span className="cv-stat-label">Degrees</span>
+            </div>
+          </motion.div>
+        </div>
+        <p className="cv-stats-footnote">
+          National Science Foundation Fellow · Scholarships from Mastercard Foundation Scholars Program, NYU, and Ethiopian Education Foundation
+        </p>
+      </section>
 
+      {/* 4. Education */}
+      <section className="section" ref={educationRef}>
+        <CvSectionHeading>Education</CvSectionHeading>
+        <CvEducationList inView={educationInView} />
+      </section>
+
+      {/* 5. Experience (grouped + sticky sub-nav) */}
+      <section className="section cv-experience-chapter" ref={experienceRef}>
+        <CvSectionHeading>Experience</CvSectionHeading>
+        <CvExperienceSubnav
+          groups={cvExperienceGroups}
+          activeId={activeExpId}
+          onSelect={scrollToExperience}
+        />
+        {cvExperienceGroups.map((group) => (
+          <div
+            id={`cv-exp-${group.id}`}
+            key={group.id}
+            className="cv-experience-block"
+          >
+            <h3 className="cv-experience-subtitle">{group.title}</h3>
+            <ExperienceTimeline items={group.items} />
+          </div>
+        ))}
+      </section>
+
+      {/* 6. Thesis */}
+      <section className="section">
+        <CvSectionHeading>Thesis</CvSectionHeading>
+        <div className="cv-research-card">
+          <h3 className="cv-research-title">{researchPaper.title}</h3>
+          <div className="cv-research-meta">
+            <span>Chuol Ruei Deng</span>
+            <span>Senior thesis, New York University</span>
+            <span>2024</span>
+            <span>Adviser: Professor Samreen Malik</span>
+          </div>
+          <div className="cv-research-abstract">
+            {cvThesisAbstractLines.map((line) => (
+              <p key={line}>{line}</p>
+            ))}
+          </div>
+          <p className="cv-research-keywords">
+            <strong>Keywords:</strong> Financial Inclusion, Digital Technology, ICT, IV-Tobit, System GMM, South Asia, Sub-Saharan Africa
+          </p>
+          <a href={researchPaper.pdfUrl} target="_blank" rel="noopener noreferrer" className="link-button">
+            Read Full Paper →
+          </a>
+        </div>
+      </section>
+
+      {/* 7. Leadership */}
+      <section className="section">
+        <CvSectionHeading>Leadership</CvSectionHeading>
+        <div className="cv-leadership-grid">
+          {cvLeadership.map((card, i) => (
+            <LeadershipCard key={card.org} card={card} index={i} />
+          ))}
+        </div>
+      </section>
+
+      {/* 8. Skills, awards, languages */}
+      <section className="section">
+        <CvSectionHeading>Skills &amp; recognition</CvSectionHeading>
+        <div className="cv-three-cols">
           <div className="cv-col">
             <h3 className="cv-col-title">Technical Skills</h3>
-            {cvSkillGroups.map((group, gi) => (
-              <div key={gi} className="cv-skill-group">
+            {cvSkillGroups.map((group) => (
+              <div key={group.label} className="cv-skill-group">
                 <p className="cv-skill-group-label">{group.label}</p>
                 <div className="cv-skill-tags">
-                  {group.skills.map((skill, si) => (
-                    <motion.span
-                      key={skill}
-                      className="cv-skill-tag"
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={columnsInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ duration: 0.3, delay: gi * 0.15 + si * 0.06 }}
-                    >
+                  {group.skills.map((skill) => (
+                    <span key={skill} className="cv-skill-tag">
                       {skill}
-                    </motion.span>
+                    </span>
                   ))}
                 </div>
               </div>
@@ -856,178 +903,32 @@ function CVPage() {
           </div>
 
           <div className="cv-col">
-            <h3 className="cv-col-title">Languages</h3>
-            <div className="cv-lang-list">
-              {cvLanguages.map((l, i) => (
-                <motion.div
-                  key={i}
-                  className="cv-lang-item"
-                  initial={{ opacity: 0, x: 16 }}
-                  animate={columnsInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.4, delay: i * 0.12 }}
-                >
-                  <span className="cv-lang-name">{l.lang}</span>
-                  <span className="cv-lang-level">{l.level}</span>
-                </motion.div>
+            <h3 className="cv-col-title">Scholarships and Awards</h3>
+            <div className="cv-awards-list">
+              {cvAwards.map((a) => (
+                <div key={a.name} className="cv-award">
+                  <p className="cv-award-name">{a.name}</p>
+                  <p className={a.rate != null ? 'cv-award-stat' : 'cv-award-tag'}>{a.detail}</p>
+                </div>
               ))}
             </div>
           </div>
-        </motion.div>
-      </section>
 
-      {/* 6. Work Experience Timeline — Zigzag */}
-      <section className="section" ref={timelineRef}>
-        <motion.h2
-          className="cv-section-title"
-          initial={{ opacity: 0, y: 16 }}
-          animate={timelineInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          Work Experience
-        </motion.h2>
-        <div className="cv-timeline-zigzag" ref={timelineLineRef}>
-          <div className="cv-timeline-zigzag-line" style={{ transform: `scaleY(${timelineProgress})` }} />
-          {cvWorkExperience.map((role, i) => {
-            const isLeft = i % 2 === 0
-            return (
-              <motion.div
-                key={i}
-                className={`cv-timeline-zigzag-item ${isLeft ? 'left' : 'right'}`}
-                initial={{ opacity: 0, x: isLeft ? -40 : 40 }}
-                animate={timelineInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.55, delay: i * 0.15, ease: 'easeOut' }}
-              >
-                {isLeft && (
-                  <div className="cv-timeline-card">
-                    <h3 className="cv-timeline-company">{role.company}</h3>
-                    <p className="cv-timeline-location">{role.location}</p>
-                    <span className="cv-timeline-dates">{role.dates}</span>
-                    <p className="cv-timeline-role-title">{role.title}</p>
-                    <ul className="cv-timeline-bullets">
-                      {role.bullets.map((b, bi) => <li key={bi}>{b}</li>)}
-                    </ul>
-                    <div className="cv-timeline-tags">
-                      {role.tags.map(tag => <span key={tag} className="cv-timeline-tag">{tag}</span>)}
-                    </div>
-                  </div>
-                )}
-                <div className="cv-timeline-dot-col">
-                  <div className="cv-timeline-dot" />
+          <div className="cv-col">
+            <h3 className="cv-col-title">Languages</h3>
+            <div className="cv-lang-list">
+              {cvLanguages.map((l) => (
+                <div key={l.lang} className="cv-lang-item">
+                  <span className="cv-lang-name">{l.lang}</span>
+                  <span className="cv-lang-level">{l.level}</span>
                 </div>
-                {!isLeft && (
-                  <div className="cv-timeline-card">
-                    <h3 className="cv-timeline-company">{role.company}</h3>
-                    <p className="cv-timeline-location">{role.location}</p>
-                    <span className="cv-timeline-dates">{role.dates}</span>
-                    <p className="cv-timeline-role-title">{role.title}</p>
-                    <ul className="cv-timeline-bullets">
-                      {role.bullets.map((b, bi) => <li key={bi}>{b}</li>)}
-                    </ul>
-                    <div className="cv-timeline-tags">
-                      {role.tags.map(tag => <span key={tag} className="cv-timeline-tag">{tag}</span>)}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
-            )
-          })}
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 7. Research and Publications */}
-      <section className="section" ref={researchRef}>
-        <motion.h2
-          className="cv-section-title"
-          initial={{ opacity: 0, y: 16 }}
-          animate={researchInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          Research and Publications
-        </motion.h2>
-        <motion.div
-          className="cv-research-card"
-          initial={{ opacity: 0, y: 24 }}
-          animate={researchInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.15 }}
-        >
-          <h3 className="cv-research-title">Innovating Financial Inclusion: The Role of Digital Technologies and Financial Literacy in Emerging Economies</h3>
-          <div className="cv-research-meta">
-            <span>Chuol Ruei Deng</span>
-            <span>New York University Abu Dhabi</span>
-            <span>Spring 2024</span>
-            <span>Adviser: Professor Samreen Malik</span>
-          </div>
-          <div className="cv-research-abstract">
-            {abstractLines.map((line, i) => (
-              <motion.p
-                key={i}
-                initial={{ opacity: 0, y: 10 }}
-                animate={researchInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.3 + i * 0.1 }}
-              >
-                {line}
-              </motion.p>
-            ))}
-          </div>
-          <p className="cv-research-keywords">
-            <strong>Keywords:</strong> Financial Inclusion, Digital Technology, Financial Literacy, Poverty Eradication, SDGs, Sub-Saharan Africa, South Asia
-          </p>
-          <a href={researchPaper.pdfUrl} target="_blank" rel="noopener noreferrer" className="link-button">
-            Read Full Paper →
-          </a>
-        </motion.div>
-      </section>
-
-      {/* 8. Leadership Cards */}
-      <section className="section" ref={leadershipRef}>
-        <motion.h2
-          className="cv-section-title"
-          initial={{ opacity: 0, y: 16 }}
-          animate={leadershipInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          Leadership
-        </motion.h2>
-        <div className="cv-leadership-grid">
-          {cvLeadership.map((card, i) => {
-            const cardRef = useRef(null)
-            const cardInView = useInView(cardRef, { once: true, margin: '-60px' })
-            return (
-              <motion.div
-                key={i}
-                ref={cardRef}
-                className="cv-leadership-card"
-                initial={{ opacity: 0, y: 30 }}
-                animate={cardInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.15 }}
-              >
-                <div className="cv-leadership-header">
-                  <div>
-                    <h3 className="cv-leadership-org">{card.org}</h3>
-                    <p className="cv-leadership-role">{card.role}</p>
-                    <p className="cv-leadership-location">{card.location}</p>
-                  </div>
-                  <span className="cv-leadership-dates">{card.dates}</span>
-                </div>
-                <div className="cv-leadership-stats">
-                  {card.stats.map((s, si) => (
-                    <div key={si} className="cv-leadership-stat">
-                      <span className="cv-leadership-stat-number">
-                        <StatNumber target={s.target} inView={cardInView} duration={2500} />{s.suffix || ''}
-                      </span>
-                      <span className="cv-leadership-stat-label">{s.label}</span>
-                    </div>
-                  ))}
-                </div>
-                {card.descExtra && <p className="cv-leadership-extra">{card.descExtra}</p>}
-                <p className="cv-leadership-desc">{card.desc}</p>
-              </motion.div>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* 9. View CV Button Bottom */}
+      {/* 10. View CV Button Bottom */}
       <section className="section cv-bottom-btn-section">
         <motion.div
           className="cv-btn-wrap"
@@ -1050,10 +951,16 @@ function CVPage() {
 
 const startupsProjects = [
   {
+    title: 'CLARO',
+    type: 'Startup',
+    tags: ['AI', 'Benefits Access', 'Next.js', 'Supabase', 'User Research'],
+    description: 'A mobile-first platform matching seniors to government benefits, built with Next.js, Supabase, Prisma, and LLM integration. Informed by interviews with more than 50 seniors. Won first place at UC Berkeley SCET Demo Day and advanced to the Collider Cup.',
+  },
+  {
     title: 'JOW',
     type: 'Startup',
     tags: ['AI', 'Productivity', 'Calendar Intelligence', 'Behavioral Patterns', 'Next.js'],
-    description: 'Jow is a voice-first personal AI calendar assistant that manages scheduling through natural voice or text, automatically coordinating availability across people and calendars. It generates personalized daily briefings using calendar data, context, and behavioral patterns to help users better manage their time and decisions.',
+    description: 'Jow is a voice-first personal AI calendar assistant that manages scheduling through natural voice or text, automatically coordinating availability across people and calendars. Used by 200+ UC Berkeley students, it generates personalized daily briefings using calendar data, context, and behavioral patterns.',
     link: 'https://jowcalendar.com',
     external: true,
   },
@@ -1067,7 +974,7 @@ const startupsProjects = [
     title: 'Naath AI',
     type: 'Research Initiative',
     tags: ['Python', 'NLP', 'Machine Learning', 'Corpus Building'],
-    description: 'An NLP pipeline and corpus construction project for Thok Nath, the Nuer language. One of the first machine learning efforts targeting this critically under-resourced language spoken by millions across South Sudan and Ethiopia.',
+    description: 'An NLP pipeline and 1.5M+ sentence-pair Nuer–English corpus for a RAG-based Thok Nath language model. One of the first machine learning efforts targeting this critically under-resourced language spoken by millions across South Sudan and Ethiopia.',
   },
   {
     title: 'Naath Book Store',
@@ -1079,7 +986,7 @@ const startupsProjects = [
     title: 'Thok Nath E-Learning',
     type: 'Education Technology',
     tags: ['React', 'Python', 'Education Technology'],
-    description: 'A digital learning platform designed to teach and preserve the Nuer language for diaspora communities. Combines language instruction with cultural context to serve learners across the world.',
+    description: 'A digital learning platform designed to teach and preserve the Nuer language for diaspora communities, including an AI tutor. Now serving 200 students and drawing 1,000+ visitors.',
     link: 'https://thoknath.org',
     external: true,
   },
@@ -1165,27 +1072,76 @@ function ProjectsPage() {
 }
 
 function AboutPage() {
+  usePageTitle('About')
+
   return (
-    <PageLayout title="About">
-      <motion.div className="about-content" variants={item}>
-        <p>
-          I combine research experience with technical skills and a focus on clear communication and delivery.
-          My capstone work and project experience have shaped how I approach problems and work with teams.
+    <motion.main
+      className="page-layout about-page"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }}
+    >
+      <section className="section">
+        <div className="cv-section-heading">
+          <h1 className="page-title about-page-title">About</h1>
+          <div className="cv-section-gold-bar" aria-hidden="true" />
+        </div>
+        <div className="about-layout">
+          <div className="about-photo-wrap">
+            <img src="/photo.png" alt="Chuol Ruei Deng" className="about-photo" />
+          </div>
+          <div className="about-content">
+            {aboutBackground.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+            <p className="about-links-inline">
+              <Link to="/cv">Read my CV</Link>
+              {' · '}
+              <Link to="/contact">Get in touch</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="cv-section-heading">
+          <h2 className="cv-section-title">Online coverage</h2>
+          <div className="cv-section-gold-bar" aria-hidden="true" />
+        </div>
+        <p className="about-coverage-lead">
+          Selected profiles and articles. Each card opens the original piece.
         </p>
-        <p>
-          I care about clean design, thoughtful analysis, and teams that ship. Outside work, I enjoy reading,
-          side projects, and conversations that lead somewhere.
-        </p>
-        <p>
-          If you'd like to work together or just say hi, head to the Contact page — I'm always open to new ideas and collaborations.
-        </p>
-      </motion.div>
-    </PageLayout>
+        <div className="about-coverage-grid">
+          {aboutCoverage.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="about-coverage-card"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <p className="about-coverage-meta">
+                <span>{item.outlet}</span>
+                <span>{item.date}</span>
+              </p>
+              <h3 className="about-coverage-title">{item.title}</h3>
+              <p className="about-coverage-summary">{item.summary}</p>
+              <span className="about-coverage-link">Read the piece →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <BackToTop />
+    </motion.main>
   )
 }
 
 function ContactPage() {
   usePageTitle('Contact')
+  const [searchParams] = useSearchParams()
+  const fromBankerom = searchParams.get('from') === 'bankerom'
+  const interestPrefill = searchParams.get('interest')
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
 
@@ -1212,9 +1168,21 @@ function ContactPage() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <p className="contact-lead">Let's connect.</p>
+          <p className="contact-lead">{fromBankerom ? 'Tell me about your Bankerom project.' : 'Let\'s connect.'}</p>
           <p className="contact-intro">
-            Have a project in mind or just want to say hi? Send me a message and I'll get back to you as soon as I can.
+            {fromBankerom ? (
+              <>
+                You came from <Link to="/bankerom">Bankerom</Link>
+                {interestPrefill ? (
+                  <> — interest noted: <strong>{interestPrefill}</strong>.</>
+                ) : (
+                  '.'
+                )}
+                {' '}Share context, timeline, and what success looks like; I&apos;ll reply as soon as I can.
+              </>
+            ) : (
+              'Have a project in mind or just want to say hi? Send me a message and I\'ll get back to you as soon as I can.'
+            )}
           </p>
           <ContactForm />
         </motion.div>
@@ -1227,11 +1195,12 @@ function ContactForm() {
   const DIRECT_EMAIL = 'chuolrdeng@berkeley.edu'
   const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xykdnbwv'
   const SUBMITTED_SESSION_KEY = 'contact_form_submitted_v1'
+  const [searchParams] = useSearchParams()
 
   const [status, setStatus] = useState('idle')
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
-  const [errors, setErrors] = useState({ name: '', email: '', subject: '', message: '' })
-  const [touched, setTouched] = useState({ name: false, email: false, subject: false, message: false })
+  const [formData, setFormData] = useState({ name: '', email: '', subject: '', interest: '', message: '' })
+  const [errors, setErrors] = useState({ name: '', email: '', subject: '', interest: '', message: '' })
+  const [touched, setTouched] = useState({ name: false, email: false, subject: false, interest: false, message: false })
   const [errorMessage, setErrorMessage] = useState('')
   const [honeypot, setHoneypot] = useState('')
 
@@ -1240,6 +1209,24 @@ function ContactForm() {
       if (sessionStorage.getItem(SUBMITTED_SESSION_KEY) === '1') setStatus('success')
     } catch { /* ignore */ }
   }, [])
+
+  useEffect(() => {
+    const interestParam = searchParams.get('interest')
+    const subjectParam = searchParams.get('subject')
+    setFormData((prev) => {
+      let next = { ...prev }
+      if (subjectParam && !prev.subject) {
+        next = { ...next, subject: subjectParam }
+      }
+      if (interestParam) {
+        const match = bankeromContactInterests.find(
+          (opt) => opt.toLowerCase() === interestParam.toLowerCase(),
+        )
+        if (match) next = { ...next, interest: match }
+      }
+      return next
+    })
+  }, [searchParams])
 
   const validate = (field, value) => {
     const v = typeof value === 'string' ? value.trim() : ''
@@ -1270,12 +1257,20 @@ function ContactForm() {
     const timeout = setTimeout(() => controller.abort(), 10000)
     try {
       const fd = new FormData()
-      fd.append('name', formData.name); fd.append('email', formData.email); fd.append('subject', formData.subject); fd.append('message', formData.message)
+      fd.append('name', formData.name)
+      fd.append('email', formData.email)
+      fd.append('subject', formData.subject)
+      if (formData.interest) fd.append('interest', formData.interest)
+      fd.append('message', formData.message)
       const res = await fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: controller.signal })
       clearTimeout(timeout)
       if (!res.ok) { setErrorMessage('The server rejected your message. Please try again, or email me directly at'); setStatus('error'); return }
       try { sessionStorage.setItem(SUBMITTED_SESSION_KEY, '1') } catch { /* ignore */ }
-      setFormData({ name: '', email: '', subject: '', message: '' }); setErrors({ name: '', email: '', subject: '', message: '' }); setTouched({ name: false, email: false, subject: false, message: false }); setHoneypot(''); setStatus('success')
+      setFormData({ name: '', email: '', subject: '', interest: '', message: '' })
+      setErrors({ name: '', email: '', subject: '', interest: '', message: '' })
+      setTouched({ name: false, email: false, subject: false, interest: false, message: false })
+      setHoneypot('')
+      setStatus('success')
     } catch (err) {
       clearTimeout(timeout)
       if (err.name === 'AbortError') setErrorMessage('Request timed out. Please check your connection and try again.')
@@ -1316,6 +1311,23 @@ function ContactForm() {
           </motion.div>
         </AnimatePresence>
       ))}
+
+      <motion.div className="form-row" variants={rowVariant}>
+        <label htmlFor="contact-interest">I&apos;m interested in (optional)</label>
+        <select
+          id="contact-interest"
+          name="interest"
+          value={formData.interest}
+          onChange={handleChange}
+          disabled={status === 'sending'}
+          className="contact-select"
+        >
+          <option value="">Select a service area</option>
+          {bankeromContactInterests.map((opt) => (
+            <option key={opt} value={opt}>{opt}</option>
+          ))}
+        </select>
+      </motion.div>
 
       <AnimatePresence>
         <motion.div className={`form-row ${touched.message && !errors.message && formData.message ? 'has-valid' : ''}`} variants={rowVariant}>

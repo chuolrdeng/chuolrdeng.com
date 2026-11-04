@@ -378,6 +378,276 @@ export const bankeromTools = [
   },
 ]
 
+export const bankeromMetaDescription =
+  'Bankerom — AI, data, and web development for startups, NGOs, and universities. Consulting, product engineering, workshops, and teaching by Chuol Ruei Deng.'
+
+export const bankeromLearnMetaDescription =
+  'Bankerom Learn — curated AI tools with honest notes, expandable playbooks, search, categories, and a short quiz to pick your starting stack.'
+
+export const bankeromProofBadges = [
+  { label: 'SCET Demo Day winner', detail: 'Claro · Democracy Tech Champion 2026' },
+  { label: '16-week AI curriculum', detail: 'Navajo Technical University × UC Berkeley' },
+  { label: '1.5M+ language corpus', detail: 'Naath AI · Thok Nath' },
+  { label: '200+ active users', detail: 'Jow Calendar · UC Berkeley' },
+]
+
+export const bankeromPartnerLogos = [
+  { name: 'UC Berkeley', image: '/uc-berkeley.png' },
+  { name: 'NYU Abu Dhabi', image: '/nyuad.jpeg' },
+  { name: 'Thok Nath Research Institute', image: '/thok-nath.png' },
+  { name: 'Romro Foundation', image: '/romro.png' },
+]
+
+export const bankeromRoles = [
+  {
+    title: 'Forward Deployed Engineer',
+    description:
+      'Embedded directly with your team, working inside your existing systems and workflows rather than handing off a spec. The work gets built where it\'s needed, with the people who\'ll actually use it.',
+    note: 'Typical engagement: embedded for a defined project sprint, from scoping through delivery.',
+    featured: true,
+    interest: 'Forward Deployed Engineer',
+  },
+  {
+    title: 'AI Engineer',
+    description:
+      'Designing and building AI features that do real work inside a product, from search and language tools to systems that read information and take action on a user\'s behalf.',
+    interest: 'AI Engineer',
+  },
+  {
+    title: 'ML Engineer',
+    description:
+      'Building models that turn messy, real world data into something usable, whether that means classifying information, predicting outcomes, or automating a task end to end. The technique fits the problem, not the reverse.',
+    interest: 'ML Engineer',
+  },
+  {
+    title: 'Data Engineer',
+    description:
+      'Building the pipelines and infrastructure that make data usable in the first place. Clean, structured data behind the scenes so everything built on top of it actually works.',
+    interest: 'Data Engineer',
+  },
+  {
+    title: 'AI Consultant',
+    description:
+      'Helping your organization cut through the noise on AI tools. What\'s actually worth adopting, what\'s hype, and how to roll it out without disrupting what already works.',
+    interest: 'AI Consultant',
+  },
+]
+
+export const bankeromAudience = [
+  {
+    title: 'Startups',
+    description: 'Ship AI features and data pipelines without hiring a full team first.',
+    interest: 'AI Engineer',
+  },
+  {
+    title: 'NGOs & mission orgs',
+    description: 'Tools that respect context, capacity, and the communities you serve.',
+    interest: 'AI Consultant',
+  },
+  {
+    title: 'Universities',
+    description: 'Curriculum, workshops, and technical partnerships grounded in real pedagogy.',
+    interest: 'Workshop or training',
+  },
+  {
+    title: 'Small business',
+    description: 'Websites, automation, and practical AI that pays for itself in time saved.',
+    interest: 'Web development',
+  },
+]
+
+export const bankeromEngagementSteps = [
+  {
+    step: '01',
+    title: 'Discovery',
+    description: '30-minute call to understand goals, constraints, and what success looks like.',
+  },
+  {
+    step: '02',
+    title: 'Scoped sprint',
+    description: 'Clear deliverables, timeline, and how we’ll work together (embedded or async).',
+  },
+  {
+    step: '03',
+    title: 'Build & iterate',
+    description: 'Weekly check-ins, working software or artifacts—not slide decks.',
+  },
+  {
+    step: '04',
+    title: 'Handoff & support',
+    description: 'Documentation, training, and optional ongoing support so it keeps working.',
+  },
+]
+
+export const bankeromServiceToc = [
+  { id: 'bankerom-ways', label: 'Ways to work' },
+  { id: 'bankerom-consulting', label: 'Consulting' },
+  { id: 'bankerom-web', label: 'Web dev' },
+  { id: 'bankerom-workshops', label: 'Workshops' },
+  { id: 'bankerom-speaking', label: 'Speaking' },
+]
+
+export const bankeromServiceOutcomes = {
+  consulting: [
+    'A prioritized roadmap—not a generic AI strategy deck',
+    'Working automations or integrations in your stack',
+    'Clear ownership of data, tools, and next steps for your team',
+  ],
+  web: [
+    'A live product or site you can show stakeholders',
+    'Modern stack (React/Next.js, APIs, databases) you can extend',
+    'Analytics-ready foundation for iteration after launch',
+  ],
+  workshops: [
+    'Hands-on practice with tools your team will actually use',
+    'Custom materials aligned to your workflows',
+    'Follow-up resources so learning continues after the session',
+  ],
+}
+
+export const bankeromProofQuotes = [
+  {
+    quote: 'Built for real users first—seniors navigating benefits, students learning in their language, teams scheduling by voice.',
+    attribution: 'Bankerom product philosophy',
+  },
+  {
+    quote: 'Curriculum structured around the Diné Philosophy of Education, with capstone work grounded in Indigenous innovation.',
+    attribution: 'AI & Indigenous Innovations · Navajo Technical University',
+  },
+]
+
+export const bankeromContactInterests = [
+  'Forward Deployed Engineer',
+  'AI Engineer',
+  'ML Engineer',
+  'Data Engineer',
+  'AI Consultant',
+  'Web development',
+  'Workshop or training',
+  'Speaking',
+  'Not sure yet',
+]
+
+export const bankeromTopStackNames = ['ChatGPT', 'Claude', 'Cursor', 'NotebookLM', 'Granola']
+
+/** Shorter preview on the main Bankerom page */
+export const bankeromHomeLearnPreviewNames = ['ChatGPT', 'Claude', 'Cursor']
+
+export const bankeromDefaultToolGuideSteps = [
+  'Sign up or open the tool once—do not rebuild your whole workflow on day one.',
+  'Pick one real task from this week (email, slide, spreadsheet row, or code file).',
+  'Compare the result to what you would have done manually; keep it only if it saves time or quality.',
+]
+
+export const bankeromToolGuides = {
+  ChatGPT: {
+    whenToUse: 'Fast drafts, brainstorming, and quick answers when you need speed over depth.',
+    steps: [
+      'Start with role + goal: “You are helping me…” and one concrete output format.',
+      'Paste only the context you need; ask for bullet points before long prose.',
+      'Ask it to list assumptions and what it would need to be more accurate.',
+    ],
+  },
+  Claude: {
+    whenToUse: 'Longer writing, careful reasoning, and anything that needs nuance or tone control.',
+    steps: [
+      'Give background in one short paragraph, then the task in a numbered list.',
+      'For edits, paste the draft and ask for tracked-style suggestions by section.',
+      'Use follow-ups to tighten voice: “shorter,” “more direct,” “for a nonprofit audience.”',
+    ],
+  },
+  Cursor: {
+    whenToUse: 'Building and shipping code when you want AI inside your editor, not copy-paste from a chat window.',
+    steps: [
+      'Open the repo and describe the outcome, not just the file to change.',
+      'Ask for a plan first on larger tasks, then implement step by step.',
+      'Review diffs like a PR—run the app and fix one issue at a time.',
+    ],
+  },
+  NotebookLM: {
+    whenToUse: 'Research when you have PDFs, notes, or sources and need synthesis grounded in your materials.',
+    steps: [
+      'Upload sources and ask for a one-page summary with citations to each doc.',
+      'Generate FAQs or briefing notes for meetings from the same source set.',
+      'Use audio overview for a first pass, then verify claims against the sources.',
+    ],
+  },
+  Granola: {
+    whenToUse: 'Meetings when you want notes and action items without typing during the call.',
+    steps: [
+      'Join the meeting with Granola running; confirm mic permissions once.',
+      'After the call, skim action items and assign owners in your task tool.',
+      'Export key decisions to Notion or email for teammates who were not there.',
+    ],
+  },
+}
+
+export const bankeromConsultingItems = [
+  'Setting up automation workflows so your team spends less time on repetitive tasks',
+  'Auditing your current data setup and cleaning it up',
+  'Helping you choose the right AI tools for your specific work instead of guessing',
+  'Building custom AI features into a product or platform you already have',
+  'Putting together a short term roadmap so AI adoption has a clear starting point, not just a pile of tools',
+  'Ongoing support after launch, so what gets built keeps working as your needs change',
+]
+
+export const bankeromWorkshopItems = [
+  'Teaching teams how to use AI tools like ChatGPT and Cursor in real workflows',
+  'Flexible formats: one on one sessions, small groups, class series, in person or Zoom, or a conference talk',
+  'A good fit for teams onboarding to AI, students, or organizations that want a focused session rather than an ongoing engagement',
+]
+
+export const bankeromWebExamples = [
+  {
+    name: 'Jow Calendar',
+    shortDesc: 'a voice first AI scheduling assistant.',
+    fullDesc: 'It lets people book meetings and manage their calendar by talking to it instead of clicking through menus.',
+    url: 'https://jowcalendar.com',
+    metric: '200+ users',
+    image: '/bankerom/projects/jow-calendar.png',
+  },
+  {
+    name: 'Kume\'s Kitchen',
+    shortDesc: 'a booking site for a private chef and cooking classes.',
+    fullDesc: 'It gives a small food business a real online presence, from menus to how clients get in touch.',
+    url: 'https://kumekitchen.vercel.app',
+    image: '/bankerom/projects/kumes-kitchen.png',
+  },
+  {
+    name: 'Naath AI',
+    shortDesc: 'an AI platform built to preserve and teach the Nuer language.',
+    fullDesc: 'It uses AI to make an underrepresented language searchable and learnable in a way it never has been online.',
+    url: 'https://naathai.vercel.app',
+    metric: '1.5M+ sentence pairs',
+    image: '/bankerom/projects/naath-ai.png',
+  },
+  {
+    name: 'Thok Nath',
+    shortDesc: 'an e-learning platform for Nuer language and lecture content.',
+    fullDesc: 'It brings structured lessons, lectures, and reference material together in one place for learners.',
+    url: 'https://thoknath.org',
+    image: '/bankerom/projects/thok-nath-home.png',
+  },
+]
+
+export const bankeromClaroExample = {
+  name: 'Claro',
+  shortDesc: 'a mobile-first platform helping seniors discover and apply for government benefits.',
+  fullDesc: 'Won Democracy Tech Champion 2026 at UC Berkeley SCET Demo Day and went on to compete at the Collider Cup.',
+  url: 'https://clarobenefits.com',
+  imageType: 'photo',
+  images: [
+    { src: '/bankerom/claro/demo-day-team-alt.jpg', alt: 'Claro team photo at Berkeley SCET' },
+    { src: '/bankerom/claro/demo-day-team.jpg', alt: 'Claro team at UC Berkeley SCET Demo Day' },
+    { src: '/bankerom/claro/democracy-tech-champion-team.jpg', alt: 'Claro team winning Democracy Tech Champion 2026' },
+    { src: '/bankerom/claro/democracy-tech-champion-solo.jpg', alt: 'Chuol Deng with Democracy Tech Champion trophy for Claro' },
+    { src: '/bankerom/claro/democracy-tech-presenting.jpg', alt: 'Chuol presenting Claro at Democracy Tech Demo Day' },
+    { src: '/bankerom/claro/democracy-tech-screen.jpg', alt: 'Claro Democracy Tech Champion 2026 presentation screen' },
+  ],
+  pdfLink: '/bankerom/claro/Claro_Presentation.pdf',
+  pdfLabel: 'View presentation (PDF)',
+}
+
 export const bankeromProofProjects = [
   {
     title: 'Naath AI',
