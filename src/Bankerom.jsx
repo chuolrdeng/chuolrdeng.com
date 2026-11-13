@@ -1,10 +1,8 @@
 import { useRef, useState, useEffect } from 'react'
-import { Link, Navigate, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { FaRegLightbulb } from 'react-icons/fa'
 import {
   bankeromTools,
-  bankeromProofProjects,
   quizCategories,
   bankeromConsultingItems,
   bankeromWorkshopItems,
@@ -12,13 +10,20 @@ import {
   bankeromClaroExample,
   bankeromServiceOutcomes,
   bankeromTopStackNames,
-  bankeromHomeLearnPreviewNames,
   bankeromToolGuides,
   bankeromDefaultToolGuideSteps,
   bankeromLearnMetaDescription,
 } from './bankeromData'
 import { bankeromContactUrl } from './bankerom/contactUrl'
+import { BankeromLayout } from './bankerom/BankeromLayout'
+import { BankeromHomePage } from './bankerom/BankeromHome'
+import { bankeromMetaDescription } from './bankerom/consultingData'
 import { useReducedMotion, fadeUpMotion, pageFade } from './bankerom/motion'
+import { trackBankeromResource } from './analytics'
+
+function onBankeromResourceClick(resource, location) {
+  return () => trackBankeromResource({ resource, location })
+}
 import {
   BankeromJsonLd,
   useBankeromDocumentMeta,
@@ -46,14 +51,6 @@ const stagger = {
     opacity: 1,
     transition: { staggerChildren: 0.1, delayChildren: 0.1 },
   },
-}
-
-function usePageTitle(title) {
-  useEffect(() => {
-    const base = 'Chuol Ruei Deng'
-    document.title = title ? `${title} | ${base}` : base
-    return () => { document.title = base }
-  }, [title])
 }
 
 function BackToTop() {
@@ -93,7 +90,7 @@ function BankeromEyebrow({ linked = false }) {
   return null
 }
 
-function BankeromShell({
+function BankeromLegacyShell({
   title,
   documentTitle,
   linkEyebrow = false,
@@ -105,78 +102,47 @@ function BankeromShell({
   const isInView = useInView(ref, { once: true, margin: '-60px' })
   const reducedMotion = useReducedMotion()
   const pageMotion = pageFade(reducedMotion)
-  usePageTitle(documentTitle)
   useBankeromDocumentMeta(enableBankeromMeta, metaDescription)
 
-  return (
-    <motion.main
-      ref={ref}
-      className="page-layout bankerom-page"
-      initial={pageMotion.initial}
-      animate={pageMotion.animate}
-      transition={pageMotion.transition}
-    >
-      <section className="section">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
-        >
-          {linkEyebrow && (
-            <p className="bankerom-eyebrow">
-              <Link to="/bankerom">← Bankerom</Link>
-            </p>
-          )}
-          {title}
-        </motion.div>
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate={isInView ? 'show' : 'hidden'}
-        >
-          {children}
-        </motion.div>
-      </section>
-      <BackToTop />
-    </motion.main>
-  )
-}
-
-function BankeromLearnSection() {
-  const previewTools = bankeromHomeLearnPreviewNames
-    .map((name) => bankeromTools.find((t) => t.name === name))
-    .filter(Boolean)
+  const banner = linkEyebrow ? (
+    <div className="bk-services-banner">
+      <div className="wrap">
+        <Link to="/bankerom">← Bankerom home</Link>
+        {' · '}
+        Packages and pricing live on{' '}
+        <Link to="/bankerom#packages">Bankerom home</Link>.
+      </div>
+    </div>
+  ) : null
 
   return (
-    <motion.section
-      id="bankerom-learn"
-      className="bankerom-learn-on-main"
-      variants={fadeUp}
-      aria-labelledby="bankerom-learn-heading"
+    <BankeromLayout
+      pageTitle={documentTitle || 'Bankerom'}
+      metaDescription={metaDescription}
+      banner={banner}
     >
-      <div className="bankerom-learn-on-main-header">
-        <FaRegLightbulb className="bankerom-path-icon" aria-hidden="true" />
-        <div>
-          <h2 id="bankerom-learn-heading" className="bankerom-top-stack-heading">Learn — tool preview</h2>
-          <p className="bankerom-top-stack-desc">
-            A taste of the full guide: expand any card for a short playbook. No need to leave this page to understand how I use these tools.
-          </p>
-        </div>
-      </div>
-      <div className="bankerom-home-learn-grid">
-        {previewTools.map((tool) => (
-          <ToolCard key={tool.name} tool={tool} defaultExpanded />
-        ))}
-      </div>
-      <div className="bankerom-learn-on-main-footer">
-        <Link to="/bankerom/learn" className="link-button">
-          Open full tool library & quiz
-        </Link>
-        <p className="bankerom-learn-on-main-note">
-          {bankeromTools.length}+ tools with search, categories, and a two-question recommender.
-        </p>
-      </div>
-    </motion.section>
+      <motion.div
+        ref={ref}
+        className="page-layout bankerom-page"
+        initial={pageMotion.initial}
+        animate={pageMotion.animate}
+        transition={pageMotion.transition}
+      >
+        <section className="section">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+          >
+            {title}
+          </motion.div>
+          <motion.div variants={stagger} initial="hidden" animate={isInView ? 'show' : 'hidden'}>
+            {children}
+          </motion.div>
+        </section>
+        <BackToTop />
+      </motion.div>
+    </BankeromLayout>
   )
 }
 
@@ -196,12 +162,12 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
           <div className="bankerom-hero-actions">
             <Link
               to={bankeromContactUrl({ interest: 'Not sure yet', subject: 'Bankerom project inquiry' })}
-              className="link-button"
+              className="btn"
               onClick={() => trackBankeromCta('hero')}
             >
               Get in touch
             </Link>
-            <Link to="/projects" className="bankerom-button-secondary">
+            <Link to="/projects" className="btn ghost">
               See projects
             </Link>
           </div>
@@ -301,7 +267,7 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
         <p className="bankerom-cta-heading">Ready to start a project?</p>
         <Link
           to={bankeromContactUrl({ interest: 'Not sure yet', subject: 'Bankerom — Ready to start' })}
-          className="link-button"
+          className="btn"
           onClick={() => trackBankeromCta('footer')}
         >
           Get in touch
@@ -312,63 +278,7 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
 }
 
 export function BankeromPage() {
-  const location = useLocation()
-
-  useEffect(() => {
-    if (!location.hash) return
-    const id = location.hash.replace('#', '')
-    const known = ['bankerom-services', 'bankerom-ways', 'bankerom-consulting', 'bankerom-web', 'bankerom-workshops', 'bankerom-speaking', 'bankerom-learn', 'services']
-    if (!known.includes(id)) return
-    const target = document.getElementById(id === 'services' ? 'bankerom-services' : id)
-    if (!target) return
-    const timer = window.setTimeout(() => {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    }, 100)
-    return () => window.clearTimeout(timer)
-  }, [location.pathname, location.hash])
-
-  return (
-    <>
-      <BankeromJsonLd />
-      <BankeromShell
-      enableBankeromMeta
-      documentTitle="Bankerom"
-      title={
-        <>
-          <p className="bankerom-eyebrow">Bankerom</p>
-          <h1 className="projects-section-title bankerom-mission-title">
-            <span style={{ color: 'var(--color-maroon)' }}>AI and data built for real context,</span>{' '}
-            <em>not demos.</em>
-          </h1>
-        </>
-      }
-    >
-      <motion.div className="bankerom-intro-text" variants={fadeUp}>
-        <p>
-          Bankerom helps startups, businesses, NGOs, and universities put <Accent>AI and data tools</Accent> to real use. Most people do not need another article about what AI can do. They need someone to show them how to use it, or to build it for them.
-        </p>
-        <p className="bankerom-mission-proof">
-          Built Claro (Demo Day winner), Naath AI, Jow Calendar, and a 16-week AI curriculum at Navajo Technical University in partnership with UC Berkeley.
-        </p>
-        <p>
-          Everything below is what you get when you work with Bankerom — <Accent>services, proof, and teaching</Accent> on one page. For tool picks and guides, see <Link to="/bankerom/learn">Learn</Link>.
-        </p>
-      </motion.div>
-
-      <motion.div variants={fadeUp}>
-        <BankeromPrimaryNav />
-      </motion.div>
-
-      <motion.div variants={fadeUp}>
-        <h2 className="bankerom-services-section-title">Services</h2>
-      </motion.div>
-
-      <BankeromServicesContent sectionId="bankerom-services" showIntro />
-
-      <BankeromLearnSection />
-    </BankeromShell>
-    </>
-  )
+  return <BankeromHomePage />
 }
 
 export function BankeromLearnPage() {
@@ -441,7 +351,7 @@ export function BankeromLearnPage() {
   const worthTools = filteredTools.filter((t) => t.tag === 'Worth knowing')
 
   return (
-    <BankeromShell
+    <BankeromLegacyShell
       documentTitle="Learn"
       linkEyebrow
       enableBankeromMeta
@@ -453,6 +363,10 @@ export function BankeromLearnPage() {
         </>
       }
     >
+      <motion.div variants={fadeUp}>
+        <BankeromPrimaryNav />
+      </motion.div>
+
       <BankeromTopStack />
 
       <motion.div className="bankerom-search-section" variants={fadeUp}>
@@ -490,7 +404,7 @@ export function BankeromLearnPage() {
         <p className="bankerom-quiz-intro">Answer a few quick questions and I'll point you to two or three tools from this list worth trying first.</p>
 
         {!showQuiz ? (
-          <button onClick={() => setShowQuiz(true)} className="link-button">
+          <button type="button" onClick={() => setShowQuiz(true)} className="btn">
             Take the quiz
           </button>
         ) : (
@@ -532,7 +446,7 @@ export function BankeromLearnPage() {
                     <ToolCard key={tool.name} tool={tool} compact />
                   ))}
                 </div>
-                <button onClick={handleQuizReset} className="link-button">
+                <button type="button" onClick={handleQuizReset} className="btn ghost">
                   Start over
                 </button>
               </div>
@@ -587,7 +501,7 @@ export function BankeromLearnPage() {
           ))}
         </motion.div>
       )}
-    </BankeromShell>
+    </BankeromLegacyShell>
   )
 }
 
@@ -1137,6 +1051,7 @@ function EventCard({ event, onPhotoClick }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bankerom-event-card-pdf-link"
+                onClick={onBankeromResourceClick(event.title, 'event_card')}
               >
                 {event.pdfLabel}
               </a>
@@ -1161,6 +1076,7 @@ function EventCard({ event, onPhotoClick }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bankerom-event-details-pdf-link"
+                  onClick={onBankeromResourceClick(event.title, 'event_details')}
                 >
                   {event.pdfLabel || 'View presentation (PDF)'}
                 </a>
@@ -1445,6 +1361,7 @@ function ProjectCard({ example, featured = false }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bankerom-example-pdf-link"
+                onClick={onBankeromResourceClick(example.title, 'example_card')}
               >
                 {example.pdfLabel || 'View presentation (PDF)'}
               </a>
@@ -1457,5 +1374,34 @@ function ProjectCard({ example, featured = false }) {
 }
 
 export function BankeromServicesPage() {
-  return <Navigate to="/bankerom#bankerom-services" replace />
+  return (
+    <BankeromLegacyShell
+      enableBankeromMeta
+      documentTitle="Services"
+      metaDescription={bankeromMetaDescription}
+      linkEyebrow
+      title={
+        <>
+          <p className="bankerom-eyebrow">Services</p>
+          <h1 className="projects-section-title bankerom-mission-title">
+            <span className="bankerom-hero-accent">AI and data built for real context,</span>{' '}
+            <em>not demos.</em>
+          </h1>
+        </>
+      }
+    >
+      <motion.div className="bankerom-intro-text" variants={fadeUp}>
+        <p>
+          Full detail on consulting, web builds, workshops, and speaking — the long-form view behind the{' '}
+          <Link to="/bankerom#packages">package ladder on the home page</Link>.
+        </p>
+      </motion.div>
+
+      <motion.div variants={fadeUp}>
+        <BankeromPrimaryNav />
+      </motion.div>
+
+      <BankeromServicesContent sectionId="bankerom-services" showIntro />
+    </BankeromLegacyShell>
+  )
 }

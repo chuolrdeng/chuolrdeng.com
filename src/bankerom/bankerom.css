@@ -1,0 +1,1396 @@
+/* Bankerom experience — scoped under .bankerom-root (prototype styling) */
+
+.bankerom-root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  --bg: #fff;
+  --surface: #f5f5f6;
+  --text: #1f2328;
+  --muted: #5b6068;
+  --line: #dcdde0;
+  --brand: #6b1d2e;
+  --on-brand: #fff;
+  --teal: #0f7c80;
+  --on-teal: #fff;
+  --sun: #d9a82b;
+  --on-sun: #1f1a10;
+  color-scheme: light;
+  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.65 Lora, Georgia, 'Times New Roman', serif;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html[data-theme='dark'] .bankerom-root,
+.bankerom-root[data-theme='dark'] {
+  --bg: #17181b;
+  --surface: #212328;
+  --text: #eeeff1;
+  --muted: #a5a9b2;
+  --line: #33363d;
+  --brand: #8a2a40;
+  --teal: #3cc1bb;
+  --on-teal: #0e1a1a;
+  color-scheme: dark;
+}
+
+.bankerom-root *,
+.bankerom-root *::before,
+.bankerom-root *::after {
+  box-sizing: border-box;
+}
+
+.bankerom-root h1,
+.bankerom-root h2,
+.bankerom-root h3 {
+  font-family: Lora, Georgia, serif;
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.bankerom-root button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.bankerom-root a {
+  color: inherit;
+}
+
+.bankerom-root :focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+}
+
+.bankerom-root .wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+.bankerom-root .btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 24px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.bankerom-root .btn.ghost {
+  background: transparent;
+  color: inherit;
+  border: 2px solid currentColor;
+}
+
+.bankerom-root .bbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top, 0px);
+  isolation: isolate;
+}
+
+.bankerom-root .bbar__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 20px;
+  min-height: 72px;
+  position: relative;
+  z-index: 2;
+}
+
+.bankerom-root .logo {
+  font: 700 clamp(22px, 2.1vw, 25px) Lora, Georgia, serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.bankerom-root .bbar__nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 20px);
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.bankerom-root .bbar__nav-primary {
+  display: contents;
+}
+
+.bankerom-root .bbar__nav-secondary,
+.bankerom-root .bbar__nav-mobile-only {
+  display: none;
+}
+
+.bankerom-root .bbar__link {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.3;
+  background: none;
+  border: 0;
+  padding: 9px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.28s ease,
+    border-color 0.28s ease,
+    transform 0.22s ease,
+    opacity 0.22s ease;
+}
+
+.bankerom-root .bbar__link:hover,
+.bankerom-root .bbar__link.is-active,
+.bankerom-root .bbar__link.active {
+  color: var(--text);
+  transform: translateY(-1px);
+  border-bottom-color: color-mix(in srgb, var(--teal) 55%, transparent);
+}
+
+.bankerom-root .bbar__link.is-active,
+.bankerom-root .bbar__link.active {
+  border-bottom-color: var(--teal);
+  font-weight: 600;
+}
+
+.bankerom-root .bbar__cta,
+.bankerom-root .bbar__nav-cta {
+  background: var(--brand);
+  color: var(--on-brand) !important;
+  transition: transform 0.22s ease, box-shadow 0.28s ease, filter 0.22s ease;
+}
+
+.bankerom-root .bbar__cta:hover,
+.bankerom-root .bbar__nav-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand) 35%, transparent);
+}
+
+.bankerom-root .bbar__end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.bankerom-root .bbar__cta {
+  padding: 9px 16px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.bankerom-root .bbar__tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bankerom-root .bbar__util {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.bankerom-root .bbar__util:hover {
+  border-color: var(--muted);
+}
+
+.bankerom-root .bbar__util--theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  font-size: 0.95rem;
+}
+
+.bankerom-root .bbar .exit,
+.bankerom-root .bbar__util.bbar__util--exit {
+  font-size: 15px;
+}
+
+.bankerom-root .exit {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-size: 15px;
+}
+
+.bankerom-root .bbar .btn {
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.bankerom-root .bbar__menu {
+  display: none;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.bankerom-root .bbar__menu-lines,
+.bankerom-root .bbar__menu-lines::before,
+.bankerom-root .bbar__menu-lines::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 1px;
+  position: relative;
+}
+
+.bankerom-root .bbar__menu-lines::before,
+.bankerom-root .bbar__menu-lines::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.bankerom-root .bbar__menu-lines::before {
+  top: -6px;
+}
+
+.bankerom-root .bbar__menu-lines::after {
+  top: 6px;
+}
+
+.bankerom-root .bbar__menu.is-open .bbar__menu-lines {
+  background: transparent;
+}
+
+.bankerom-root .bbar__menu.is-open .bbar__menu-lines::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.bankerom-root .bbar__menu.is-open .bbar__menu-lines::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.bankerom-root .bbar__backdrop {
+  display: none;
+}
+
+.bankerom-root .hero {
+  background: var(--brand);
+  color: var(--on-brand);
+  padding: 80px 0 90px;
+}
+
+.bankerom-root .hero .wrap {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.bankerom-root .hero h1 {
+  font-size: clamp(40px, 6vw, 76px);
+}
+
+.bankerom-root .hero p {
+  font-size: 19px;
+  max-width: 44ch;
+  opacity: 0.92;
+  margin: 24px 0 32px;
+}
+
+.bankerom-root .hero .row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bankerom-root .chat,
+.bankerom-root .hero-scorecard {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 22px 20px;
+  box-shadow: 0 24px 60px rgba(8, 10, 60, 0.35);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.bankerom-root .hero-scorecard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 64px rgba(8, 10, 60, 0.42);
+}
+
+.bankerom-root .hero-scorecard small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.bankerom-root .hero-scorecard__title {
+  font-size: 1.35rem;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.bankerom-root .hero-scorecard p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.bankerom-root .hero-scorecard__btn {
+  width: 100%;
+}
+
+.bankerom-root .hero-scorecard__foot {
+  margin: 14px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bankerom-root .hero-scorecard__foot a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.bankerom-root .chat small {
+  color: var(--muted);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.bankerom-root .q,
+.bankerom-root .a {
+  padding: 11px 14px;
+  border-radius: 14px;
+  margin: 8px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  max-width: 92%;
+}
+
+.bankerom-root .q {
+  background: var(--bg);
+  margin-left: auto;
+}
+
+.bankerom-root .a {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.bankerom-root .a i {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 6px;
+}
+
+.bankerom-root .cursor::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: -2px;
+  animation: bk-blink 1s steps(2) infinite;
+}
+
+@keyframes bk-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Marketing home sections only — Learn/Services use `.bankerom-page .section` (App.css). */
+.bankerom-root .bk-main:not(.bk-main--legacy) section {
+  padding: 84px 0;
+}
+
+.bankerom-root section h2 {
+  font-size: clamp(32px, 4.4vw, 52px);
+  max-width: 18ch;
+}
+
+.bankerom-root .lede {
+  color: var(--muted);
+  max-width: 56ch;
+  margin: 16px 0 40px;
+}
+
+.bankerom-root .ladder {
+  border-top: 2px solid var(--text);
+}
+
+.bankerom-root .ladder .rung {
+  transition: background 0.28s ease;
+}
+
+.bankerom-root .ladder .rung:hover {
+  background: color-mix(in srgb, var(--teal) 6%, transparent);
+}
+
+.bankerom-root .rung {
+  display: grid;
+  grid-template-columns: 1.1fr 2fr 0.8fr 0.8fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.bankerom-root .rung h3 {
+  font-size: 24px;
+}
+
+.bankerom-root .rung p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bankerom-root .tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+
+.bankerom-root .tag.b {
+  background: var(--teal);
+  color: var(--on-teal);
+}
+
+.bankerom-root .tag.r {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.bankerom-root .price {
+  font-weight: 700;
+}
+
+.bankerom-root .price span,
+.bankerom-root .time span {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.bankerom-root .alt {
+  background: var(--surface);
+}
+
+.bankerom-root .two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+
+.bankerom-root .ind {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bankerom-root .ind li {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bankerom-root .ind b {
+  display: block;
+  font-size: 19px;
+}
+
+.bankerom-root .ind span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bankerom-root .learn {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.bankerom-root .learn div {
+  padding: 28px;
+  background: var(--bg);
+}
+
+.bankerom-root .learn h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.bankerom-root .learn p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bankerom-root .work {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.bankerom-root .work a,
+.bankerom-root .work button.work-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 26px;
+  text-decoration: none;
+  min-height: 210px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.bankerom-root .work a:first-child,
+.bankerom-root .work button.work-card:first-child {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.bankerom-root .work a:first-child p,
+.bankerom-root .work button.work-card:first-child p {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.bankerom-root .work h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.bankerom-root .work p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bankerom-root .steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  counter-reset: s;
+}
+
+.bankerom-root .steps div {
+  border-top: 4px solid var(--teal);
+  padding-top: 16px;
+}
+
+.bankerom-root .steps div::before {
+  counter-increment: s;
+  content: counter(s);
+  font: 700 34px Lora, Georgia, serif;
+  color: var(--teal);
+}
+
+.bankerom-root .steps h3 {
+  font-size: 22px;
+  margin: 6px 0 8px;
+}
+
+.bankerom-root .steps p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bankerom-root .start {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.bankerom-root .start .lede {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.bankerom-root .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.bankerom-root .chip {
+  background: transparent;
+  color: inherit;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 500;
+}
+
+.bankerom-root .chip[aria-pressed='true'] {
+  background: var(--sun);
+  color: var(--on-sun);
+  border-color: var(--sun);
+  font-weight: 700;
+}
+
+.bankerom-root .rec {
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+}
+
+.bankerom-root .rec h3 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.bankerom-root .rec p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.bankerom-root .rec ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.bankerom-root .rec .meta {
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.bankerom-root .rec-actions {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.bankerom-root .bk-footer {
+  padding: 48px 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.bankerom-root .bk-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.bankerom-root .bk-footer__links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bankerom-root .bk-footer__links a {
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.bankerom-root .bk-footer__links a:hover {
+  text-decoration: underline;
+}
+
+.bankerom-root .strip {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+}
+
+.bankerom-root .strip .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  justify-content: space-between;
+}
+
+.bankerom-root .strip b {
+  display: block;
+  font-size: 15px;
+}
+
+.bankerom-root .strip span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.bankerom-root details {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.bankerom-root summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.bankerom-root details p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.bankerom-root .bk-learn-cta {
+  margin-top: 24px;
+}
+
+.bankerom-root .bk-services-banner {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bankerom-root .bk-services-banner a {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.bankerom-root .bk-main--legacy {
+  padding-top: 0;
+  background: var(--bg);
+}
+
+/* Learn / Services: map portfolio utility tokens → Bankerom palette */
+.bankerom-hero-accent {
+  color: var(--brand);
+}
+
+.bankerom-root .bankerom-page {
+  --color-maroon: var(--brand);
+  --color-maroon-hover: color-mix(in srgb, var(--brand) 85%, white);
+  --color-gold: var(--sun);
+  --color-gold-light: var(--sun);
+  --color-accent: var(--teal);
+  --color-text: var(--text);
+  --color-text-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-gray-bg: var(--surface);
+  --color-border: var(--line);
+  --color-elevated: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  --color-tag-bg: color-mix(in srgb, var(--sun) 14%, var(--surface));
+  --color-tag-border: color-mix(in srgb, var(--line) 80%, var(--sun));
+  --color-tag-text: var(--sun);
+  --color-warm-accent: var(--sun);
+  --color-warm-muted: var(--brand);
+  --color-sticky-chrome: color-mix(in srgb, var(--bg) 92%, transparent);
+}
+
+.bankerom-root .bk-sr-anchor {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+}
+
+.bankerom-root #packages,
+.bankerom-root #packages-pricing,
+.bankerom-root #trust {
+  scroll-margin-top: calc(72px + env(safe-area-inset-top, 0px));
+}
+
+.bankerom-root .bk-pricing-detail {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 2px solid var(--line);
+  animation: bk-fade-up 0.55s ease both;
+}
+
+.bankerom-root .bk-pricing-detail__title {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  margin: 0 0 8px;
+}
+
+.bankerom-root .bk-pricing-detail__subtitle {
+  font-size: clamp(1.25rem, 2.5vw, 1.6rem);
+  margin: 36px 0 10px;
+}
+
+@keyframes bk-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Case overlay (phase B: simple inline modal) */
+.bankerom-root #bk-panel {
+  position: fixed;
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  background: var(--bg);
+  overflow: auto;
+}
+
+.bankerom-root .pbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+
+.bankerom-root .pin {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.bankerom-root .pin h2 {
+  font-size: clamp(30px, 5vw, 48px);
+  margin-bottom: 12px;
+  max-width: none;
+}
+
+.bankerom-root .case dl {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px 24px;
+  margin: 28px 0;
+}
+
+.bankerom-root .case dt {
+  font-weight: 700;
+}
+
+.bankerom-root .case dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bankerom-root .row2 {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  align-items: center;
+}
+
+.bankerom-root .bp {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.bankerom-root .prog {
+  height: 6px;
+  background: var(--line);
+  border-radius: 9px;
+  margin: 20px 0 28px;
+  overflow: hidden;
+}
+
+.bankerom-root .prog i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+
+.bankerom-root .opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin: 10px 0;
+}
+
+.bankerom-root .opt:hover,
+.bankerom-root .opt[aria-pressed='true'] {
+  border-color: var(--teal);
+}
+
+.bankerom-root .field {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+
+.bankerom-root .field input,
+.bankerom-root .field textarea {
+  font: inherit;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
+.bankerom-root .bk-contact {
+  padding: 48px 0 80px;
+  max-width: 640px;
+}
+
+.bankerom-root .bk-contact__title {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  margin: 0 0 12px;
+}
+
+.bankerom-root .bk-contact__lede {
+  margin: 0 0 28px;
+  max-width: 52ch;
+}
+
+.bankerom-root .bk-contact-form {
+  gap: 1rem;
+}
+
+.bankerom-root .bk-contact-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bankerom-root .bk-contact-row label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.bankerom-root .bk-contact-row input,
+.bankerom-root .bk-contact-row textarea,
+.bankerom-root .bk-contact-select {
+  font: inherit;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
+.bankerom-root .bk-contact-pkg {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--teal);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+  font-size: 0.95rem;
+}
+
+.bankerom-root .bk-contact-error {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #c44;
+  background: color-mix(in srgb, #c44 10%, var(--surface));
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.bankerom-root .bk-contact-actions {
+  margin-top: 8px;
+}
+
+.bankerom-root .bk-contact-success {
+  padding: 32px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-align: center;
+}
+
+.bankerom-root .bk-contact-success__title {
+  margin: 16px 0 8px;
+  font-size: 1.5rem;
+}
+
+.bankerom-root .bk-contact-success__body {
+  margin: 0;
+  color: var(--muted);
+}
+
+.bankerom-root .bk-contact__aside {
+  margin-top: 32px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.bankerom-root .bk-contact__aside a {
+  color: var(--teal);
+}
+
+.bankerom-root .slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 18px;
+}
+
+.bankerom-root .slot {
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 9px 14px;
+}
+
+.bankerom-root .slot[aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
+}
+
+.bankerom-root .slot:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.bankerom-root .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bankerom-root .inb {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.bankerom-root .inb td,
+.bankerom-root .inb th {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.bankerom-root .bar2 {
+  height: 12px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.bankerom-root .bar2 i {
+  display: block;
+  height: 100%;
+  background: var(--teal);
+}
+
+.bankerom-root .bk-table-scroll {
+  overflow-x: auto;
+}
+
+.bankerom-root .bk-alert {
+  color: #c2362b;
+  min-height: 1.4em;
+}
+
+.bankerom-root #bk-panel {
+  z-index: 80;
+}
+
+#bk-wipe {
+  position: fixed;
+  inset: 0;
+  background: #6b1d2e;
+  z-index: 99;
+  pointer-events: none;
+  clip-path: circle(0 at 50% 50%);
+}
+
+html[data-theme='dark'] #bk-wipe {
+  background: #8a2a40;
+}
+
+.app--bankerom .footer,
+.app--bankerom .header,
+.app--bankerom .skip-link {
+  display: none !important;
+}
+
+.app--bankerom #main-content {
+  outline: none;
+}
+
+html:has(.app--bankerom) {
+  scroll-padding-top: 70px;
+}
+
+@media (max-width: 1080px) {
+  .bankerom-root .bbar__inner {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .bankerom-root .bbar__tools {
+    display: none;
+  }
+
+  .bankerom-root .bbar__cta {
+    display: none;
+  }
+
+  .bankerom-root .bbar__menu {
+    display: inline-flex;
+  }
+
+  .bankerom-root .bbar__nav {
+    display: none;
+    position: fixed;
+    top: calc(72px + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    padding: 8px 20px 32px;
+    background: var(--bg);
+    overflow-y: auto;
+  }
+
+  .bankerom-root .bbar__nav.is-open {
+    display: flex;
+  }
+
+  .bankerom-root .bbar__nav-primary {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
+  .bankerom-root .bbar__nav-secondary {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .bankerom-root .bbar__nav-mobile-only {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .bankerom-root .bbar__nav-cta {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .bankerom-root .bbar__nav-utils {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .bankerom-root .bbar__nav-utils .bbar__util {
+    width: 100%;
+    text-align: center;
+  }
+
+  .bankerom-root .bbar__link {
+    font-size: 17px;
+    text-align: left;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    white-space: normal;
+  }
+
+  .bankerom-root .bbar__link.is-active,
+  .bankerom-root .bbar__link.active {
+    border-bottom-color: var(--line);
+    color: var(--brand);
+  }
+
+  .bankerom-root .bbar__link--secondary {
+    font-size: 15px;
+    color: var(--muted);
+    border-bottom: 0;
+    padding-top: 10px;
+  }
+
+  .bankerom-root .bbar__backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: rgba(15, 17, 22, 0.35);
+    cursor: pointer;
+  }
+}
+
+@media (max-width: 860px) {
+  .bankerom-root .lg {
+    display: none;
+  }
+
+  .bankerom-root .bbar__inner {
+    padding: 0 12px;
+    min-height: 56px;
+  }
+
+  .bankerom-root .bbar__nav {
+    top: calc(56px + env(safe-area-inset-top, 0px));
+  }
+
+  .bankerom-root .exit {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .bankerom-root .hero .wrap,
+  .bankerom-root .two,
+  .bankerom-root .rec,
+  .bankerom-root .work {
+    grid-template-columns: 1fr;
+  }
+
+  .bankerom-root .hero {
+    padding: 56px 0;
+  }
+
+  .bankerom-root .rung {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bankerom-root .rung p {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+
+  .bankerom-root .learn,
+  .bankerom-root .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .bankerom-root .learn div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bankerom-root .bk-main:not(.bk-main--legacy) section {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .bankerom-root .case dl {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bankerom-root .cursor::after {
+    animation: none !important;
+  }
+}
+
+/* Learn / Services legacy pages — align with marketing home */
+.bankerom-root .bankerom-page .page-title,
+.bankerom-root .bankerom-page .projects-section-title,
+.bankerom-root .bankerom-page .bankerom-services-section-title,
+.bankerom-root .bankerom-page .bankerom-service-heading {
+  font-family: Lora, Georgia, 'Times New Roman', serif;
+}
+
+.bankerom-root .bankerom-page #main-content a:where(
+  :not(.btn):not(.bbar__cta):not(.bbar__nav-cta):not(.bbar__link):not(.bankerom-subnav-link):not(.bankerom-section-nav-link):not(.bankerom-tool-link):not(.bankerom-path-link):not(.bankerom-example-site-link):not(.bankerom-example-pdf-link):not(.skip-link):not(.back-to-top)
+) {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.bankerom-root .bankerom-page #main-content a:where(
+  :not(.btn):not(.bbar__cta):not(.bbar__nav-cta):not(.bbar__link):not(.bankerom-subnav-link):not(.bankerom-section-nav-link):not(.bankerom-tool-link):not(.bankerom-path-link):not(.bankerom-example-site-link):not(.bankerom-example-pdf-link):not(.skip-link):not(.back-to-top)
+):hover {
+  color: color-mix(in srgb, var(--teal) 82%, white);
+}
+
+.bankerom-root .bankerom-page .bankerom-hero-actions {
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.bankerom-root .bankerom-page .bankerom-hero-actions .btn.ghost {
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.bankerom-root .bankerom-page .bankerom-final-cta .btn {
+  margin-top: 0.35rem;
+}
+
+.bankerom-root .bankerom-page .bankerom-mid-cta .btn {
+  flex-shrink: 0;
+}

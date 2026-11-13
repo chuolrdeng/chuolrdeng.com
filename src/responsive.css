@@ -1,0 +1,224 @@
+/**
+ * Cross-device layout polish — portfolio + shared chrome.
+ * Breakpoints align with landing (900px) and Bankerom nav (1080px).
+ */
+
+#main-content {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Landing hero — stacked layout should not reserve desktop offset */
+@media (max-width: 899px) {
+  .header-shell {
+    padding-left: max(0.85rem, env(safe-area-inset-left));
+    padding-right: max(0.85rem, env(safe-area-inset-right));
+    gap: 0.5rem;
+  }
+
+  .header-logo {
+    height: 46px;
+    max-width: min(200px, 38vw);
+  }
+
+  .header-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    max-width: none;
+  }
+
+  .header-nav .header-link {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .landing-page {
+    padding: 1.75rem max(1rem, env(safe-area-inset-left)) 2rem max(1rem, env(safe-area-inset-right));
+    align-items: flex-start;
+  }
+
+  .landing-title {
+    font-size: clamp(1.85rem, 7.5vw, 2.35rem);
+    text-align: left;
+  }
+
+  .landing-subtitle {
+    font-size: 1.02rem;
+    text-align: left;
+  }
+
+  .landing-bio {
+    padding-top: 0.25rem;
+    text-align: left;
+  }
+
+  .landing-bio-text p {
+    text-align: left;
+    hyphens: auto;
+    text-align-last: left;
+  }
+
+  .landing-sections {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .section {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .cv-view-btn {
+    width: min(100%, 22rem);
+    letter-spacing: 0.08em;
+  }
+
+  .selected-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-bento {
+    grid-template-columns: 1fr !important;
+  }
+
+  .work-bento .work-card--span-2 {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+/* CV experience sticky chips sit below header on all phones */
+.cv-experience-subnav {
+  top: calc(var(--site-header-height, 4.25rem) + env(safe-area-inset-top, 0px) + 0.15rem);
+}
+
+@media (max-width: 768px) {
+  .cv-timeline-company {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    overflow-wrap: anywhere;
+  }
+
+  .cv-timeline-card {
+    padding: 1.25rem;
+  }
+
+  .cv-leadership-dates {
+    white-space: normal;
+    text-align: right;
+  }
+
+  .cv-leadership-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .cv-research-card {
+    padding: 1.35rem;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-research-title {
+    font-size: clamp(1.15rem, 4.5vw, 1.5rem);
+  }
+
+  .cv-experience-subnav-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Projects — wide horizontal padding only on large screens */
+@media (max-width: 1024px) {
+  .projects-page .section {
+    padding-left: max(1.15rem, env(safe-area-inset-left));
+    padding-right: max(1.15rem, env(safe-area-inset-right));
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-section-title {
+    margin-top: 0;
+  }
+
+  .projects-lens-chip {
+    min-height: 44px;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .work-card__actions {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .work-card__cta,
+  .work-card__link,
+  .work-card__expand {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* Footer */
+@media (max-width: 640px) {
+  .footer-credit {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .footer-analytics-note {
+    display: block;
+    margin-top: 0.35rem;
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .footer-inner {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* Contact — prevent iOS zoom + comfortable tap targets */
+.contact-form .contact-submit,
+.contact-form input,
+.contact-form textarea,
+.contact-form select,
+.bk-contact-form .btn.bp {
+  font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .contact-form,
+  .bk-contact-form {
+    max-width: 100%;
+  }
+
+  .form-actions .contact-submit,
+  .bk-contact-actions .btn.bp {
+    width: 100%;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .bankerom-root .bbar__util,
+  .bankerom-root .bbar__menu {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .bankerom-root .btn.bp,
+  .bankerom-root .bbar__cta {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

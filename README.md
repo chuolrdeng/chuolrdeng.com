@@ -25,3 +25,7 @@ npm run build
 ```
 
 Output is in `dist/`. Deploy that folder to any static host (Vercel, Netlify, GitHub Pages, etc.).
+
+## Analytics
+
+Vercel Web Analytics, Speed Insights, and custom conversion events (contact, CV/thesis PDFs, Bankerom funnel) are wired in the app. After deploy, enable **Analytics** and **Speed Insights** in the Vercel project settings. Event names and properties are documented in [`docs/ANALYTICS.md`](docs/ANALYTICS.md).

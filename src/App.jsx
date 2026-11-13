@@ -1,21 +1,24 @@
 import { useRef, useState, useEffect } from 'react'
-import { Routes, Route, Link, NavLink, useLocation, useSearchParams } from 'react-router-dom'
+import { Routes, Route, Link, NavLink, useLocation, useSearchParams, Navigate } from 'react-router-dom'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
-import { Analytics } from '@vercel/analytics/react'
+import { propsForDocumentClick, trackOutboundLink, trackSiteTransition } from './analytics'
+import { VercelObservability } from './VercelObservability'
 import {
   bioContent,
   cvPdfUrl,
   cvEducationEntries,
   researchPaper,
-  projects,
   footerSocials,
   educationEntries,
   organizationEntries,
   aboutBackground,
   aboutCoverage,
 } from './data'
-import { bankeromContactInterests } from './bankeromData'
-import { FaGithub, FaLinkedinIn, FaInstagram, FaEnvelope } from 'react-icons/fa'
+import { ContactForm } from './contact/ContactForm'
+import { BankeromContactPage } from './bankerom/BankeromContactPage'
+import { FaGithub, FaLinkedinIn, FaInstagram, FaEnvelope, FaSun, FaMoon } from 'react-icons/fa'
+import { useSiteTheme } from './useSiteTheme'
+import { useScrollRestoration } from './useScrollRestoration'
 import { BankeromPage, BankeromLearnPage, BankeromServicesPage } from './Bankerom'
 import {
   cvExperienceGroups,
@@ -28,7 +31,15 @@ import {
   cvThesisAbstractLines,
   cvWebBulletLimit,
 } from './cvData'
+import {
+  selectedWork,
+  startupsProjects,
+  researchProjects,
+  thesisHighlight,
+} from './workData'
+import { WorkCard, WorkCardCompact } from './components/WorkCard'
 import './App.css'
+import { useBankeromWipe } from './bankerom/BankeromWipe'
 
 const footerIconMap = {
   github: FaGithub,
@@ -53,44 +64,98 @@ function usePageTitle(title) {
   }, [title])
 }
 
-function Header() {
+function Header({ theme, onToggleTheme, themeAria }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { runWipe } = useBankeromWipe()
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const mq = window.matchMedia('(max-width: 899px)')
+    if (!mq.matches) return undefined
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.body.style.overflow = prev
+    }
+  }, [menuOpen])
+  const themeToggle = (
+    <button
+      type="button"
+      className="header-theme-btn"
+      onClick={() => {
+        setMenuOpen(false)
+        onToggleTheme()
+      }}
+      aria-label={themeAria}
+      title={themeAria}
+    >
+      {theme === 'dark' ? <FaSun className="header-theme-icon" aria-hidden /> : <FaMoon className="header-theme-icon" aria-hidden />}
+    </button>
+  )
+
   return (
     <header className="header">
-      <Link to="/" className="header-logo-link" aria-label="Chuol Ruei Deng – Home">
-        <img src="/chuol-logo-full.png" alt="Chuol Ruei Deng" className="header-logo" />
-      </Link>
-      <button
-        type="button"
-        className="header-menu-btn"
-        aria-expanded={menuOpen}
-        aria-controls="header-nav"
-        aria-label="Toggle menu"
-        onClick={() => setMenuOpen((o) => !o)}
-      >
-        <span className="header-menu-icon" data-open={menuOpen} />
-        <span className="header-menu-icon" data-open={menuOpen} />
-        <span className="header-menu-icon" data-open={menuOpen} />
-      </button>
-      <nav
-        id="header-nav"
-        className={`header-nav ${menuOpen ? 'open' : ''}`}
-        aria-label="Main navigation"
-      >
-        {navLinks.map((link) => (
-          <NavLink
-            key={link.path}
-            to={link.path}
-            end={!link.emphasis}
-            className={({ isActive }) =>
-              `header-link${link.emphasis ? ' header-link-emphasis' : ''}${isActive ? ' active' : ''}`
-            }
-            onClick={() => setMenuOpen(false)}
+      <div className="header-shell">
+        <Link to="/" className="header-logo-link" aria-label="Chuol Ruei Deng – Home">
+          <img src="/chuol-logo-full.png" alt="Chuol Ruei Deng" className="header-logo" />
+        </Link>
+        <nav
+          id="header-nav"
+          className={`header-nav${menuOpen ? ' is-open' : ''}`}
+          aria-label="Main navigation"
+        >
+        {navLinks.map((link) => {
+          if (link.path === '/bankerom') {
+            return (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                className={({ isActive }) =>
+                  `header-link header-link-emphasis header-link--bankerom-pill${isActive ? ' active' : ''}`
+                }
+                onClick={(e) => {
+                  setMenuOpen(false)
+                  if (window.location.pathname.startsWith('/bankerom')) return
+                  e.preventDefault()
+                  trackSiteTransition('portfolio_to_bankerom')
+                  runWipe(link.path, { x: e.clientX, y: e.clientY })
+                }}
+              >
+                {link.label}
+              </NavLink>
+            )
+          }
+          return (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={!link.emphasis}
+              className={({ isActive }) =>
+                `header-link${link.emphasis ? ' header-link-emphasis' : ''}${isActive ? ' active' : ''}`
+              }
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </NavLink>
+          )
+        })}
+        </nav>
+        <div className="header-utilities">
+          <div className="header-utilities-theme">{themeToggle}</div>
+          <button
+            type="button"
+            className="header-menu-btn"
+            aria-expanded={menuOpen}
+            aria-controls="header-nav"
+            aria-label="Toggle menu"
+            onClick={() => setMenuOpen((o) => !o)}
           >
-            {link.label}
-          </NavLink>
-        ))}
-      </nav>
+            <span className="header-menu-icon" data-open={menuOpen} />
+            <span className="header-menu-icon" data-open={menuOpen} />
+            <span className="header-menu-icon" data-open={menuOpen} />
+          </button>
+        </div>
+      </div>
     </header>
   )
 }
@@ -161,7 +226,7 @@ function renderWithHighlights(text) {
     if (highlightWords.includes(part)) {
       const nextPart = parts[i + 1]
       const needsSpace = nextPart && nextPart.length > 0 && !nextPart.match(/^[\s,.\-;:'"\)]/)
-      return <span key={i} className="highlight-word active">{part}{needsSpace ? ' ' : ''}</span>
+      return <span key={i} className="highlight-word">{part}{needsSpace ? ' ' : ''}</span>
     }
     return part
   })
@@ -343,6 +408,8 @@ function LandingPage() {
         </div>
       </motion.section>
 
+      <SelectedWorkSection />
+
       <section className="landing-sections" ref={eduRef}>
         <motion.div
           className="landing-section-header"
@@ -418,11 +485,6 @@ const container = {
     opacity: 1,
     transition: { staggerChildren: 0.1, delayChildren: 0.1 },
   },
-}
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 },
 }
 
 function PageLayout({ title, children, showBackToTop }) {
@@ -527,6 +589,42 @@ function updateCvTimelineProgress(root) {
   })
 }
 
+function SelectedWorkSection() {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-60px' })
+
+  return (
+    <section className="selected-work" ref={ref} aria-labelledby="selected-work-heading">
+      <motion.div
+        className="selected-work-header"
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.5 }}
+      >
+        <h2 id="selected-work-heading" className="selected-work-title">
+          Selected work
+        </h2>
+        <p className="selected-work-lead">
+          Econometric research and shipped products — the same thread from thesis to tools in the field.
+        </p>
+      </motion.div>
+      <motion.div
+        className="selected-work-grid"
+        initial={{ opacity: 0, y: 24 }}
+        animate={inView ? { opacity: 1, y: 0 } : {}}
+        transition={{ duration: 0.55, delay: 0.1 }}
+      >
+        {selectedWork.map((item) => (
+          <WorkCard key={item.id} variant="featured" trackLocation="home_selected" {...item} />
+        ))}
+      </motion.div>
+      <p className="selected-work-footer">
+        <Link to="/projects">See all projects and notebooks →</Link>
+      </p>
+    </section>
+  )
+}
+
 function CvSectionHeading({ children }) {
   return (
     <div className="cv-section-heading">
@@ -536,7 +634,7 @@ function CvSectionHeading({ children }) {
   )
 }
 
-function CvEducationList({ inView }) {
+function CvEducationList() {
   return (
     <div className="cv-education-list">
       {cvEducationEntries.map((edu) => (
@@ -587,7 +685,8 @@ function CvExperienceSubnav({ groups, activeId, onSelect }) {
 }
 
 function TimelineCard({ role }) {
-  const bullets = role.bullets.slice(0, cvWebBulletLimit)
+  const limit = Number.isFinite(cvWebBulletLimit) ? cvWebBulletLimit : role.bullets.length
+  const bullets = role.bullets.slice(0, limit)
   const hiddenCount = role.bullets.length - bullets.length
 
   return (
@@ -600,12 +699,7 @@ function TimelineCard({ role }) {
         {bullets.map((b, bi) => <li key={bi}>{b}</li>)}
       </ul>
       {hiddenCount > 0 && (
-        <p className="cv-timeline-more">
-          +{hiddenCount} more in{' '}
-          <a href={cvPdfUrl} target="_blank" rel="noopener noreferrer">
-            PDF CV
-          </a>
-        </p>
+        <p className="cv-timeline-more">+{hiddenCount} more in the downloadable PDF.</p>
       )}
       <div className="cv-timeline-tags">
         {role.tags.map(tag => <span key={tag} className="cv-timeline-tag">{tag}</span>)}
@@ -620,7 +714,6 @@ function ExperienceTimeline({ items }) {
       <div className="cv-timeline-zigzag-line" aria-hidden="true">
         <span className="cv-timeline-line-track" />
         <span className="cv-timeline-line-fill" />
-        <span className="cv-timeline-line-light" />
       </div>
       {items.map((role, i) => {
         const isLeft = i % 2 === 0
@@ -683,12 +776,27 @@ function LeadershipCard({ card, index }) {
 
 function CVPage() {
   usePageTitle('CV')
+  const [cvPdfOpen, setCvPdfOpen] = useState(false)
+  const [cvPdfMounted, setCvPdfMounted] = useState(false)
+  const cvPdfPanelRef = useRef(null)
+
+  const toggleCvPdf = () => {
+    setCvPdfOpen((open) => {
+      const next = !open
+      if (next) {
+        setCvPdfMounted(true)
+        window.setTimeout(() => {
+          cvPdfPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+        }, 80)
+      }
+      return next
+    })
+  }
 
   const statsRef = useRef(null)
   const statsInView = useInView(statsRef, { once: true, margin: '-40px' })
   const experienceRef = useRef(null)
   const educationRef = useRef(null)
-  const educationInView = useInView(educationRef, { once: true, margin: '-40px' })
   const pageRef = useRef(null)
   const [activeExpId, setActiveExpId] = useState(cvExperienceGroups[0].id)
 
@@ -738,22 +846,63 @@ function CVPage() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.35 }}
     >
-      {/* 1. View CV Button Top */}
-      <section className="section cv-top-btn-section">
+      <section className="section cv-pdf-viewer-section">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
           className="cv-btn-wrap"
         >
-          <a href={cvPdfUrl} target="_blank" rel="noopener noreferrer" className="cv-view-btn">
-            View My CV ↓
-          </a>
+          <button
+            type="button"
+            className="cv-view-btn"
+            onClick={toggleCvPdf}
+            aria-expanded={cvPdfOpen}
+            aria-controls="cv-pdf-panel"
+          >
+            View My CV
+          </button>
         </motion.div>
+        <AnimatePresence initial={false}>
+          {cvPdfOpen && (
+            <motion.div
+              id="cv-pdf-panel"
+              ref={cvPdfPanelRef}
+              className="cv-pdf-panel"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
+            >
+              <div className="cv-pdf-frame-wrap">
+                {cvPdfMounted ? (
+                  <iframe
+                    src={`${cvPdfUrl}#view=FitH`}
+                    title="Chuol Ruei Deng — CV (PDF)"
+                    className="cv-pdf-frame"
+                  />
+                ) : null}
+              </div>
+              <p className="cv-pdf-fallback">
+                If the preview does not load on your device,{' '}
+                <a
+                  href={cvPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cv-pdf-fallback-link"
+                  {...propsForDocumentClick('cv_pdf', 'cv_pdf_fallback')}
+                >
+                  open the PDF directly
+                </a>
+                .
+              </p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </section>
 
-      {/* 2. Professional Summary */}
-      <section className="section">
+      {/* Web CV (structured) */}
+      <section id="cv-professional-summary" className="section cv-summary-section">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -768,63 +917,47 @@ function CVPage() {
         </motion.div>
       </section>
 
-      {/* 3. Credibility stats (single scholarship beat — details in Awards below) */}
       <section className="section cv-stats-section" ref={statsRef}>
-        <div className="cv-stats-ring-wrapper">
-          <svg className="cv-stats-ring-svg" xmlns="http://www.w3.org/2000/svg">
-            <rect
-              className="cv-stats-ring-rect"
-              x="1" y="1"
-              width="100%" height="100%"
-              rx="9" ry="9"
-              fill="none"
-              stroke="url(#ringGradient)"
-              strokeWidth="2"
-            />
-            <defs>
-              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#6b1a1a" />
-                <stop offset="50%" stopColor="#c8a96e" />
-                <stop offset="100%" stopColor="#ff0000" />
-              </linearGradient>
-            </defs>
-          </svg>
-          <motion.div
-            className="cv-stats-inner"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="cv-stat">
-              <span className="cv-stat-number"><StatNumber target={cvRoleCount} inView={statsInView} /></span>
-              <span className="cv-stat-label">Roles</span>
-            </div>
-            <div className="cv-stat-divider" />
-            <div className="cv-stat">
-              <span className="cv-stat-number">$<StatNumber target={500} inView={statsInView} />K+</span>
-              <span className="cv-stat-label">in Scholarships</span>
-            </div>
-            <div className="cv-stat-divider" />
-            <div className="cv-stat">
-              <span className="cv-stat-number"><StatNumber target={2} inView={statsInView} />+</span>
-              <span className="cv-stat-label">Organizations Founded</span>
-            </div>
-            <div className="cv-stat-divider" />
-            <div className="cv-stat">
-              <span className="cv-stat-number"><StatNumber target={2} inView={statsInView} />+</span>
-              <span className="cv-stat-label">Degrees</span>
-            </div>
-          </motion.div>
-        </div>
+        <motion.div
+          className="cv-profile-strip"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="cv-profile-cell">
+            <span className="cv-profile-value">
+              <StatNumber target={cvRoleCount} inView={statsInView} />
+            </span>
+            <span className="cv-profile-label">Roles</span>
+          </div>
+          <div className="cv-profile-cell">
+            <span className="cv-profile-value">
+              $<StatNumber target={500} inView={statsInView} />K+
+            </span>
+            <span className="cv-profile-label">Scholarships</span>
+          </div>
+          <div className="cv-profile-cell">
+            <span className="cv-profile-value">
+              <StatNumber target={2} inView={statsInView} />+
+            </span>
+            <span className="cv-profile-label">Orgs founded</span>
+          </div>
+          <div className="cv-profile-cell">
+            <span className="cv-profile-value">
+              <StatNumber target={2} inView={statsInView} />+
+            </span>
+            <span className="cv-profile-label">Degrees</span>
+          </div>
+        </motion.div>
         <p className="cv-stats-footnote">
-          National Science Foundation Fellow · Scholarships from Mastercard Foundation Scholars Program, NYU, and Ethiopian Education Foundation
+          National Science Foundation Fellow · Mastercard Foundation Scholars Program, NYU, Ethiopian Education Foundation
         </p>
       </section>
 
       {/* 4. Education */}
       <section className="section" ref={educationRef}>
         <CvSectionHeading>Education</CvSectionHeading>
-        <CvEducationList inView={educationInView} />
+        <CvEducationList />
       </section>
 
       {/* 5. Experience (grouped + sticky sub-nav) */}
@@ -866,8 +999,14 @@ function CVPage() {
           <p className="cv-research-keywords">
             <strong>Keywords:</strong> Financial Inclusion, Digital Technology, ICT, IV-Tobit, System GMM, South Asia, Sub-Saharan Africa
           </p>
-          <a href={researchPaper.pdfUrl} target="_blank" rel="noopener noreferrer" className="link-button">
-            Read Full Paper →
+          <a
+            href={researchPaper.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-button"
+            {...propsForDocumentClick('thesis_pdf', 'cv_thesis')}
+          >
+            View paper
           </a>
         </div>
       </section>
@@ -928,20 +1067,6 @@ function CVPage() {
         </div>
       </section>
 
-      {/* 10. View CV Button Bottom */}
-      <section className="section cv-bottom-btn-section">
-        <motion.div
-          className="cv-btn-wrap"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-        >
-          <a href={cvPdfUrl} target="_blank" rel="noopener noreferrer" className="cv-view-btn">
-            View My CV ↓
-          </a>
-        </motion.div>
-      </section>
-
       <BackToTop />
     </motion.main>
   )
@@ -949,129 +1074,131 @@ function CVPage() {
 
 /* ═══════════════════ PROJECTS PAGE ═══════════════════ */
 
-const startupsProjects = [
-  {
-    title: 'CLARO',
-    type: 'Startup',
-    tags: ['AI', 'Benefits Access', 'Next.js', 'Supabase', 'User Research'],
-    description: 'A mobile-first platform matching seniors to government benefits, built with Next.js, Supabase, Prisma, and LLM integration. Informed by interviews with more than 50 seniors. Won first place at UC Berkeley SCET Demo Day and advanced to the Collider Cup.',
-  },
-  {
-    title: 'JOW',
-    type: 'Startup',
-    tags: ['AI', 'Productivity', 'Calendar Intelligence', 'Behavioral Patterns', 'Next.js'],
-    description: 'Jow is a voice-first personal AI calendar assistant that manages scheduling through natural voice or text, automatically coordinating availability across people and calendars. Used by 200+ UC Berkeley students, it generates personalized daily briefings using calendar data, context, and behavioral patterns.',
-    link: 'https://jowcalendar.com',
-    external: true,
-  },
-  {
-    title: 'NaathCoders',
-    type: 'Community Initiative',
-    tags: ['Education Technology', 'Mentorship', 'Nuer Community', 'Africa', 'Bootcamp'],
-    description: 'A community-driven initiative dedicated to teaching coding and digital skills to underprivileged and underserved students in Ethiopia. It aims to expand access to technology education and empower the next generation of builders by fostering local innovation and technical capacity.',
-  },
-  {
-    title: 'Naath AI',
-    type: 'Research Initiative',
-    tags: ['Python', 'NLP', 'Machine Learning', 'Corpus Building'],
-    description: 'An NLP pipeline and 1.5M+ sentence-pair Nuer–English corpus for a RAG-based Thok Nath language model. One of the first machine learning efforts targeting this critically under-resourced language spoken by millions across South Sudan and Ethiopia.',
-  },
-  {
-    title: 'Jow Nath',
-    type: 'Music Platform',
-    tags: ['Music', 'East Africa', 'Next.js'],
-    description: 'A music platform for listeners in East Africa. Shipped end to end at jownath.com, with 500 signups in the first week and 250 active listeners.',
-    link: 'https://jownath.com',
-    external: true,
-  },
-  {
-    title: 'Naath Book Store',
-    type: 'Platform',
-    tags: ['Next.js', 'Flask', 'PostgreSQL', 'Stripe', 'Paystack'],
-    description: 'A community-driven online marketplace for Nuer literature and cultural content. Built with a 70/30 revenue split designed to put earning power directly in the hands of Nuer authors and creators.',
-  },
-  {
-    title: 'Thok Nath E-Learning',
-    type: 'Education Technology',
-    tags: ['React', 'Python', 'Education Technology'],
-    description: 'A digital learning platform designed to teach and preserve the Nuer language for diaspora communities, including an AI tutor. Now serving 200 students and drawing 1,000+ visitors.',
-    link: 'https://thoknath.org',
-    external: true,
-  },
+const PROJECT_LENS_OPTIONS = [
+  { id: 'all', label: 'All work' },
+  { id: 'builds', label: 'Industry builds' },
+  { id: 'research', label: 'Research & methods' },
 ]
 
-const researchProjects = [
-  { title: 'Unsupervised Learning on NHANES Health Data', description: 'Preprocessed NHANES demographic and clinical features for unsupervised machine learning. Applied clustering algorithms to identify latent population subgroups with similar health indicators and self-reported outcomes.', tags: ['Python', 'Pandas', 'scikit-learn', 'Clustering'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/Unsupervised%20Learning%20on%20NHANES%20Health%20Data.ipynb', buttonLabel: 'View Notebook →' },
-  { title: 'California Housing Price Prediction', description: 'Built a Random Forest regression model for California housing prices with feature engineering, cross-validation, and RMSE evaluation. Visualized predicted vs actual prices and benchmarked against linear regression baselines.', tags: ['Python', 'scikit-learn', 'Random Forest'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/California%20HousingPprices%20Dataset.ipynb', buttonLabel: 'View Notebook →' },
-  { title: 'Animated Global Data Visualization', description: 'Merged GDP, population, and life expectancy datasets to create a Rosling-style animated bubble chart visualizing global development trends from 2000 to 2020.', tags: ['Python', 'Pandas', 'Plotly'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/Animated%20Global%20Data%20Visualization.ipynb', buttonLabel: 'View Notebook →' },
-  { title: 'Econometrics — Baby-Profit Gap and Government Transfer Analysis', description: 'Conducted causal analysis using t-tests, multivariate regression, and regression discontinuity to estimate treatment effects and quantify policy impacts.', tags: ['Python', 'Pandas', 'Statsmodels', 'Econometrics'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/Baby-Profit%20Gap%20%26%20Government%20Transfer%20Analysis.ipynb', buttonLabel: 'View Notebook →' },
-  { title: 'Remote Sensing — Lake Powell and Las Vegas Urban Expansion', description: 'Mapped water area changes from 2000 to 2023 and urban growth from 2001 to 2019 using Landsat imagery, spectral indices, and NDVI-based vegetation analysis.', tags: ['Google Earth Engine', 'Remote Sensing', 'NDVI', 'Landsat'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/Remote%20Sensing%3A%20Lake%20Powell%20%26%20Las%20Vegas%20Urban%20Expansion', buttonLabel: 'View Project →' },
-  { title: 'Darfur Household Cooking Analysis', description: 'Analyzed temperature time-series to detect cooking events across households and computed household-level energy usage and behavioral patterns.', tags: ['Python', 'Pandas', 'Plotly', 'Time-Series Analysis'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/Darfur%20Household%20Cooking%20Analysis.ipynb', buttonLabel: 'View Notebook →' },
-  { title: 'Backpack Tracking and Walking Detection', description: 'Processed accelerometer data to detect walking events using sliding-window methods and produced statistical summaries of walking duration and frequency.', tags: ['Python', 'Pandas', 'Numpy', 'Sliding Windows'], link: 'https://github.com/chuolrdeng/Research-Technical-Projects/blob/main/Research-Technical-Projects/Backpack%20Tracking%20%26%20Walking%20Detection.pdf', buttonLabel: 'View Report →' },
-]
-
-const personalContainerVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.15, delayChildren: 0.1 } } }
-const researchContainerVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }
-const projectCardVariants = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } }
+const bentoFeaturedBuilds = startupsProjects.filter((p) => p.featured).slice(0, 2)
 
 function ProjectsPage() {
   usePageTitle('Projects')
-  const startupsRef = useRef(null)
-  const startupsInView = useInView(startupsRef, { once: true, margin: '-60px' })
-  const researchRef = useRef(null)
-  const researchInView = useInView(researchRef, { once: true, margin: '-60px' })
+  const [lens, setLens] = useState('all')
+  const heroRef = useRef(null)
+  const heroInView = useInView(heroRef, { once: true, margin: '-60px' })
+
+  const showBento = lens === 'all'
+  const buildList =
+    lens === 'research'
+      ? []
+      : startupsProjects.filter((p) => (lens === 'all' ? !p.featured : true))
+  const researchList = lens === 'builds' ? [] : researchProjects
 
   return (
     <motion.main className="page-layout projects-page" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
-      <section className="section" ref={startupsRef}>
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={startupsInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
-          <h2 className="projects-section-title"><span style={{ color: 'var(--color-maroon)' }}>Startups and</span> <em>Initiatives</em></h2>
+      <section className="section" ref={heroRef}>
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
+          <h1 className="projects-section-title">
+            <span className="projects-hero-accent">Projects</span> across research and product
+          </h1>
+          <div className="projects-hybrid-hero">
+            <p>
+              Econometric work, notebooks, and shipped tools — presented the way hiring teams and research advisors both scan: proof up front, detail when you need it.
+            </p>
+          </div>
         </motion.div>
-        <motion.div className="projects-personal-grid" variants={personalContainerVariants} initial="hidden" animate={startupsInView ? 'visible' : 'hidden'}>
-          {startupsProjects.map((project, i) => (
-            <motion.div key={i} className="project-featured-card" variants={projectCardVariants} whileHover={{ y: -4, transition: { duration: 0.25 } }}>
-              <div className="project-featured-header">
-                <div>
-                  <p className="project-type">{project.type}</p>
-                  <h3 className="project-title">{project.title}</h3>
-                </div>
-                {project.link && (
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`Visit ${project.title}`}>
-                    Visit →
-                  </a>
-                )}
-                {!project.link && <span className="project-coming-soon">Coming Soon</span>}
-              </div>
-              <p className="project-description">{project.description}</p>
-              <div className="project-tags">
-                {project.tags.map(tag => <span key={tag} className="project-tag">{tag}</span>)}
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
-      </section>
 
-      <section className="section" ref={researchRef}>
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={researchInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }}>
-          <h2 className="projects-section-title"><span style={{ color: 'var(--color-maroon)' }}>Research</span> and Technical <em>Projects</em></h2>
-        </motion.div>
-        <motion.div className="projects-research-grid" variants={researchContainerVariants} initial="hidden" animate={researchInView ? 'visible' : 'hidden'}>
-          {researchProjects.map((project, i) => (
-            <motion.div key={i} className="project-research-card" variants={projectCardVariants} whileHover={{ y: -4, transition: { duration: 0.25 } }}>
-              <div className="project-research-top">
-                <p className="project-research-type">Research Project</p>
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="project-research-link" aria-label={`View ${project.title} on GitHub`}>
-                  {project.buttonLabel}
-                </a>
-              </div>
-              <h3 className="project-research-title">{project.title}</h3>
-              <p className="project-research-description">{project.description}</p>
-              <div className="project-tags">
-                {project.tags.map(tag => <span key={tag} className="project-tag">{tag}</span>)}
-              </div>
-            </motion.div>
+        <div className="projects-lens-chips" role="tablist" aria-label="Filter projects">
+          {PROJECT_LENS_OPTIONS.map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              role="tab"
+              aria-selected={lens === opt.id}
+              className={`projects-lens-chip${lens === opt.id ? ' is-active' : ''}`}
+              onClick={() => setLens(opt.id)}
+            >
+              {opt.label}
+            </button>
           ))}
-        </motion.div>
+        </div>
+
+        {showBento && (
+          <motion.div className="work-bento" initial={{ opacity: 0, y: 20 }} animate={heroInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5, delay: 0.05 }}>
+            <WorkCard
+              className="work-card--span-2"
+              variant="featured"
+              trackLocation="projects_bento"
+              {...thesisHighlight}
+            />
+            {bentoFeaturedBuilds.map((p) => (
+              <WorkCardCompact
+                key={p.id}
+                lens={p.lens}
+                type={p.type}
+                title={p.title}
+                outcome={p.outcome}
+                description={p.description}
+                tags={p.tags}
+                link={p.link}
+                external={p.external}
+                trackLocation="projects_bento"
+              />
+            ))}
+          </motion.div>
+        )}
+
+        {lens === 'research' && (
+          <motion.div className="work-bento" style={{ gridTemplateColumns: '1fr' }} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+            <WorkCard variant="featured" trackLocation="projects_research" {...thesisHighlight} />
+          </motion.div>
+        )}
+
+        {buildList.length > 0 && (
+          <>
+            <p className="projects-section-kicker">Industry builds</p>
+            <div className="work-grid">
+              {buildList.map((p) => (
+                <WorkCardCompact
+                  key={p.id}
+                  lens={p.lens}
+                  type={p.type}
+                  title={p.title}
+                  outcome={p.outcome}
+                  description={p.description}
+                  tags={p.tags}
+                  link={p.link}
+                  external={p.external}
+                  trackLocation="projects_builds"
+                />
+              ))}
+            </div>
+          </>
+        )}
+
+        {researchList.length > 0 && (
+          <section style={{ marginTop: '2.25rem' }}>
+            <p className="projects-section-kicker">Research notebooks &amp; methods</p>
+            <div className="work-grid work-grid--research">
+              {researchList.map((p) => (
+                <WorkCard
+                  key={p.title}
+                  lens="academic"
+                  eyebrow="Notebook"
+                  title={p.title}
+                  outcome={p.outcome}
+                  description={p.description}
+                  tags={p.tags}
+                  href={p.link}
+                  external
+                  cta={p.buttonLabel?.replace(' →', '') || 'Open'}
+                  trackLocation="projects_research"
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </section>
 
       <BackToTop />
@@ -1103,7 +1230,9 @@ function AboutPage() {
               <p key={paragraph.slice(0, 40)}>{paragraph}</p>
             ))}
             <p className="about-links-inline">
-              <Link to="/cv">Read my CV</Link>
+              <Link to="/cv" className="about-inline-link">
+                View My CV
+              </Link>
               {' · '}
               <Link to="/contact">Get in touch</Link>
             </p>
@@ -1145,13 +1274,64 @@ function AboutPage() {
   )
 }
 
+function NotFoundPage() {
+  usePageTitle('Page not found')
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true, margin: '-60px' })
+
+  return (
+    <motion.main
+      ref={ref}
+      className="page-layout"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.35 }}
+    >
+      <section className="section not-found">
+        <motion.h1
+          className="page-title"
+          initial={{ opacity: 0, y: 16 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5 }}
+        >
+          Page not found
+        </motion.h1>
+        <motion.div
+          className="not-found-content"
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <p className="contact-intro">
+            That URL doesn&apos;t match anything on this site. Try one of these instead:
+          </p>
+          <div className="not-found-actions">
+            <Link to="/" className="contact-submit not-found-btn">
+              Home
+            </Link>
+            <Link to="/bankerom" className="header-link header-link--bankerom-pill not-found-btn not-found-btn--bankerom">
+              Bankerom
+            </Link>
+            <Link to="/contact" className="not-found-link">
+              Contact
+            </Link>
+          </div>
+        </motion.div>
+      </section>
+    </motion.main>
+  )
+}
+
 function ContactPage() {
   usePageTitle('Contact')
   const [searchParams] = useSearchParams()
-  const fromBankerom = searchParams.get('from') === 'bankerom'
-  const interestPrefill = searchParams.get('interest')
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-60px' })
+
+  if (searchParams.get('from') === 'bankerom') {
+    const qs = searchParams.toString()
+    return <Navigate to={qs ? `/bankerom/contact?${qs}` : '/bankerom/contact'} replace />
+  }
 
   return (
     <motion.main
@@ -1176,184 +1356,16 @@ function ContactPage() {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.1 }}
         >
-          <p className="contact-lead">{fromBankerom ? 'Tell me about your Bankerom project.' : 'Let\'s connect.'}</p>
+          <p className="contact-lead">Let&apos;s connect.</p>
           <p className="contact-intro">
-            {fromBankerom ? (
-              <>
-                You came from <Link to="/bankerom">Bankerom</Link>
-                {interestPrefill ? (
-                  <> — interest noted: <strong>{interestPrefill}</strong>.</>
-                ) : (
-                  '.'
-                )}
-                {' '}Share context, timeline, and what success looks like; I&apos;ll reply as soon as I can.
-              </>
-            ) : (
-              'Have a project in mind or just want to say hi? Send me a message and I\'ll get back to you as soon as I can.'
-            )}
+            Have a project in mind or just want to say hi? Send me a message and I&apos;ll get back to you as soon as I can.
+            For Bankerom consulting, use the{' '}
+            <Link to="/bankerom/contact">Bankerom contact form</Link>.
           </p>
-          <ContactForm />
+          <ContactForm formSource="portfolio" />
         </motion.div>
       </section>
     </motion.main>
-  )
-}
-
-function ContactForm() {
-  const DIRECT_EMAIL = 'chuolrdeng@berkeley.edu'
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xykdnbwv'
-  const SUBMITTED_SESSION_KEY = 'contact_form_submitted_v1'
-  const [searchParams] = useSearchParams()
-
-  const [status, setStatus] = useState('idle')
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', interest: '', message: '' })
-  const [errors, setErrors] = useState({ name: '', email: '', subject: '', interest: '', message: '' })
-  const [touched, setTouched] = useState({ name: false, email: false, subject: false, interest: false, message: false })
-  const [errorMessage, setErrorMessage] = useState('')
-  const [honeypot, setHoneypot] = useState('')
-
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(SUBMITTED_SESSION_KEY) === '1') setStatus('success')
-    } catch { /* ignore */ }
-  }, [])
-
-  useEffect(() => {
-    const interestParam = searchParams.get('interest')
-    const subjectParam = searchParams.get('subject')
-    setFormData((prev) => {
-      let next = { ...prev }
-      if (subjectParam && !prev.subject) {
-        next = { ...next, subject: subjectParam }
-      }
-      if (interestParam) {
-        const match = bankeromContactInterests.find(
-          (opt) => opt.toLowerCase() === interestParam.toLowerCase(),
-        )
-        if (match) next = { ...next, interest: match }
-      }
-      return next
-    })
-  }, [searchParams])
-
-  const validate = (field, value) => {
-    const v = typeof value === 'string' ? value.trim() : ''
-    if (field === 'name') { if (!v) return 'Name is required.'; if (v.length < 2) return 'Name must be at least 2 characters.' }
-    if (field === 'email') { if (!v) return 'Email is required.'; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return 'Please enter a valid email address.' }
-    if (field === 'subject') { if (!v) return 'Subject is required.'; if (v.length < 3) return 'Subject must be at least 3 characters.' }
-    if (field === 'message') { if (!v) return 'Message is required.'; if (v.length < 20) return 'Message must be at least 20 characters.' }
-    return ''
-  }
-
-  const handleChange = (e) => { const { name, value } = e.target; setFormData((prev) => ({ ...prev, [name]: value })); if (touched[name]) setErrors((prev) => ({ ...prev, [name]: validate(name, value) })) }
-  const handleBlur = (e) => { const { name, value } = e.target; setTouched((prev) => ({ ...prev, [name]: true })); setErrors((prev) => ({ ...prev, [name]: validate(name, value) })) }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    if (honeypot) return
-    const nameErr = validate('name', formData.name)
-    const emailErr = validate('email', formData.email)
-    const subjectErr = validate('subject', formData.subject)
-    const messageErr = validate('message', formData.message)
-    if (nameErr || emailErr || subjectErr || messageErr) {
-      setErrors({ name: nameErr, email: emailErr, subject: subjectErr, message: messageErr })
-      setTouched({ name: true, email: true, subject: true, message: true })
-      return
-    }
-    setStatus('sending'); setErrorMessage('')
-    const controller = new AbortController()
-    const timeout = setTimeout(() => controller.abort(), 10000)
-    try {
-      const fd = new FormData()
-      fd.append('name', formData.name)
-      fd.append('email', formData.email)
-      fd.append('subject', formData.subject)
-      if (formData.interest) fd.append('interest', formData.interest)
-      fd.append('message', formData.message)
-      const res = await fetch(FORMSPREE_ENDPOINT, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: controller.signal })
-      clearTimeout(timeout)
-      if (!res.ok) { setErrorMessage('The server rejected your message. Please try again, or email me directly at'); setStatus('error'); return }
-      try { sessionStorage.setItem(SUBMITTED_SESSION_KEY, '1') } catch { /* ignore */ }
-      setFormData({ name: '', email: '', subject: '', interest: '', message: '' })
-      setErrors({ name: '', email: '', subject: '', interest: '', message: '' })
-      setTouched({ name: false, email: false, subject: false, interest: false, message: false })
-      setHoneypot('')
-      setStatus('success')
-    } catch (err) {
-      clearTimeout(timeout)
-      if (err.name === 'AbortError') setErrorMessage('Request timed out. Please check your connection and try again.')
-      else setErrorMessage('Something went wrong. Please try again, or email me directly at')
-      setStatus('error')
-    }
-  }
-
-  const rowVariant = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }
-
-  if (status === 'success') {
-    return (
-      <motion.div className="form-success-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-        <motion.span className="success-icon" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.2 }}>✉</motion.span>
-        <motion.h2 className="success-heading" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.35 }}>Thank you for contacting me.</motion.h2>
-        <motion.p className="success-body" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.45 }}>I will get back to you.</motion.p>
-      </motion.div>
-    )
-  }
-
-  return (
-    <motion.form className="contact-form" onSubmit={handleSubmit} noValidate initial="hidden" animate="visible" variants={{ visible: { transition: { staggerChildren: 0.07, delayChildren: 0.12 } } }}>
-      <AnimatePresence>
-        {status === 'error' && (
-          <motion.div className="form-error-banner" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.3 }}>
-            <span>{errorMessage}{' '}<a href={`mailto:${DIRECT_EMAIL}`}>{DIRECT_EMAIL}</a></span>
-            <button type="button" className="banner-dismiss" onClick={() => { setStatus('idle'); setErrorMessage('') }} aria-label="Dismiss error">✕</button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {['name', 'email', 'subject'].map(field => (
-        <AnimatePresence key={field}>
-          <motion.div className={`form-row ${touched[field] && !errors[field] && formData[field] ? 'has-valid' : ''}`} variants={rowVariant}>
-            <label htmlFor={`contact-${field}`}>{field.charAt(0).toUpperCase() + field.slice(1)}</label>
-            <input id={`contact-${field}`} type={field === 'email' ? 'email' : 'text'} name={field} value={formData[field]} onChange={handleChange} onBlur={handleBlur} placeholder={field === 'name' ? 'Your full name' : field === 'email' ? 'you@example.com' : "What's this about?"} required={field !== 'subject'} disabled={status === 'sending'} aria-describedby={`${field}-error`} className={touched[field] && errors[field] ? 'field-invalid' : touched[field] && !errors[field] && formData[field] ? 'field-valid' : ''} />
-            {touched[field] && errors[field] && <motion.span id={`${field}-error`} className="field-error" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>{errors[field]}</motion.span>}
-          </motion.div>
-        </AnimatePresence>
-      ))}
-
-      <motion.div className="form-row" variants={rowVariant}>
-        <label htmlFor="contact-interest">I&apos;m interested in (optional)</label>
-        <select
-          id="contact-interest"
-          name="interest"
-          value={formData.interest}
-          onChange={handleChange}
-          disabled={status === 'sending'}
-          className="contact-select"
-        >
-          <option value="">Select a service area</option>
-          {bankeromContactInterests.map((opt) => (
-            <option key={opt} value={opt}>{opt}</option>
-          ))}
-        </select>
-      </motion.div>
-
-      <AnimatePresence>
-        <motion.div className={`form-row ${touched.message && !errors.message && formData.message ? 'has-valid' : ''}`} variants={rowVariant}>
-          <label htmlFor="contact-message">Message</label>
-          <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} onBlur={handleBlur} placeholder="Your message..." rows={5} required disabled={status === 'sending'} aria-describedby="message-error" className={touched.message && errors.message ? 'field-invalid' : touched.message && !errors.message && formData.message ? 'field-valid' : ''} />
-          <span className={`char-counter ${formData.message.length >= 20 ? 'counter-ok' : 'counter-warn'}`}>{formData.message.length} / 20 minimum characters</span>
-          {touched.message && errors.message && <motion.span id="message-error" className="field-error" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>{errors.message}</motion.span>}
-        </motion.div>
-      </AnimatePresence>
-
-      <input type="text" name="_gotcha" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-
-      <motion.div className="form-actions" variants={rowVariant}>
-        <motion.button type="submit" className="contact-submit" disabled={status === 'sending'} whileHover={{ scale: status === 'sending' ? 1 : 1.02 }} whileTap={{ scale: status === 'sending' ? 1 : 0.98 }}>
-          {status === 'sending' ? (<>Sending<span className="sending-dots" aria-hidden="true" /></>) : 'Send message'}
-        </motion.button>
-      </motion.div>
-    </motion.form>
   )
 }
 
@@ -1365,14 +1377,27 @@ function Footer() {
           {footerSocials.map((s) => {
             const IconComponent = footerIconMap[s.iconKey]
             return (
-              <motion.a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="footer-link" aria-label={s.ariaLabel || s.label} whileHover={{ scale: 1.1, y: -2 }} whileTap={{ scale: 0.95 }}>
+              <motion.a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer-link"
+                aria-label={s.ariaLabel || s.label}
+                onClick={() => trackOutboundLink({ label: s.label, href: s.href, kind: 'social' })}
+                whileHover={{ scale: 1.1, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
                 {IconComponent ? <IconComponent className="footer-icon" aria-hidden /> : null}
                 <span className="footer-label">{s.label}</span>
               </motion.a>
             )
           })}
         </div>
-        <p className="footer-credit">Chuol Ruei Deng © {new Date().getFullYear()}</p>
+        <p className="footer-credit">
+          Chuol Ruei Deng © {new Date().getFullYear()}
+          <span className="footer-analytics-note"> · Anonymous traffic via Vercel Analytics</span>
+        </p>
       </div>
     </footer>
   )
@@ -1388,22 +1413,34 @@ function AnimatedRoutes() {
       <Route path="/bankerom" element={<BankeromPage />} />
       <Route path="/bankerom/learn" element={<BankeromLearnPage />} />
       <Route path="/bankerom/services" element={<BankeromServicesPage />} />
+      <Route path="/bankerom/contact" element={<BankeromContactPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
 }
 
+function ScrollRestoration() {
+  useScrollRestoration()
+  return null
+}
+
 export default function App() {
+  const location = useLocation()
+  const isBankerom = location.pathname.startsWith('/bankerom')
+  const { theme, toggleTheme, themeAria } = useSiteTheme()
+
   return (
-    <div className="app">
+    <div className={`app${isBankerom ? ' app--bankerom' : ''}`}>
+      <ScrollRestoration />
       <a href="#main-content" className="skip-link">Skip to main content</a>
-      <Header />
+      <Header theme={theme} onToggleTheme={toggleTheme} themeAria={themeAria} />
       <div id="main-content" tabIndex={-1}>
         <AnimatedRoutes />
       </div>
       <Footer />
-      <Analytics />
+      <VercelObservability />
     </div>
   )
 }

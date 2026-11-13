@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { Link, NavLink } from 'react-router-dom'
+import { trackBankeromCta as trackBankeromCtaImpl } from '../analytics'
 import {
   bankeromProofBadges,
   bankeromAudience,
@@ -8,7 +8,6 @@ import {
   bankeromServiceToc,
   bankeromProofQuotes,
   bankeromMetaDescription,
-  bankeromLearnMetaDescription,
   bankeromPartnerLogos,
   bankeromRoles,
 } from '../bankeromData'
@@ -71,11 +70,7 @@ export function BankeromJsonLd() {
 }
 
 export function trackBankeromCta(location) {
-  try {
-    track('bankerom_cta', { location })
-  } catch {
-    /* analytics optional */
-  }
+  trackBankeromCtaImpl(location)
 }
 
 export function BankeromProofBadges() {
@@ -211,7 +206,7 @@ export function BankeromMidCta({ heading, location, interest, subject }) {
       <p className="bankerom-mid-cta-text">{heading}</p>
       <Link
         to={bankeromContactUrl({ interest, subject })}
-        className="link-button"
+        className="btn"
         onClick={() => trackBankeromCta(location)}
       >
         Get in touch
@@ -259,16 +254,26 @@ export function BankeromSectionNav() {
 
 export function BankeromPrimaryNav() {
   return (
-    <nav className="bankerom-subnav" aria-label="Bankerom sections">
-      <a href="#bankerom-services" className="bankerom-subnav-link">
+    <nav className="bankerom-subnav" aria-label="Bankerom">
+      <NavLink
+        to="/bankerom"
+        end
+        className={({ isActive }) => `bankerom-subnav-link${isActive ? ' is-active' : ''}`}
+      >
+        Overview
+      </NavLink>
+      <NavLink
+        to="/bankerom/services"
+        className={({ isActive }) => `bankerom-subnav-link${isActive ? ' is-active' : ''}`}
+      >
         Services
-      </a>
-      <Link to="/bankerom/learn" className="bankerom-subnav-link">
+      </NavLink>
+      <NavLink
+        to="/bankerom/learn"
+        className={({ isActive }) => `bankerom-subnav-link${isActive ? ' is-active' : ''}`}
+      >
         Learn
-      </Link>
-      <a href="#bankerom-learn" className="bankerom-subnav-link">
-        Tool preview
-      </a>
+      </NavLink>
       <Link
         to={bankeromContactUrl({ interest: 'Not sure yet' })}
         className="bankerom-subnav-link bankerom-subnav-link-cta"

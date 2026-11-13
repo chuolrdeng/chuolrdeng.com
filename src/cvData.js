@@ -170,8 +170,8 @@ export const cvExperienceGroups = [
   { id: 'teaching', navLabel: 'Teaching', title: 'Teaching and Mentoring', items: cvTeachingExperience },
 ]
 
-/** Max bullets shown per role on the web CV (PDF remains full). */
-export const cvWebBulletLimit = 3
+/** Show full role detail on the web CV (site is the primary view). */
+export const cvWebBulletLimit = Infinity
 
 export const cvSkillGroups = [
   { label: 'Programming and Data', skills: ['Python', 'pandas', 'NumPy', 'scikit-learn', 'statsmodels', 'Stata', 'R', 'SQL', 'PostgreSQL', 'Git', 'ETL'] },

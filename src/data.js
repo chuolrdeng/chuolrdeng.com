@@ -40,6 +40,10 @@ I build automated systems, develop software, and lead projects where clarity and
 export const researchPaper = {
   title: 'Does Digital Technology Drive Financial Inclusion? IV-Tobit and GMM Evidence from South Asia and Sub-Saharan Africa',
   abstract: `Senior thesis at New York University (2024), advised by Professor Samreen Malik. Built a 2009–2019 World Bank panel of 56 countries; estimated IV-Tobit and system GMM models on ICT and financial inclusion.`,
+  abstractParagraphs: [
+    `Senior thesis at New York University (2024), advised by Professor Samreen Malik. Built a 2009–2019 World Bank panel of 56 countries; estimated IV-Tobit and system GMM models on ICT and financial inclusion.`,
+    `IV-Tobit models address the bounded financial-inclusion outcome and instrument endogeneity; system GMM addresses unobserved heterogeneity and reverse causality. All four ICT measures and a digitalization index positively affect financial inclusion (p<0.01), with results robust to a PCA-based index.`,
+  ],
   pdfUrl: researchPdfUrl,
 }
 
@@ -62,7 +66,7 @@ export const projects = [
     title: 'Technical & Collaborative Projects',
     tech: 'Software · Data · Team',
     desc: 'Ongoing technical and team-based projects from coursework and experience. Focus on problem-solving, clear documentation, and delivering usable results.',
-    link: cvPdfUrl,
+    link: '/cv',
     external: false,
   },
 ]
