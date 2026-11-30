@@ -29,6 +29,7 @@ import {
   trackScorecardDownload,
   trackScorecardStart,
 } from '../analytics'
+import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 
 const PanelContext = createContext(null)
 
@@ -174,7 +175,8 @@ function QuizPanel({ onClose }) {
         ) : null}
         <h3 style={{ fontSize: '26px', margin: '32px 0 6px' }}>Suggested start: {offer.n}</h3>
         <p className="lede" style={{ margin: '0 0 20px' }}>
-          {offer.d} {offer.t}, {offer.p.toLowerCase()}.
+          {offer.d} {offer.t}
+          {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? '.' : `, ${offer.p.toLowerCase()}.`}
         </p>
         <div className="field">
           <input

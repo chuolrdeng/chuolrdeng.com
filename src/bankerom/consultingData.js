@@ -1,4 +1,6 @@
 /** Marketing home content aligned with the Bankerom HTML prototype. */
+import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
+import { publicMoneyCell, publicPrice } from '../moneyDisplay'
 
 export const bankeromCredibilityStrip = [
   { label: 'Founder', value: 'Thok Nath Research Institute' },
@@ -11,7 +13,7 @@ export const bankeromOffers = {
   fit: {
     n: 'AI readiness audit',
     t: '1 to 2 weeks',
-    p: 'From $2,500',
+    p: publicPrice('From $2,500'),
     d: 'A clear picture of where AI helps you and where it does not.',
     l: ['Data and workflow review', 'Ranked use cases', 'Risk and privacy notes', '90-day roadmap'],
     interest: 'AI Consultant',
@@ -19,7 +21,7 @@ export const bankeromOffers = {
   bot: {
     n: 'Assistant in a box',
     t: '4 to 6 weeks',
-    p: 'From $12,000',
+    p: publicPrice('From $12,000'),
     d: 'A chat and voice assistant that answers from your approved documents.',
     l: ['Sources shown with every answer', 'Web and mobile interface', 'Privacy and accuracy checks', 'Staff training'],
     interest: 'AI Engineer',
@@ -27,7 +29,7 @@ export const bankeromOffers = {
   auto: {
     n: 'Agentic workflows',
     t: '4 to 8 weeks',
-    p: 'From $15,000',
+    p: publicPrice('From $15,000'),
     d: 'Agents that take over repetitive steps while people approve the important ones.',
     l: ['Process mapping', 'Agent build and testing', 'Human approval steps', 'Usage dashboard'],
     interest: 'AI Engineer',
@@ -35,7 +37,7 @@ export const bankeromOffers = {
   data: {
     n: 'Data foundation',
     t: '3 to 6 weeks',
-    p: 'From $8,000',
+    p: publicPrice('From $8,000'),
     d: 'Clean, connected data and dashboards your leaders will use.',
     l: ['Pipelines and database design', 'Quality checks', 'Dashboards', 'Documentation'],
     interest: 'Data Engineer',
@@ -43,7 +45,7 @@ export const bankeromOffers = {
   retain: {
     n: 'Run and improve',
     t: 'Monthly',
-    p: 'From $1,500',
+    p: publicPrice('From $1,500'),
     d: 'Hosting, monitoring, accuracy checks, and monthly improvements after launch.',
     l: [
       'Hosting and uptime monitoring',
@@ -56,7 +58,7 @@ export const bankeromOffers = {
   app: {
     n: 'Android and iOS apps',
     t: '8 to 10 weeks',
-    p: 'From $20,000',
+    p: publicPrice('From $20,000'),
     d: 'A mobile MVP with an AI feature, ready for the app stores.',
     l: ['Design and prototype', 'Android and iOS builds', 'Backend and database', 'Store launch support'],
     interest: 'Web development',
@@ -64,7 +66,7 @@ export const bankeromOffers = {
   team: {
     n: 'Team workshop or cohort',
     t: '1 day to 6 weeks',
-    p: 'From $1,800',
+    p: publicPrice('From $1,800'),
     d: 'Hands-on AI training built around your own tasks.',
     l: ['Tailored sessions', 'Practice with your material', 'Prompt and agent playbook', 'Follow-up office hours'],
     interest: 'Workshop or training',
@@ -72,7 +74,7 @@ export const bankeromOffers = {
   talk: {
     n: 'Speaking and keynotes',
     t: 'Half day to 1 day',
-    p: 'From $1,500',
+    p: publicPrice('From $1,500'),
     d: 'Talks on gen AI and agentic AI for conferences, schools and community events.',
     l: ['Tailored talk and slides', 'Live Q&A', 'Optional student session, ages 12 to 18', 'Follow-up resources'],
     interest: 'Speaking',
@@ -106,7 +108,7 @@ export const bankeromLadderRungs = [
     tagClass: '',
     n: 'AI readiness audit',
     t: '1 to 2 weeks',
-    p: 'From $2,500',
+    p: publicPrice('From $2,500'),
     d: 'Where AI fits in your work, what your data can support, the risks, and a ranked roadmap you can act on.',
   },
   {
@@ -115,7 +117,7 @@ export const bankeromLadderRungs = [
     tagClass: 'b',
     n: 'Assistant in a box',
     t: '4 to 6 weeks',
-    p: 'From $12,000',
+    p: publicPrice('From $12,000'),
     d: 'A chat and voice assistant that answers from your approved documents, with sources shown and guardrails on.',
   },
   {
@@ -124,7 +126,7 @@ export const bankeromLadderRungs = [
     tagClass: 'b',
     n: 'Agentic workflows',
     t: '4 to 8 weeks',
-    p: 'From $15,000',
+    p: publicPrice('From $15,000'),
     d: 'AI agents that handle intake, triage, reporting, and follow-ups, with a person approving the steps that matter.',
   },
   {
@@ -133,7 +135,7 @@ export const bankeromLadderRungs = [
     tagClass: 'b',
     n: 'Data foundation',
     t: '3 to 6 weeks',
-    p: 'From $8,000',
+    p: publicPrice('From $8,000'),
     d: 'Clean pipelines, a database that makes sense, and dashboards leaders actually open.',
   },
   {
@@ -142,7 +144,7 @@ export const bankeromLadderRungs = [
     tagClass: 'b',
     n: 'Android and iOS apps',
     t: '8 to 10 weeks',
-    p: 'From $20,000',
+    p: publicPrice('From $20,000'),
     d: 'A mobile MVP with an AI feature built in, ready for the app stores.',
   },
   {
@@ -151,7 +153,7 @@ export const bankeromLadderRungs = [
     tagClass: 'r',
     n: 'Run and improve',
     t: 'Monthly',
-    p: 'From $1,500',
+    p: publicPrice('From $1,500'),
     pSub: 'per month',
     d: 'Hosting, monitoring, accuracy checks, and monthly improvements after launch.',
   },
@@ -161,7 +163,7 @@ export const bankeromLadderRungs = [
     tagClass: 'r',
     n: 'Speaking and keynotes',
     t: 'Half day to 1 day',
-    p: 'From $1,500',
+    p: publicPrice('From $1,500'),
     d: 'Talks on gen AI and agentic AI for conferences, schools, and community events, including a 45-minute interactive session for ages 12 to 18.',
   },
 ]
@@ -187,7 +189,12 @@ export const bankeromAudiences = [
 ]
 
 export const bankeromLearnTiles = [
-  { title: 'Workshops', desc: 'Half-day sessions on gen AI and agentic AI: what is real, what is hype, and what to do on Monday. From $1,800.' },
+  {
+    title: 'Workshops',
+    desc: HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
+      ? 'Half-day sessions on gen AI and agentic AI: what is real, what is hype, and what to do on Monday.'
+      : 'Half-day sessions on gen AI and agentic AI: what is real, what is hype, and what to do on Monday. From $1,800.',
+  },
   { title: 'Cohorts', desc: 'Multi-week programs that take staff from first prompt to a working automation. Built around your own tasks.' },
   { title: 'Curriculum licensing', desc: 'Ready-made AI and data courses for universities and training programs, with instructor guides.' },
   { title: 'Speaking', desc: "Keynotes and talks for conferences, schools, and communities, including Who's Teaching the Machine?, a 45-minute interactive talk for ages 12 to 18." },
@@ -305,21 +312,35 @@ export const bankeromQuizQuestions = [
     'Many people, no guidance',
     'Everyone, with shared guidelines',
   ],
-  [
-    'What budget is ready?',
-    'None yet',
-    'Under $5,000',
-    '$5,000 to $20,000',
-    'Over $20,000',
-  ],
+  HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
+    ? [
+        'How soon do you want to start?',
+        'No timeline yet',
+        'In 3 to 6 months',
+        'In 1 to 3 months',
+        'Ready to start now',
+      ]
+    : [
+        'What budget is ready?',
+        'None yet',
+        'Under $5,000',
+        '$5,000 to $20,000',
+        'Over $20,000',
+      ],
 ]
 
-export const bankeromQuizAreas = ['Strategy', 'Data', 'Ownership', 'Privacy', 'Skills', 'Budget']
+export const bankeromQuizAreas = HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
+  ? ['Strategy', 'Data', 'Ownership', 'Privacy', 'Skills', 'Timeline']
+  : ['Strategy', 'Data', 'Ownership', 'Privacy', 'Skills', 'Budget']
 
 export const bankeromBookingSlots = ['9:00 AM', '10:30 AM', '1:00 PM', '2:30 PM', '4:00 PM']
 
-export const bankeromRetainerPlans = [
+const bankeromRetainerPlansDollars = [
   ['Essentials', '$1,500', 'Monitoring and accuracy checks, 4 support hours, monthly report'],
   ['Growth', '$3,000', 'Everything in Essentials, plus monthly improvements, 10 support hours, quarterly review'],
   ['Partner', '$5,500', 'Everything in Growth, plus a fractional AI lead, 20 support hours, priority response'],
 ]
+
+export const bankeromRetainerPlans = HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
+  ? bankeromRetainerPlansDollars.map(([name, price, inc]) => [name, publicMoneyCell(price), inc])
+  : bankeromRetainerPlansDollars

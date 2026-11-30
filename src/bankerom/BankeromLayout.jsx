@@ -7,6 +7,7 @@ import './bankerom.css'
 import { BankeromPanelProvider, BankeromPanelHost } from './BankeromPanels'
 import { scrollToBankeromSection } from './scrollTo'
 import { trackSiteTransition } from '../analytics'
+import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 
 function useBankeromPageTitle(title) {
   useEffect(() => {
@@ -108,9 +109,11 @@ function BankeromLayoutChrome({
   const primaryLinks = (
     <>
       <NavSectionLink id="packages" label="What we do" isHome={isHome} onNavigate={closeMenu} />
-      <button type="button" className="bbar__link" onClick={() => goToSection('packages-pricing')}>
-        Price
-      </button>
+      {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? null : (
+        <button type="button" className="bbar__link" onClick={() => goToSection('packages-pricing')}>
+          Price
+        </button>
+      )}
       <NavSectionLink id="trust" label="Trust" isHome={isHome} onNavigate={closeMenu} />
       <NavLink
         to="/bankerom/services"

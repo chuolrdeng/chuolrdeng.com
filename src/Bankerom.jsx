@@ -20,6 +20,7 @@ import { BankeromHomePage } from './bankerom/BankeromHome'
 import { bankeromMetaDescription } from './bankerom/consultingData'
 import { useReducedMotion, fadeUpMotion, pageFade } from './bankerom/motion'
 import { trackBankeromResource } from './analytics'
+import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from './siteFlags'
 
 function onBankeromResourceClick(resource, location) {
   return () => trackBankeromResource({ resource, location })
@@ -109,7 +110,7 @@ function BankeromLegacyShell({
       <div className="wrap">
         <Link to="/bankerom">← Bankerom home</Link>
         {' · '}
-        Packages and pricing live on{' '}
+        {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'Packages live on ' : 'Packages and pricing live on '}
         <Link to="/bankerom#packages">Bankerom home</Link>.
       </div>
     </div>

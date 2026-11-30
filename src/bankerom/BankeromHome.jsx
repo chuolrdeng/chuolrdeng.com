@@ -19,6 +19,7 @@ import { BankeromJsonLd } from './marketing'
 import { PackagesPricingDetail } from './PackagesPricingDetail'
 import { scrollToBankeromSection } from './scrollTo'
 import { bankeromContactUrl } from './contactUrl'
+import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 
 function HeroScorecardTeaser({ onQuiz }) {
   return (
@@ -70,7 +71,13 @@ function StartSection({ onQuiz }) {
           <div className="rec" aria-live="polite">
             <div>
               <div className="meta">
-                {offer.t} &nbsp;|&nbsp; {offer.p}
+                {offer.t}
+                {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? null : (
+                  <>
+                    {' '}
+                    &nbsp;|&nbsp; {offer.p}
+                  </>
+                )}
               </div>
               <h3>{offer.n}</h3>
               <p>{offer.d}</p>
@@ -112,7 +119,9 @@ function BankeromHomeInner() {
       navigate(bankeromContactUrl({ pkg, subject: 'Bankerom — project inquiry' }))
     }
     if (act === 'quiz') openQuiz()
-    if (act === 'pricing') scrollToBankeromSection('packages-pricing')
+    if (act === 'pricing') {
+      scrollToBankeromSection(HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'packages' : 'packages-pricing')
+    }
     const next = new URLSearchParams(searchParams)
     next.delete('act')
     next.delete('pkg')
@@ -144,7 +153,7 @@ function BankeromHomeInner() {
                 Contact us
               </Link>
               <button type="button" className="btn ghost" onClick={() => scrollToBankeromSection('packages')}>
-                Packages and pricing
+                {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'Packages' : 'Packages and pricing'}
               </button>
             </div>
           </div>
@@ -166,9 +175,11 @@ function BankeromHomeInner() {
       <section id="packages" aria-labelledby="packages-heading">
         <span id="what" className="bk-sr-anchor" aria-hidden="true" />
         <div className="wrap">
-          <h2 id="packages-heading">Packages and pricing</h2>
+          <h2 id="packages-heading">{HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'Packages' : 'Packages and pricing'}</h2>
           <p className="lede">
-            Fixed scopes and clear prices. Figures are starting points; every project is scoped before you pay.
+            {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
+              ? 'Fixed scopes and timelines. Every project is scoped in writing before work begins.'
+              : 'Fixed scopes and clear prices. Figures are starting points; every project is scoped before you pay.'}
           </p>
           <div className="ladder">
             {bankeromLadderRungs.map((rung) => (
@@ -179,10 +190,12 @@ function BankeromHomeInner() {
                 </div>
                 <p>{rung.d}</p>
                 <div className="time">{rung.t}</div>
-                <div className="price">
-                  {rung.p}
-                  {rung.pSub ? <span>{rung.pSub}</span> : null}
-                </div>
+                {!HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? (
+                  <div className="price">
+                    {rung.p}
+                    {rung.pSub ? <span>{rung.pSub}</span> : null}
+                  </div>
+                ) : null}
               </div>
             ))}
           </div>

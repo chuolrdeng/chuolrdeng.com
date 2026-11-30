@@ -918,39 +918,65 @@ function CVPage() {
       </section>
 
       <section className="section cv-stats-section" ref={statsRef}>
-        <motion.div
-          className="cv-profile-strip"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="cv-profile-cell">
-            <span className="cv-profile-value">
-              <StatNumber target={cvRoleCount} inView={statsInView} />
-            </span>
-            <span className="cv-profile-label">Roles</span>
-          </div>
-          <div className="cv-profile-cell">
-            <span className="cv-profile-value">
-              $<StatNumber target={500} inView={statsInView} />K+
-            </span>
-            <span className="cv-profile-label">Scholarships</span>
-          </div>
-          <div className="cv-profile-cell">
-            <span className="cv-profile-value">
-              <StatNumber target={2} inView={statsInView} />+
-            </span>
-            <span className="cv-profile-label">Orgs founded</span>
-          </div>
-          <div className="cv-profile-cell">
-            <span className="cv-profile-value">
-              <StatNumber target={2} inView={statsInView} />+
-            </span>
-            <span className="cv-profile-label">Degrees</span>
-          </div>
-        </motion.div>
+        <div className="cv-stats-ring-wrapper">
+          <svg className="cv-stats-ring-svg" xmlns="http://www.w3.org/2000/svg">
+            <rect
+              className="cv-stats-ring-rect"
+              x="1"
+              y="1"
+              width="100%"
+              height="100%"
+              rx="9"
+              ry="9"
+              fill="none"
+              stroke="url(#ringGradient)"
+              strokeWidth="2"
+            />
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#6b1a1a" />
+                <stop offset="50%" stopColor="#c8a96e" />
+                <stop offset="100%" stopColor="#ff0000" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <motion.div
+            className="cv-stats-inner"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="cv-stat">
+              <span className="cv-stat-number">
+                <StatNumber target={cvRoleCount} inView={statsInView} />
+              </span>
+              <span className="cv-stat-label">Roles</span>
+            </div>
+            <div className="cv-stat-divider" />
+            <div className="cv-stat">
+              <span className="cv-stat-number">
+                $<StatNumber target={500} inView={statsInView} />K+
+              </span>
+              <span className="cv-stat-label">in Scholarships</span>
+            </div>
+            <div className="cv-stat-divider" />
+            <div className="cv-stat">
+              <span className="cv-stat-number">
+                <StatNumber target={2} inView={statsInView} />+
+              </span>
+              <span className="cv-stat-label">Organizations Founded</span>
+            </div>
+            <div className="cv-stat-divider" />
+            <div className="cv-stat">
+              <span className="cv-stat-number">
+                <StatNumber target={2} inView={statsInView} />+
+              </span>
+              <span className="cv-stat-label">Degrees</span>
+            </div>
+          </motion.div>
+        </div>
         <p className="cv-stats-footnote">
-          National Science Foundation Fellow · Mastercard Foundation Scholars Program, NYU, Ethiopian Education Foundation
+          National Science Foundation Fellow · Scholarships from Mastercard Foundation Scholars Program, NYU, and Ethiopian Education Foundation
         </p>
       </section>
 
