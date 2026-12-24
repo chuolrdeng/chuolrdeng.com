@@ -169,7 +169,7 @@ html[data-theme='dark'] .bankerom-root,
   min-width: 7.15em;
   font-family: 'Lora Bankerom', 'Lora Bankerom Fallback', Lora, Georgia, 'Times New Roman', serif;
   font-weight: 600;
-  font-size: 24px;
+  font-size: 32px;
   line-height: 1;
   letter-spacing: -0.02em;
   color: inherit;
@@ -187,7 +187,7 @@ html[data-theme='dark'] .bankerom-root,
 }
 
 .bankerom-root .bk-footer__brand .logo__word {
-  font-size: 22px;
+  font-size: 28px;
 }
 
 .bankerom-root .pbar .logo {
@@ -1504,15 +1504,19 @@ html:has(.app--bankerom) {
 
   .bankerom-root .bbar__inner {
     padding: 0 12px;
-    min-height: 56px;
+    min-height: 60px;
   }
 
   .bankerom-root .logo__word {
-    font-size: 20px;
+    font-size: 26px;
+  }
+
+  .bankerom-root .bk-footer__brand .logo__word {
+    font-size: 24px;
   }
 
   .bankerom-root .bbar__nav {
-    top: calc(56px + env(safe-area-inset-top, 0px));
+    top: calc(60px + env(safe-area-inset-top, 0px));
   }
 
   .bankerom-root .exit {
