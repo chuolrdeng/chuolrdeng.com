@@ -12,7 +12,7 @@ export function BankeromContactPage() {
   return (
     <BankeromLayout
       pageTitle="Contact"
-      metaDescription={`Contact Bankerom — AI and data consulting. ${bankeromMetaDescription}`}
+      metaDescription={`Contact Bankerom. ${bankeromMetaDescription}`}
     >
       <section className="bk-contact wrap">
         <h1 className="bk-contact__title">Send a message</h1>
@@ -23,7 +23,7 @@ export function BankeromContactPage() {
         </p>
         <ContactForm formSource="bankerom" />
         <p className="bk-contact__aside">
-          For general portfolio inquiries (CV, research, speaking unrelated to consulting packages), use the{' '}
+          For general portfolio inquiries (CV, research, speaking unrelated to a Bankerom build), use the{' '}
           <Link to="/contact">chuolrdeng.com contact page</Link>.
         </p>
       </section>

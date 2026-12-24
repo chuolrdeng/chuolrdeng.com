@@ -379,7 +379,7 @@ export const bankeromTools = [
 ]
 
 export const bankeromMetaDescription =
-  'Bankerom — AI, data, and web development for startups, NGOs, and universities. Consulting, product engineering, workshops, and teaching by Chuol Ruei Deng.'
+  'Bankerom is a forward-deployed technology company. Engineers embed with your team to build software tools and intelligent AI systems.'
 
 export const bankeromLearnMetaDescription =
   'Bankerom Learn — curated AI tools with honest notes, expandable playbooks, search, categories, and a short quiz to pick your starting stack.'
@@ -387,7 +387,7 @@ export const bankeromLearnMetaDescription =
 export const bankeromProofBadges = [
   { label: 'SCET Demo Day winner', detail: 'Claro · Democracy Tech Champion 2026' },
   { label: '16-week AI curriculum', detail: 'Navajo Technical University × UC Berkeley' },
-  { label: '1.5M+ language corpus', detail: 'Naath AI · Thok Nath' },
+  { label: 'Retrieval-based assistant', detail: 'Naath AI · live product' },
   { label: '200+ active users', detail: 'Jow Calendar · UC Berkeley' },
 ]
 
@@ -436,53 +436,53 @@ export const bankeromRoles = [
 export const bankeromAudience = [
   {
     title: 'Startups',
-    description: 'Ship AI features and data pipelines without hiring a full team first.',
+    description: 'Ship an MVP, an AI feature, or the internal tools a small team cannot hire for yet.',
     interest: 'AI Engineer',
   },
   {
-    title: 'NGOs & mission orgs',
-    description: 'Tools that respect context, capacity, and the communities you serve.',
-    interest: 'AI Consultant',
+    title: 'Businesses and operations teams',
+    description: 'Websites, intake, dashboards, and integrations that keep daily work moving.',
+    interest: 'Web development',
   },
   {
-    title: 'Universities',
-    description: 'Curriculum, workshops, and technical partnerships grounded in real pedagogy.',
+    title: 'Universities and education programs',
+    description: 'Student tools, curriculum, workshops, and technical partnerships grounded in real teaching.',
     interest: 'Workshop or training',
   },
   {
-    title: 'Small business',
-    description: 'Websites, automation, and practical AI that pays for itself in time saved.',
-    interest: 'Web development',
+    title: 'Nonprofits and community organizations',
+    description: 'Service tools, reporting, and practical AI that fits capacity and context.',
+    interest: 'AI Consultant',
   },
 ]
 
 export const bankeromEngagementSteps = [
   {
     step: '01',
-    title: 'Discovery',
-    description: '30-minute call to understand goals, constraints, and what success looks like.',
+    title: 'Embed',
+    description: 'We sit with your team, learn the workflow, and work inside the systems you already use.',
   },
   {
     step: '02',
-    title: 'Scoped sprint',
-    description: 'Clear deliverables, timeline, and how we’ll work together (embedded or async).',
+    title: 'Define success',
+    description: 'Written outcomes, constraints, and a scoped plan before the build starts.',
   },
   {
     step: '03',
-    title: 'Build & iterate',
-    description: 'Weekly check-ins, working software or artifacts—not slide decks.',
+    title: 'Build in production',
+    description: 'A working use case shipped to real users, with weekly demos and sign-off.',
   },
   {
     step: '04',
-    title: 'Handoff & support',
-    description: 'Documentation, training, and optional ongoing support so it keeps working.',
+    title: 'Scale and hand over',
+    description: 'Documentation, training, and optional ongoing support so your team can run and extend it.',
   },
 ]
 
 export const bankeromServiceToc = [
   { id: 'bankerom-ways', label: 'Ways to work' },
-  { id: 'bankerom-consulting', label: 'Consulting' },
-  { id: 'bankerom-web', label: 'Web dev' },
+  { id: 'bankerom-consulting', label: 'AI systems' },
+  { id: 'bankerom-web', label: 'Tools' },
   { id: 'bankerom-workshops', label: 'Workshops' },
   { id: 'bankerom-speaking', label: 'Speaking' },
 ]
@@ -507,7 +507,7 @@ export const bankeromServiceOutcomes = {
 
 export const bankeromProofQuotes = [
   {
-    quote: 'Built for real users first—seniors navigating benefits, students learning in their language, teams scheduling by voice.',
+    quote: 'Built for real users first: seniors finding benefits, teams scheduling by voice, and organizations running daily operations.',
     attribution: 'Bankerom product philosophy',
   },
   {
@@ -604,26 +604,40 @@ export const bankeromWebExamples = [
     fullDesc: 'It lets people book meetings and manage their calendar by talking to it instead of clicking through menus.',
     url: 'https://jowcalendar.com',
     metric: '200+ users',
-    image: '/bankerom/projects/jow-calendar.png',
+    image: '/bankerom/projects/jow-calendar.jpg',
+  },
+  {
+    name: 'Source Church',
+    shortDesc: 'a website connected to Planning Center for daily operations.',
+    fullDesc: 'Visits, giving, events, and kids check-in run through tools the team already uses.',
+    url: 'https://www.sourcechurchne.org/',
+    image: '/bankerom/projects/source-church.jpg',
+  },
+  {
+    name: 'Jow Nath',
+    shortDesc: 'a music streaming web app for listeners, artists, and admins.',
+    fullDesc: 'Live at jownath.com, with a mobile app built in Expo and Android launching first.',
+    url: 'https://jownath.com',
+    image: '/bankerom/projects/jow-nath.jpg',
   },
   {
     name: 'Kume\'s Kitchen',
     shortDesc: 'a booking site for a private chef and cooking classes.',
     fullDesc: 'It gives a small food business a real online presence, from menus to how clients get in touch.',
     url: 'https://kumekitchen.vercel.app',
-    image: '/bankerom/projects/kumes-kitchen.png',
+    image: '/bankerom/projects/kumes-kitchen.jpg',
   },
   {
     name: 'Naath AI',
-    shortDesc: 'an AI platform built to preserve and teach the Nuer language.',
-    fullDesc: 'It uses AI to make an underrepresented language searchable and learnable in a way it never has been online.',
+    shortDesc: 'a retrieval-based assistant and shared text corpus.',
+    fullDesc: 'It makes a language with little mainstream tool support searchable and usable in a working AI app.',
     url: 'https://naathai.vercel.app',
-    metric: '1.5M+ sentence pairs',
-    image: '/bankerom/projects/naath-ai.png',
+    metric: '40,000+ parallel pairs',
+    image: '/bankerom/projects/naath-ai.jpg',
   },
   {
     name: 'Thok Nath',
-    shortDesc: 'an e-learning platform for Nuer language and lecture content.',
+    shortDesc: 'an e-learning platform for language and lecture content.',
     fullDesc: 'It brings structured lessons, lectures, and reference material together in one place for learners.',
     url: 'https://thoknath.org',
     image: '/bankerom/projects/thok-nath-home.png',

@@ -29,7 +29,6 @@ import {
   trackScorecardDownload,
   trackScorecardStart,
 } from '../analytics'
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 
 const PanelContext = createContext(null)
 
@@ -89,6 +88,16 @@ function CasePanelBody({ caseKey, onClose }) {
       <div className="case">
         <h2 id={titleId}>{c.t}</h2>
         <p className="lede">{c.s}</p>
+        {c.image ? (
+          <div className="case-shot">
+            <img src={c.image} alt="" />
+          </div>
+        ) : null}
+        {c.href ? (
+          <a className="case-live" href={c.href} target="_blank" rel="noopener noreferrer">
+            Visit the live site →
+          </a>
+        ) : null}
         <dl>
           <dt>The problem</dt>
           <dd>{c.p}</dd>
@@ -169,14 +178,13 @@ function QuizPanel({ onClose }) {
         ))}
         {result.answers[3] <= 1 ? (
           <p>
-            <b>Note:</b> your privacy and consent answer suggests starting with a risk review, which the audit
-            covers.
+            <b>Note:</b> your privacy and consent answer suggests starting with a risk review, which the discovery
+            sprint covers.
           </p>
         ) : null}
         <h3 style={{ fontSize: '26px', margin: '32px 0 6px' }}>Suggested start: {offer.n}</h3>
         <p className="lede" style={{ margin: '0 0 20px' }}>
-          {offer.d} {offer.t}
-          {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? '.' : `, ${offer.p.toLowerCase()}.`}
+          {offer.d} {offer.t}.
         </p>
         <div className="field">
           <input

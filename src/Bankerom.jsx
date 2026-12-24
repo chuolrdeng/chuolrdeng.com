@@ -20,7 +20,6 @@ import { BankeromHomePage } from './bankerom/BankeromHome'
 import { bankeromMetaDescription } from './bankerom/consultingData'
 import { useReducedMotion, fadeUpMotion, pageFade } from './bankerom/motion'
 import { trackBankeromResource } from './analytics'
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from './siteFlags'
 
 function onBankeromResourceClick(resource, location) {
   return () => trackBankeromResource({ resource, location })
@@ -110,8 +109,7 @@ function BankeromLegacyShell({
       <div className="wrap">
         <Link to="/bankerom">← Bankerom home</Link>
         {' · '}
-        {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'Packages live on ' : 'Packages and pricing live on '}
-        <Link to="/bankerom#packages">Bankerom home</Link>.
+        What we build lives on <Link to="/bankerom#packages">Bankerom home</Link>.
       </div>
     </div>
   ) : null
@@ -156,7 +154,7 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
       {showIntro && (
         <motion.div className="bankerom-services-hero" {...sectionMotion}>
           <p className="bankerom-services-intro">
-            Bankerom works with startups, businesses, NGOs, and universities who want AI, data, and digital tools built and put to use, not just explained. Chuol has built and shipped real platforms, including Naath AI and Thok Nath, and understands both the technical work and the mission driven context early stage teams and organizations operate in.
+            Bankerom is a forward-deployed technology company. Engineers embed with startups, businesses, operations teams, schools, and community organizations to build software tools and intelligent AI systems, then leave the team able to run and extend the work.
           </p>
           <BankeromProofBadges />
           <BankeromPartnerStrip />
@@ -197,9 +195,9 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
       </motion.section>
 
       <motion.section id="bankerom-consulting" className="bankerom-service" {...sectionMotion}>
-        <ServiceHeading number="02">AI and data consulting</ServiceHeading>
+        <ServiceHeading number="02">Intelligent AI systems</ServiceHeading>
         <p className="bankerom-service-body">
-          Help with the parts of AI and data that are easy to get stuck on, from figuring out where to start to keeping things running once they&apos;re live.
+          Assistants with sources, agent workflows with human approval, and AI features inside products. We start with the outcome, then build inside your systems.
         </p>
         <BankeromOutcomes items={bankeromServiceOutcomes.consulting} />
         <ul className="bankerom-consulting-list">
@@ -208,17 +206,17 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
           ))}
         </ul>
         <BankeromMidCta
-          heading="Have a data or AI problem but not sure where to start?"
+          heading="Have an AI system in mind but not sure where to start?"
           location="after-consulting"
-          interest="AI Consultant"
-          subject="Bankerom — AI and data consulting"
+          interest="AI Engineer"
+          subject="Bankerom — Intelligent AI systems"
         />
       </motion.section>
 
       <motion.section id="bankerom-web" className="bankerom-service" {...sectionMotion}>
-        <ServiceHeading number="03">Web development</ServiceHeading>
+        <ServiceHeading number="03">Technological tools</ServiceHeading>
         <p className="bankerom-service-body">
-          Websites and web applications built end to end, from an idea to something live.
+          Web and mobile apps, internal tools, dashboards, and integrations built end to end, from an idea to something live.
         </p>
         <BankeromOutcomes items={bankeromServiceOutcomes.web} />
         <div className="bankerom-examples-list">
@@ -1385,16 +1383,16 @@ export function BankeromServicesPage() {
         <>
           <p className="bankerom-eyebrow">Services</p>
           <h1 className="projects-section-title bankerom-mission-title">
-            <span className="bankerom-hero-accent">AI and data built for real context,</span>{' '}
-            <em>not demos.</em>
+            <span className="bankerom-hero-accent">Tools and AI built with your team,</span>{' '}
+            <em>in production.</em>
           </h1>
         </>
       }
     >
       <motion.div className="bankerom-intro-text" variants={fadeUp}>
         <p>
-          Full detail on consulting, web builds, workshops, and speaking — the long-form view behind the{' '}
-          <Link to="/bankerom#packages">package ladder on the home page</Link>.
+          Full detail on AI systems, technological tools, workshops, and speaking — the long-form view behind{' '}
+          <Link to="/bankerom#packages">what we build on the home page</Link>.
         </p>
       </motion.div>
 

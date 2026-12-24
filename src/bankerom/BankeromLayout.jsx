@@ -7,12 +7,11 @@ import './bankerom.css'
 import { BankeromPanelProvider, BankeromPanelHost } from './BankeromPanels'
 import { scrollToBankeromSection } from './scrollTo'
 import { trackSiteTransition } from '../analytics'
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 
 function useBankeromPageTitle(title) {
   useEffect(() => {
     const prev = document.title
-    document.title = title ? `${title} | Bankerom` : 'Bankerom | AI and data consulting'
+    document.title = title ? `${title} | Bankerom` : 'Bankerom | Forward-deployed technology'
     return () => {
       document.title = prev
     }
@@ -92,12 +91,6 @@ function BankeromLayoutChrome({
 
   const closeMenu = () => setMenuOpen(false)
 
-  const goToSection = (id) => {
-    closeMenu()
-    if (isHome) scrollToBankeromSection(id)
-    else navigate(`/bankerom#${id}`)
-  }
-
   const exitSite = (e) => {
     closeMenu()
     trackSiteTransition('bankerom_to_portfolio')
@@ -108,13 +101,9 @@ function BankeromLayoutChrome({
 
   const primaryLinks = (
     <>
-      <NavSectionLink id="packages" label="What we do" isHome={isHome} onNavigate={closeMenu} />
-      {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? null : (
-        <button type="button" className="bbar__link" onClick={() => goToSection('packages-pricing')}>
-          Price
-        </button>
-      )}
-      <NavSectionLink id="trust" label="Trust" isHome={isHome} onNavigate={closeMenu} />
+      <NavSectionLink id="packages" label="What we build" isHome={isHome} onNavigate={closeMenu} />
+      <NavSectionLink id="work" label="Work" isHome={isHome} onNavigate={closeMenu} />
+      <NavSectionLink id="how" label="How we work" isHome={isHome} onNavigate={closeMenu} />
       <NavLink
         to="/bankerom/services"
         className={({ isActive }) => `bbar__link${isActive ? ' is-active' : ''}`}
@@ -137,6 +126,7 @@ function BankeromLayoutChrome({
       <header className="bbar">
         <div className="wrap bbar__inner">
           <Link className="logo" to="/bankerom" onClick={closeMenu}>
+            <span className="logo__mark" aria-hidden="true">B</span>
             Bankerom
           </Link>
 
@@ -203,7 +193,7 @@ function BankeromLayoutChrome({
 
       <footer className="bk-footer">
         <div className="wrap">
-          <span>Bankerom, a practice of Chuol Ruei Deng.</span>
+          <span>Bankerom, a forward-deployed technology company led by Chuol Ruei Deng.</span>
           <span className="bk-footer__links">
             <Link to="/bankerom/contact">Contact</Link>
             <button type="button" className="exit" onClick={exitSite}>

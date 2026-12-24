@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 import {
   bankeromOffers,
   bankeromPricingPackageKeys,
@@ -17,7 +16,6 @@ export function PackagesPricingDetail({ contactFirst = true }) {
           <b>{o.n}</b>
         </td>
         <td>{o.t}</td>
-        {!HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? <td>{o.p}</td> : null}
         <td>{(o.l || []).join(', ')}</td>
       </tr>
     )
@@ -25,21 +23,16 @@ export function PackagesPricingDetail({ contactFirst = true }) {
 
   return (
     <div className="bk-pricing-detail" id="packages-pricing">
-      <h3 className="bk-pricing-detail__title">
-        {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'Package details' : 'Full pricing tables'}
-      </h3>
+      <h3 className="bk-pricing-detail__title">Build details</h3>
       <p className="lede bk-pricing-detail__lede">
-        {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-          ? 'Scopes and timelines from the package ladder. Every project is scoped in writing before work begins.'
-          : 'Starting figures from the package ladder. Every project is scoped in writing before you pay.'}
+        Scopes and timelines for the work above. Every project is scoped in writing before work begins.
       </p>
       <div className="bk-table-scroll">
         <table className="inb">
           <thead>
             <tr>
-              <th>Package</th>
+              <th>Build</th>
               <th>Timeline</th>
-              {!HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? <th>Price</th> : null}
               <th>Included</th>
             </tr>
           </thead>
@@ -48,41 +41,32 @@ export function PackagesPricingDetail({ contactFirst = true }) {
       </div>
       <h3 className="bk-pricing-detail__subtitle">Monthly support plans</h3>
       <p className="lede" style={{ margin: '0 0 12px' }}>
-        {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-          ? 'After launch, or instead of a one-off build. Choose a support tier below — scoped together before work begins.'
-          : 'After launch, or instead of a one-off build. Ladder entry “Run and improve” starts at $1,500 per month; choose a tier below.'}
+        After launch, or instead of a one-off build. Choose a support tier together before work begins.
       </p>
       <div className="bk-table-scroll">
         <table className="inb">
           <thead>
             <tr>
               <th>Plan</th>
-              {!HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? <th>Per month</th> : null}
               <th>Included</th>
             </tr>
           </thead>
           <tbody>
-            {bankeromRetainerPlans.map(([name, price, inc]) => (
+            {bankeromRetainerPlans.map(([name, , inc]) => (
               <tr key={name}>
                 <td>
                   <b>{name}</b>
                 </td>
-                {!HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? <td>{price}</td> : null}
                 <td>{inc}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      {!HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? (
-        <p className="lede" style={{ marginTop: '20px' }}>
-          Not included: hosting, AI model usage, and app store fees, which are billed at cost.
-        </p>
-      ) : null}
       {contactFirst ? (
         <div className="row2">
-          <Link to={bankeromContactUrl({ subject: 'Bankerom — packages and pricing' })} className="btn bp">
-            Contact us to scope a package
+          <Link to={bankeromContactUrl({ subject: 'Bankerom — scope a build' })} className="btn bp">
+            Contact us to scope a build
           </Link>
         </div>
       ) : null}
