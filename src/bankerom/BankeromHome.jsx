@@ -83,7 +83,7 @@ function StartSection({ onQuiz }) {
       <div className="wrap">
         <p className="bk-kicker">Start a project</p>
         <h2>Tell us what you need.</h2>
-        <p className="lede">Pick one and we will point you to a starting build. Every project is scoped in writing before work begins.</p>
+        <p className="lede">Pick one and we will point you to a starting build.</p>
         <p>
           <button type="button" className="btn ghost" onClick={onQuiz}>
             Not sure? Take the 3-minute AI readiness scorecard
@@ -172,12 +172,8 @@ function BankeromHomeInner() {
         <div className="wrap">
           <div className="hero-copy">
             <p className="bk-kicker">Forward-deployed engineering</p>
-            <h1>
-              Engineers <em>embedded</em> with your team, building the tools and AI your work runs on.
-            </h1>
-            <p>
-              Bankerom is a forward-deployed technology company. We work inside your systems, ship software and AI that people use every day, and leave your team able to run and extend it.
-            </p>
+            <h1>We build with your team.</h1>
+            <p>Software and AI, shipped to production.</p>
             <div className="row">
               <Link to={bankeromContactUrl({ subject: 'Bankerom — first contact' })} className="btn">
                 Start a project
@@ -186,12 +182,6 @@ function BankeromHomeInner() {
                 See our work
               </button>
             </div>
-            <p className="hero-scorecard-link">
-              Prefer a quick read first?{' '}
-              <button type="button" onClick={openQuiz}>
-                Take the 3-minute scorecard
-              </button>
-            </p>
           </div>
           <HeroProductStage />
         </div>
@@ -200,7 +190,7 @@ function BankeromHomeInner() {
       <div className="strip">
         <div className="wrap">
           {bankeromCredibilityStrip.map((item) => (
-            <div key={item.label}>
+            <div key={`${item.label}-${item.value}`}>
               <b>{item.label}</b>
               <span>{item.value}</span>
             </div>
@@ -212,10 +202,7 @@ function BankeromHomeInner() {
         <span id="what" className="bk-sr-anchor" aria-hidden="true" />
         <div className="wrap">
           <p className="bk-kicker">What we build</p>
-          <h2 id="packages-heading">Two lines of work, then we stay to keep them running.</h2>
-          <p className="lede">
-            Technological tools and intelligent AI systems, scoped in writing before work begins. Training and speaking stay available when a team wants them.
-          </p>
+          <h2 id="packages-heading">Tools and AI systems.</h2>
           <div className="pillars">
             {bankeromPillars.map((pillar) => (
               <article className="pillar" key={pillar.id}>
@@ -254,20 +241,12 @@ function BankeromHomeInner() {
       </section>
 
       <section className="alt" id="who">
-        <div className="wrap two">
-          <div>
-            <p className="bk-kicker">Who we work with</p>
-            <h2>Built for teams that need working technology.</h2>
-            <p className="lede">
-              Startups, businesses, operations teams, schools, nonprofits, and community organizations. These are examples, not a closed list.
-            </p>
-          </div>
-          <ul className="ind">
-            {bankeromAudiences.map((item) => (
-              <li key={item.title}>
-                <b>{item.title}</b>
-                <span>{item.desc}</span>
-              </li>
+        <div className="wrap">
+          <p className="bk-kicker">Who we work with</p>
+          <h2>Teams that need working technology.</h2>
+          <ul className="who-labels">
+            {bankeromAudiences.map((label) => (
+              <li key={label}>{label}</li>
             ))}
           </ul>
         </div>
@@ -276,8 +255,7 @@ function BankeromHomeInner() {
       <section id="how">
         <div className="wrap">
           <p className="bk-kicker">How we work</p>
-          <h2>Embedded from the first week to handover.</h2>
-          <p className="lede">Four steps, each with something you can see and sign off.</p>
+          <h2>From first week to handover.</h2>
           <div className="steps">
             {bankeromProcessSteps.map((step, i) => (
               <div key={step.title}>
@@ -294,7 +272,6 @@ function BankeromHomeInner() {
         <div className="wrap">
           <p className="bk-kicker">Selected work</p>
           <h2>Shipped tools and AI systems.</h2>
-          <p className="lede">Open a project to see the problem, the build, and where it stands.</p>
           <div className="work">
             {bankeromWorkCards.map((card) => (
               <button key={card.id} type="button" className="bk-work-card" onClick={() => openCase(card.id)}>
@@ -313,8 +290,8 @@ function BankeromHomeInner() {
       <section id="learn">
         <div className="wrap">
           <p className="bk-kicker">Enable the team</p>
-          <h2>Training is available. Building comes first.</h2>
-          <p className="lede">Workshops, cohorts, curriculum, and talks help the work stick after handover.</p>
+          <h2>Train your team to run it.</h2>
+          <p className="lede">Workshops, cohorts, curriculum, and talks.</p>
           <div className="learn">
             {bankeromLearnTiles.map((tile) => (
               <div key={tile.title}>
@@ -338,9 +315,6 @@ function BankeromHomeInner() {
           <div>
             <p className="bk-kicker">Trust</p>
             <h2>Responsible AI, in plain language.</h2>
-            <p className="lede">
-              You should know what happens to your data before you sign. These are Bankerom’s working practices.
-            </p>
             <ul className="ind">
               {bankeromTrustPrinciples.map((item) => (
                 <li key={item.title}>

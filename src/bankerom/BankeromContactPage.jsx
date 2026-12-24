@@ -18,12 +18,12 @@ export function BankeromContactPage() {
         <h1 className="bk-contact__title">Send a message</h1>
         <p className="lede bk-contact__lede">
           {packageLabel
-            ? `You're following up on ${packageLabel}. Add any context below and send — it comes straight to Chuol.`
-            : 'Share your project, timeline, and what success looks like. Your message is delivered to Chuol Ruei Deng by email.'}
+            ? `You're following up on ${packageLabel}. Add any context and send.`
+            : 'Share the project, the timeline, and what success looks like.'}
         </p>
         <ContactForm formSource="bankerom" />
         <p className="bk-contact__aside">
-          For general portfolio inquiries (CV, research, speaking unrelated to a Bankerom build), use the{' '}
+          For CV, research, or other portfolio notes, use the{' '}
           <Link to="/contact">chuolrdeng.com contact page</Link>.
         </p>
       </section>

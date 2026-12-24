@@ -25,7 +25,7 @@ export function PackagesPricingDetail({ contactFirst = true }) {
     <div className="bk-pricing-detail" id="packages-pricing">
       <h3 className="bk-pricing-detail__title">Build details</h3>
       <p className="lede bk-pricing-detail__lede">
-        Scopes and timelines for the work above. Every project is scoped in writing before work begins.
+        Scopes and timelines. Every project is scoped in writing first.
       </p>
       <div className="bk-table-scroll">
         <table className="inb">
@@ -41,7 +41,7 @@ export function PackagesPricingDetail({ contactFirst = true }) {
       </div>
       <h3 className="bk-pricing-detail__subtitle">Monthly support plans</h3>
       <p className="lede" style={{ margin: '0 0 12px' }}>
-        After launch, or instead of a one-off build. Choose a support tier together before work begins.
+        After launch, or instead of a one-off build.
       </p>
       <div className="bk-table-scroll">
         <table className="inb">

@@ -158,7 +158,7 @@ export function ContactForm({ formSource = 'portfolio' }) {
     } catch (err) {
       clearTimeout(timeout)
       if (err.name === 'AbortError') setErrorMessage('Request timed out. Please check your connection and try again.')
-      else setErrorMessage('Something went wrong. Please try again, or email me directly at')
+      else setErrorMessage(isBankeromChrome ? 'Something went wrong. Please try again, or email us at' : 'Something went wrong. Please try again, or email me directly at')
       setStatus('error')
     }
   }
@@ -178,7 +178,7 @@ export function ContactForm({ formSource = 'portfolio' }) {
           {isBankeromChrome ? 'Message sent' : 'Thank you for contacting me.'}
         </h2>
         <p className={isBankeromChrome ? 'bk-contact-success__body' : 'success-body'}>
-          I&apos;ll reply to your email as soon as I can.
+          {isBankeromChrome ? 'We will reply to your email as soon as we can.' : 'I\'ll reply to your email as soon as I can.'}
         </p>
       </motion.div>
     )

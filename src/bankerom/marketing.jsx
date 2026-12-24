@@ -105,7 +105,7 @@ export function BankeromPartnerStrip() {
 export function BankeromAudienceGrid() {
   return (
     <section className="bankerom-audience" aria-labelledby="bankerom-audience-heading">
-      <h2 id="bankerom-audience-heading" className="bankerom-block-heading">Who Bankerom is for</h2>
+      <h2 id="bankerom-audience-heading" className="bankerom-block-heading">Who we work with</h2>
       <div className="bankerom-audience-grid">
         {bankeromAudience.map((item) => (
           <article key={item.title} className="bankerom-audience-card">
@@ -152,7 +152,7 @@ export function BankeromRolesList() {
 export function BankeromEngagementPath() {
   return (
     <section className="bankerom-engagement" aria-labelledby="bankerom-engagement-heading">
-      <h2 id="bankerom-engagement-heading" className="bankerom-block-heading">How engagements work</h2>
+      <h2 id="bankerom-engagement-heading" className="bankerom-block-heading">How we work</h2>
       <ol className="bankerom-engagement-steps">
         {bankeromEngagementSteps.map((item) => (
           <li key={item.step} className="bankerom-engagement-step">

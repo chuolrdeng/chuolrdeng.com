@@ -193,7 +193,7 @@ function BankeromLayoutChrome({
 
       <footer className="bk-footer">
         <div className="wrap">
-          <span>Bankerom, a forward-deployed technology company led by Chuol Ruei Deng.</span>
+          <span>Bankerom. Software and AI, shipped to production.</span>
           <span className="bk-footer__links">
             <Link to="/bankerom/contact">Contact</Link>
             <button type="button" className="exit" onClick={exitSite}>

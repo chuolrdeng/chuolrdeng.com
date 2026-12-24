@@ -178,8 +178,7 @@ function QuizPanel({ onClose }) {
         ))}
         {result.answers[3] <= 1 ? (
           <p>
-            <b>Note:</b> your privacy and consent answer suggests starting with a risk review, which the discovery
-            sprint covers.
+            <b>Note:</b> start with a risk review. The discovery sprint covers it.
           </p>
         ) : null}
         <h3 style={{ fontSize: '26px', margin: '32px 0 6px' }}>Suggested start: {offer.n}</h3>
@@ -244,7 +243,7 @@ function QuizPanel({ onClose }) {
     <PanelShell onClose={onClose} titleId={titleId}>
       <h2 id={titleId}>AI readiness scorecard</h2>
       <p className="lede">
-        Question {index + 1} of {bankeromQuizQuestions.length}. No right answers, just an honest picture.
+        Question {index + 1} of {bankeromQuizQuestions.length}.
       </p>
       <ProgressBar step={index} total={bankeromQuizQuestions.length} />
       <h3 style={{ fontSize: '26px', marginBottom: '12px' }}>{q[0]}</h3>

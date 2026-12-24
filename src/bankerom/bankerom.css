@@ -356,7 +356,23 @@ html[data-theme='dark'] .bankerom-root,
 
 .bankerom-root .hero h1 {
   font-size: clamp(36px, 5.4vw, 64px);
-  max-width: 14ch;
+  max-width: 16ch;
+}
+
+.bankerom-root .hero--page {
+  padding: 64px 0 56px;
+}
+
+.bankerom-root .hero--page .wrap {
+  display: block;
+}
+
+.bankerom-root .hero--page h1 {
+  max-width: 18ch;
+}
+
+.bankerom-root .hero--page .hero-copy > p:not(.bk-kicker) {
+  margin-bottom: 24px;
 }
 
 .bankerom-root .hero h1 em {
@@ -365,7 +381,7 @@ html[data-theme='dark'] .bankerom-root,
 
 .bankerom-root .hero-copy > p:not(.bk-kicker):not(.hero-scorecard-link) {
   font-size: 18px;
-  max-width: 46ch;
+  max-width: 36ch;
   color: var(--hero-muted);
   margin: 22px 0 28px;
 }
@@ -490,7 +506,7 @@ html[data-theme='dark'] .bankerom-root,
 
 .bankerom-root section h2 {
   font-size: clamp(30px, 4.2vw, 48px);
-  max-width: 18ch;
+  max-width: 22ch;
 }
 
 .bankerom-root .lede {
@@ -623,6 +639,24 @@ html[data-theme='dark'] .bankerom-root,
 .bankerom-root .ind span {
   color: var(--muted);
   font-size: 15px;
+}
+
+.bankerom-root .who-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bankerom-root .who-labels li {
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  font-size: 16px;
+  font-weight: 650;
 }
 
 .bankerom-root .learn {
@@ -872,7 +906,7 @@ html[data-theme='dark'] .bankerom-root,
 .bankerom-root .strip .wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px 40px;
+  gap: 16px 36px;
   justify-content: space-between;
 }
 
@@ -1462,8 +1496,13 @@ html:has(.app--bankerom) {
     padding: 48px 0 56px;
   }
 
-  .bankerom-root .hero h1 {
+  .bankerom-root .hero h1,
+  .bankerom-root .hero--page h1 {
     max-width: none;
+  }
+
+  .bankerom-root .hero--page {
+    padding: 40px 0 36px;
   }
 
   .bankerom-root .learn,
@@ -1533,4 +1572,75 @@ html:has(.app--bankerom) {
 
 .bankerom-root .bankerom-page .bankerom-mid-cta .btn {
   flex-shrink: 0;
+}
+
+.bankerom-root .bankerom-page {
+  background: var(--bg);
+}
+
+.bankerom-root .bankerom-page .bankerom-hero-accent,
+.bankerom-root .bankerom-page .bankerom-block-heading,
+.bankerom-root .bankerom-page .bankerom-audience-title,
+.bankerom-root .bankerom-page .bankerom-proof-badge-label,
+.bankerom-root .bankerom-page .bankerom-service-heading,
+.bankerom-root .bankerom-page .projects-section-title,
+.bankerom-root .bankerom-page .page-title,
+.bankerom-root .bankerom-page .bankerom-example-title,
+.bankerom-root .bankerom-page .bankerom-role-title,
+.bankerom-root .bankerom-page .bankerom-top-stack-heading,
+.bankerom-root .bankerom-page .bankerom-learn-group-heading,
+.bankerom-root .bankerom-page .bankerom-quiz-heading {
+  color: var(--text);
+}
+
+.bankerom-root .bankerom-page .bankerom-proof-badge-card {
+  border-left-color: var(--gold);
+  background: var(--surface);
+  border-radius: 16px;
+}
+
+.bankerom-root .bankerom-page .bankerom-section-number {
+  background: var(--hero);
+  color: var(--gold);
+}
+
+.bankerom-root .bankerom-page .bankerom-service-heading::after {
+  background: var(--gold);
+  opacity: 0.8;
+}
+
+.bankerom-root .bankerom-page .bankerom-audience-card,
+.bankerom-root .bankerom-page .bankerom-role-item,
+.bankerom-root .bankerom-page .bankerom-example-card-shell,
+.bankerom-root .bankerom-page .bankerom-quote-card,
+.bankerom-root .bankerom-page .bankerom-tool-card {
+  background: var(--surface);
+  border-color: var(--line);
+  border-radius: 18px;
+}
+
+.bankerom-root .bankerom-page .bankerom-audience-card:hover {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+}
+
+.bankerom-root .bankerom-page .bankerom-subnav-link.is-active,
+.bankerom-root .bankerom-page .bankerom-section-nav-link.active {
+  border-color: var(--gold);
+  color: var(--text);
+}
+
+.bankerom-root .bankerom-page .bankerom-final-cta {
+  background: var(--hero);
+  color: var(--hero-text);
+  border-radius: 22px;
+}
+
+.bankerom-root .bankerom-page .bankerom-cta-heading {
+  color: var(--hero-text);
+}
+
+@media (min-width: 960px) {
+  .bankerom-root .bankerom-page .bankerom-audience-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
 }
