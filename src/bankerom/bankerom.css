@@ -1515,7 +1515,8 @@ html:has(.app--bankerom) {
     font-size: 24px;
   }
 
-  .bankerom-root .bbar__nav {
+  .bankerom-root .bbar__nav,
+  .bankerom-root #bk-panel {
     top: calc(60px + env(safe-area-inset-top, 0px));
   }
 

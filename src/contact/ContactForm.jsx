@@ -240,7 +240,9 @@ export function ContactForm({ formSource = 'portfolio' }) {
       ))}
 
       <motion.div className={rowClass} variants={rowVariant}>
-        <label htmlFor={`${fieldPrefix}-interest`}>I&apos;m interested in (optional)</label>
+        <label htmlFor={`${fieldPrefix}-interest`}>
+          {isBankeromChrome ? 'Interested in (optional)' : "I'm interested in (optional)"}
+        </label>
         <select
           id={`${fieldPrefix}-interest`}
           name="interest"

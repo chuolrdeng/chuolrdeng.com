@@ -310,8 +310,8 @@ export function BankeromLearnPage() {
     const newAnswers = { ...quizAnswers, [question]: answer }
     setQuizAnswers(newAnswers)
 
-    if (Object.keys(newAnswers).length === 2) {
-      const toolNames = quizCategories[answer] || []
+    if (newAnswers.main && newAnswers.time) {
+      const toolNames = quizCategories[newAnswers.main] || []
       const tools = bankeromTools.filter(t => toolNames.includes(t.name))
       setQuizRecommendations(tools.slice(0, 3))
     }
@@ -411,7 +411,7 @@ export function BankeromLearnPage() {
                 number={2}
                 question="How much time do you want to spend learning a new tool?"
                 options={[
-                  'Just tell me the one',
+                  'Just recommend one',
                   'A weekend',
                   'However long it takes',
                 ]}
