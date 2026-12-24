@@ -1,5 +1,24 @@
 /* Bankerom experience — scoped under .bankerom-root */
 
+@font-face {
+  font-family: 'Lora Bankerom';
+  src: url('/bankerom/fonts/Lora-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Lora Bankerom Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  font-weight: 600;
+  font-style: normal;
+  size-adjust: 108%;
+  ascent-override: 92%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 .bankerom-root {
   width: 100%;
   max-width: 100%;
@@ -140,32 +159,20 @@ html[data-theme='dark'] .bankerom-root,
 .bankerom-root .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font: 750 20px/1 var(--sans);
-  letter-spacing: -0.04em;
+  color: var(--text);
   text-decoration: none;
   white-space: nowrap;
 }
 
-.bankerom-root .logo__mark {
-  display: inline-flex;
-  align-items: center;
-  width: 96px;
-  height: 34px;
-  color: var(--gold);
-  background: none;
-  flex: 0 0 auto;
-}
-
-.bankerom-root .logo__mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
 .bankerom-root .logo__word {
-  font: inherit;
+  display: inline-block;
+  min-width: 7.15em;
+  font-family: 'Lora Bankerom', 'Lora Bankerom Fallback', Lora, Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: inherit;
 }
 
 .bankerom-root .bk-footer__brand {
@@ -179,15 +186,14 @@ html[data-theme='dark'] .bankerom-root,
   color: var(--text);
 }
 
-.bankerom-root .bk-footer__brand .logo__mark {
-  width: 78px;
-  height: 28px;
+.bankerom-root .bk-footer__brand .logo__word {
+  font-size: 22px;
 }
 
 .bankerom-root .pbar .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  font-weight: 600;
 }
 
 .bankerom-root .bbar__nav {
@@ -1501,14 +1507,8 @@ html:has(.app--bankerom) {
     min-height: 56px;
   }
 
-  .bankerom-root .logo {
-    font-size: 17px;
-    gap: 8px;
-  }
-
-  .bankerom-root .logo__mark {
-    width: 72px;
-    height: 26px;
+  .bankerom-root .logo__word {
+    font-size: 20px;
   }
 
   .bankerom-root .bbar__nav {

@@ -56,6 +56,22 @@ function BankeromLayoutChrome({
   useBankeromPageTitle(pageTitle)
 
   useEffect(() => {
+    const existing = document.querySelector('link[data-bankerom-lora]')
+    if (existing) return undefined
+    const preload = document.createElement('link')
+    preload.rel = 'preload'
+    preload.as = 'font'
+    preload.type = 'font/woff2'
+    preload.href = '/bankerom/fonts/Lora-SemiBold.woff2'
+    preload.crossOrigin = 'anonymous'
+    preload.setAttribute('data-bankerom-lora', 'true')
+    document.head.appendChild(preload)
+    return () => {
+      preload.remove()
+    }
+  }, [])
+
+  useEffect(() => {
     const link = document.querySelector('link[rel="icon"]')
     if (!link) return undefined
     const previousHref = link.getAttribute('href')

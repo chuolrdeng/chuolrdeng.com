@@ -60,9 +60,9 @@ function PanelShell({ onClose, children, titleId }) {
   return (
     <div id="bk-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <div className="pbar">
-        <b className="logo">
+        <span className="logo">
           <BankeromLogo />
-        </b>
+        </span>
         <button type="button" className="exit" ref={closeRef} onClick={onClose}>
           Close
         </button>
