@@ -148,15 +148,46 @@ html[data-theme='dark'] .bankerom-root,
 }
 
 .bankerom-root .logo__mark {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: linear-gradient(145deg, #e8c86a, #b8860b);
-  color: #1a1408;
-  font-weight: 800;
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  width: 96px;
+  height: 34px;
+  color: var(--gold);
+  background: none;
+  flex: 0 0 auto;
+}
+
+.bankerom-root .logo__mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bankerom-root .logo__word {
+  font: inherit;
+}
+
+.bankerom-root .bk-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.bankerom-root .bk-footer__brand .logo {
+  color: var(--text);
+}
+
+.bankerom-root .bk-footer__brand .logo__mark {
+  width: 78px;
+  height: 28px;
+}
+
+.bankerom-root .pbar .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .bankerom-root .bbar__nav {
@@ -1468,6 +1499,16 @@ html:has(.app--bankerom) {
   .bankerom-root .bbar__inner {
     padding: 0 12px;
     min-height: 56px;
+  }
+
+  .bankerom-root .logo {
+    font-size: 17px;
+    gap: 8px;
+  }
+
+  .bankerom-root .logo__mark {
+    width: 72px;
+    height: 26px;
   }
 
   .bankerom-root .bbar__nav {

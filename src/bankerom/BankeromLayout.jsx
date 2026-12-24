@@ -5,6 +5,7 @@ import { useBankeromWipe } from './BankeromWipe'
 import { useSiteTheme } from '../useSiteTheme'
 import './bankerom.css'
 import { BankeromPanelProvider, BankeromPanelHost } from './BankeromPanels'
+import { BankeromLogo } from './BankeromLogo'
 import { scrollToBankeromSection } from './scrollTo'
 import { trackSiteTransition } from '../analytics'
 
@@ -53,6 +54,31 @@ function BankeromLayoutChrome({
   const [menuOpen, setMenuOpen] = useState(false)
 
   useBankeromPageTitle(pageTitle)
+
+  useEffect(() => {
+    const link = document.querySelector('link[rel="icon"]')
+    if (!link) return undefined
+    const previousHref = link.getAttribute('href')
+    const previousType = link.getAttribute('type')
+    link.setAttribute('href', '/bankerom/favicon.svg')
+    link.setAttribute('type', 'image/svg+xml')
+    const apple = document.querySelector('link[rel="apple-touch-icon"]')
+    const createdApple = !apple
+    const appleLink = apple || document.createElement('link')
+    if (createdApple) {
+      appleLink.setAttribute('rel', 'apple-touch-icon')
+      document.head.appendChild(appleLink)
+    }
+    const previousApple = appleLink.getAttribute('href')
+    appleLink.setAttribute('href', '/bankerom/favicon-180.png')
+    return () => {
+      if (previousHref) link.setAttribute('href', previousHref)
+      if (previousType) link.setAttribute('type', previousType)
+      else link.removeAttribute('type')
+      if (createdApple) appleLink.remove()
+      else if (previousApple) appleLink.setAttribute('href', previousApple)
+    }
+  }, [])
 
   useEffect(() => {
     if (!metaDescription) return undefined
@@ -125,9 +151,8 @@ function BankeromLayoutChrome({
     <div className="bankerom-root" data-theme={theme}>
       <header className="bbar">
         <div className="wrap bbar__inner">
-          <Link className="logo" to="/bankerom" onClick={closeMenu}>
-            <span className="logo__mark" aria-hidden="true">B</span>
-            Bankerom
+          <Link className="logo" to="/bankerom" onClick={closeMenu} aria-label="Bankerom home">
+            <BankeromLogo />
           </Link>
 
           <nav
@@ -193,7 +218,12 @@ function BankeromLayoutChrome({
 
       <footer className="bk-footer">
         <div className="wrap">
-          <span>Bankerom. Software and AI, shipped to production.</span>
+          <span className="bk-footer__brand">
+            <span className="logo">
+              <BankeromLogo />
+            </span>
+            <span>Software and AI, shipped to production.</span>
+          </span>
           <span className="bk-footer__links">
             <Link to="/bankerom/contact">Contact</Link>
             <button type="button" className="exit" onClick={exitSite}>

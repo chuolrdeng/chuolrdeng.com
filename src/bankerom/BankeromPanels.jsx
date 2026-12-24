@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { BankeromLogo } from './BankeromLogo'
 import { bankeromContactUrl, bankeromScorecardContactUrl } from './contactUrl'
 import { contactInterestForPkg, saveBankeromLeadDraft } from './leadDraft'
 import {
@@ -59,7 +60,9 @@ function PanelShell({ onClose, children, titleId }) {
   return (
     <div id="bk-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <div className="pbar">
-        <b className="logo">Bankerom</b>
+        <b className="logo">
+          <BankeromLogo />
+        </b>
         <button type="button" className="exit" ref={closeRef} onClick={onClose}>
           Close
         </button>
