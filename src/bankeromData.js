@@ -385,7 +385,7 @@ export const bankeromLearnMetaDescription =
   'Bankerom Learn — curated AI tools with honest notes, expandable playbooks, search, categories, and a short quiz to pick your starting stack.'
 
 export const bankeromProofBadges = [
-  { label: 'SCET Demo Day winner', detail: 'Claro · Democracy Tech Champion 2026' },
+  { label: 'SCET Pitch Winner', detail: 'Claro · Democracy Tech Champion 2026' },
   { label: '16-week AI curriculum', detail: 'Navajo Technical University × UC Berkeley' },
   { label: 'Retrieval-based assistant', detail: 'Naath AI · live product' },
   { label: '200+ active users', detail: 'Jow Calendar · UC Berkeley' },
@@ -647,15 +647,15 @@ export const bankeromWebExamples = [
 export const bankeromClaroExample = {
   name: 'Claro',
   shortDesc: 'a mobile-first platform helping seniors discover and apply for government benefits.',
-  fullDesc: 'Won Democracy Tech Champion 2026 at UC Berkeley SCET Demo Day and went on to compete at the Collider Cup.',
+  fullDesc: 'SCET Pitch Winner. Won Democracy Tech Champion 2026 and went on to compete at the Collider Cup.',
   url: 'https://clarobenefits.com',
   imageType: 'photo',
   images: [
     { src: '/bankerom/claro/demo-day-team-alt.jpg', alt: 'Claro team photo at Berkeley SCET' },
-    { src: '/bankerom/claro/demo-day-team.jpg', alt: 'Claro team at UC Berkeley SCET Demo Day' },
+    { src: '/bankerom/claro/demo-day-team.jpg', alt: 'Claro team at UC Berkeley SCET' },
     { src: '/bankerom/claro/democracy-tech-champion-team.jpg', alt: 'Claro team winning Democracy Tech Champion 2026' },
     { src: '/bankerom/claro/democracy-tech-champion-solo.jpg', alt: 'Chuol Deng with Democracy Tech Champion trophy for Claro' },
-    { src: '/bankerom/claro/democracy-tech-presenting.jpg', alt: 'Chuol presenting Claro at Democracy Tech Demo Day' },
+    { src: '/bankerom/claro/democracy-tech-presenting.jpg', alt: 'Chuol presenting Claro at Democracy Tech 2026' },
     { src: '/bankerom/claro/democracy-tech-screen.jpg', alt: 'Claro Democracy Tech Champion 2026 presentation screen' },
   ],
   pdfLink: '/bankerom/claro/Claro_Presentation.pdf',

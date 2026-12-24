@@ -718,10 +718,10 @@ const speakingEvents = [
   },
   {
     id: 'democracy-tech-2026',
-    title: 'Democracy Tech 2026 Demo Day',
+    title: 'Democracy Tech 2026',
     shortDescription: 'Democracy Tech Champion - Claro',
     location: 'Democracy Tech Event 2026',
-    description: 'Participated in the Democracy Tech 2026 Demo Day as a champion, showcasing innovation in democracy and technology with the support of Claro.',
+    description: 'Participated in Democracy Tech 2026 as a champion, showcasing innovation in democracy and technology with the support of Claro.',
     photos: [
       '/bankerom/speaking/democracy-tech-2026-1.jpg',
     ],
@@ -1333,7 +1333,7 @@ function ProjectCard({ example, featured = false }) {
         <div className="bankerom-example-content">
           <div className={(featured || example.metric) ? 'bankerom-example-header' : undefined}>
             <h3 className="bankerom-example-title">{example.name}</h3>
-            {featured && <span className="bankerom-demo-day-badge">Demo Day winner</span>}
+            {featured && <span className="bankerom-demo-day-badge">SCET Pitch Winner</span>}
             {!featured && example.metric && (
               <span className="bankerom-example-metric">{example.metric}</span>
             )}

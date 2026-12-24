@@ -4,7 +4,7 @@ import { publicMoneyCell, publicPrice } from '../moneyDisplay'
 export const bankeromCredibilityStrip = [
   { label: 'Model', value: 'Forward-deployed engineering' },
   { label: 'Shipped work', value: 'Jow Calendar, Jow Nath, Source Church' },
-  { label: 'Recognition', value: 'SCET Demo Day winner, Claro' },
+  { label: 'Recognition', value: 'SCET Pitch Winner, Claro' },
   { label: 'Founder', value: 'Chuol Ruei Deng' },
 ]
 
@@ -294,7 +294,7 @@ export const bankeromWorkCards = [
     id: 'claro',
     title: 'Claro',
     line: 'Intelligent AI systems',
-    desc: 'A mobile-first benefits platform that won Democracy Tech Champion 2026 at UC Berkeley SCET Demo Day.',
+    desc: 'A mobile-first benefits platform and SCET Pitch Winner. Democracy Tech Champion 2026.',
     image: '/bankerom/claro/democracy-tech-screen.jpg',
     imageAlt: 'Claro presentation screen at Democracy Tech 2026',
   },
@@ -362,9 +362,9 @@ export const bankeromCases = {
     s: 'A mobile-first platform helping seniors discover and apply for government benefits.',
     p: 'Seniors needed a clearer way to find and apply for benefits that fit their situation.',
     b: 'A mobile-first platform built with Next.js, Supabase, Prisma, and LLM integration, informed by interviews with more than 50 seniors.',
-    r: 'Won Democracy Tech Champion 2026 at UC Berkeley SCET Demo Day and went on to compete at the Collider Cup.',
+    r: 'SCET Pitch Winner. Won Democracy Tech Champion 2026 and went on to compete at the Collider Cup.',
     k: 'Next.js, Supabase, Prisma, LLM integration',
-    m: ['SCET Demo Day winner', '50+ senior interviews'],
+    m: ['SCET Pitch Winner', '50+ senior interviews'],
     offerKey: 'app',
     image: '/bankerom/claro/democracy-tech-screen.jpg',
     href: 'https://clarobenefits.com',
