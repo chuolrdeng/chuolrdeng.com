@@ -1,25 +1,47 @@
-/** Marketing home content aligned with the Bankerom HTML prototype. */
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
+/** Marketing home content for Bankerom as a forward-deployed technology company. */
 import { publicMoneyCell, publicPrice } from '../moneyDisplay'
 
 export const bankeromCredibilityStrip = [
-  { label: 'Founder', value: 'Thok Nath Research Institute' },
-  { label: 'Partnerships', value: 'Google Translate, BBC World News' },
-  { label: 'Training', value: 'UC Berkeley, Development Engineering' },
-  { label: 'Fellowships', value: 'NSF Fellow, Mastercard Foundation Scholar' },
+  { label: 'Jow Calendar', value: '200+ users' },
+  { label: 'Jow Nath', value: '500 signups in week one' },
+  { label: 'Claro', value: 'SCET Pitch Winner' },
+  { label: 'Claro', value: '50+ senior interviews' },
+]
+
+export const bankeromHeroScreens = [
+  {
+    src: '/bankerom/projects/jow-calendar.jpg',
+    label: 'Jow Calendar',
+    caption: 'Voice-first scheduling assistant',
+  },
+  {
+    src: '/bankerom/projects/source-church.jpg',
+    label: 'Source Church',
+    caption: 'Website connected to daily operations',
+  },
+  {
+    src: '/bankerom/projects/jow-nath.jpg',
+    label: 'Jow Nath',
+    caption: 'Music streaming web app',
+  },
+  {
+    src: '/bankerom/projects/kumes-kitchen.jpg',
+    label: "Kume's Kitchen",
+    caption: 'Booking site for a small food business',
+  },
 ]
 
 export const bankeromOffers = {
   fit: {
-    n: 'AI readiness audit',
+    n: 'Discovery sprint',
     t: '1 to 2 weeks',
     p: publicPrice('From $2,500'),
-    d: 'A clear picture of where AI helps you and where it does not.',
-    l: ['Data and workflow review', 'Ranked use cases', 'Risk and privacy notes', '90-day roadmap'],
+    d: 'A clear picture of where software and AI help, and where they do not.',
+    l: ['Workflow and data review', 'Ranked use cases', 'Risk and privacy notes', 'Written success criteria'],
     interest: 'AI Consultant',
   },
   bot: {
-    n: 'Assistant in a box',
+    n: 'Assistant with sources',
     t: '4 to 6 weeks',
     p: publicPrice('From $12,000'),
     d: 'A chat and voice assistant that answers from your approved documents.',
@@ -27,7 +49,7 @@ export const bankeromOffers = {
     interest: 'AI Engineer',
   },
   auto: {
-    n: 'Agentic workflows',
+    n: 'Agent workflows',
     t: '4 to 8 weeks',
     p: publicPrice('From $15,000'),
     d: 'Agents that take over repetitive steps while people approve the important ones.',
@@ -56,11 +78,11 @@ export const bankeromOffers = {
     interest: 'AI Consultant',
   },
   app: {
-    n: 'Android and iOS apps',
+    n: 'Web and mobile apps',
     t: '8 to 10 weeks',
     p: publicPrice('From $20,000'),
-    d: 'A mobile MVP with an AI feature, ready for the app stores.',
-    l: ['Design and prototype', 'Android and iOS builds', 'Backend and database', 'Store launch support'],
+    d: 'A web or mobile product with the backend, database, and launch support.',
+    l: ['Design and prototype', 'Web, Android, and iOS builds', 'Backend and database', 'Launch support'],
     interest: 'Web development',
   },
   team: {
@@ -83,55 +105,54 @@ export const bankeromOffers = {
     n: 'Language AI project',
     t: '6 to 12 weeks',
     p: 'Scoped per project',
-    d: 'Corpora, translation, search, or speech tools for languages big vendors skip.',
+    d: 'Corpora, translation, search, or speech tools for a language your users need.',
     l: ['Corpus building and cleaning', 'Model and retrieval setup', 'Community review', 'Evaluation report'],
     interest: 'AI Consultant',
   },
 }
 
 export const bankeromChipLabels = {
-  fit: 'Figure out where AI fits',
+  fit: 'Figure out where to start',
   bot: 'Launch an assistant',
-  auto: 'Automate busywork',
+  auto: 'Automate a workflow',
   data: 'Fix our data',
-  app: 'Build a mobile app',
+  app: 'Build an app or site',
   team: 'Train my team',
-  lang: 'Work in a local language',
   talk: 'Book a speaker',
 }
 
-/** Home ladder — copy matches HTML prototype (can differ from short offer summaries). */
+/** Home ladder kept for package lookup, contact mapping, and scorecard suggestions. */
 export const bankeromLadderRungs = [
   {
     key: 'fit',
     tag: 'Start here',
     tagClass: '',
-    n: 'AI readiness audit',
+    n: 'Discovery sprint',
     t: '1 to 2 weeks',
     p: publicPrice('From $2,500'),
-    d: 'Where AI fits in your work, what your data can support, the risks, and a ranked roadmap you can act on.',
+    d: 'Where software and AI fit in your work, what your data can support, the risks, and a ranked plan you can act on.',
   },
   {
     key: 'bot',
-    tag: 'Build',
+    tag: 'AI systems',
     tagClass: 'b',
-    n: 'Assistant in a box',
+    n: 'Assistant with sources',
     t: '4 to 6 weeks',
     p: publicPrice('From $12,000'),
     d: 'A chat and voice assistant that answers from your approved documents, with sources shown and guardrails on.',
   },
   {
     key: 'auto',
-    tag: 'Build',
+    tag: 'AI systems',
     tagClass: 'b',
-    n: 'Agentic workflows',
+    n: 'Agent workflows',
     t: '4 to 8 weeks',
     p: publicPrice('From $15,000'),
     d: 'AI agents that handle intake, triage, reporting, and follow-ups, with a person approving the steps that matter.',
   },
   {
     key: 'data',
-    tag: 'Build',
+    tag: 'Tools',
     tagClass: 'b',
     n: 'Data foundation',
     t: '3 to 6 weeks',
@@ -140,16 +161,16 @@ export const bankeromLadderRungs = [
   },
   {
     key: 'app',
-    tag: 'Build',
+    tag: 'Tools',
     tagClass: 'b',
-    n: 'Android and iOS apps',
+    n: 'Web and mobile apps',
     t: '8 to 10 weeks',
     p: publicPrice('From $20,000'),
-    d: 'A mobile MVP with an AI feature built in, ready for the app stores.',
+    d: 'A web or mobile product with backend, database, and launch support.',
   },
   {
     key: 'retain',
-    tag: 'Retain',
+    tag: 'Ongoing',
     tagClass: 'r',
     n: 'Run and improve',
     t: 'Monthly',
@@ -159,7 +180,7 @@ export const bankeromLadderRungs = [
   },
   {
     key: 'talk',
-    tag: 'Teach',
+    tag: 'Enable',
     tagClass: 'r',
     n: 'Speaking and keynotes',
     t: 'Half day to 1 day',
@@ -168,112 +189,234 @@ export const bankeromLadderRungs = [
   },
 ]
 
-/** Rows for pricing modal: booked packages (excludes lang — scoped separately). Order matches ladder where applicable. */
+export const bankeromPillars = [
+  {
+    id: 'tools',
+    eyebrow: 'Technological tools',
+    title: 'Software your team can run every day.',
+    desc: 'Apps, internal tools, dashboards, and the data underneath them.',
+    image: '/bankerom/projects/source-church.jpg',
+    imageAlt: 'Source Church website, a Bankerom operations build',
+    items: [
+      { key: 'app', title: 'Web and mobile apps', desc: 'From first prototype to launch.' },
+      { key: 'data', title: 'Internal tools and dashboards', desc: 'Screens and data operators open every day.' },
+      { key: 'auto', title: 'Integrations and automations', desc: 'Connect the tools you already use.' },
+    ],
+  },
+  {
+    id: 'ai',
+    eyebrow: 'Intelligent AI systems',
+    title: 'AI that does real work, with people in control.',
+    desc: 'Assistants, agent workflows, and AI inside products. People approve what matters.',
+    image: '/bankerom/projects/jow-calendar.jpg',
+    imageAlt: 'Jow Calendar, a voice-first AI scheduling assistant',
+    items: [
+      { key: 'bot', title: 'Assistants with sources', desc: 'Answers from approved documents, with the source shown.' },
+      { key: 'auto', title: 'Agent workflows', desc: 'Agents handle the repeat steps. A person signs off.' },
+      { key: 'fit', title: 'AI features in products', desc: 'Search, planning, and help inside software people already use.' },
+    ],
+  },
+]
+
+export const bankeromOngoing = {
+  key: 'retain',
+  eyebrow: 'Ongoing',
+  title: 'Run and improve',
+  desc: 'After launch we monitor, check accuracy, and keep shipping improvements.',
+}
+
+/** Rows for package details. Order matches the two service lines, then ongoing and enablement. */
 export const bankeromPricingPackageKeys = [
   'fit',
+  'app',
+  'data',
   'bot',
   'auto',
-  'data',
-  'app',
   'retain',
+  'team',
   'talk',
   'lang',
 ]
 
 export const bankeromAudiences = [
-  { title: 'Education and scholarships', desc: 'Applicant guides, mentor matching, and student support assistants.' },
-  { title: 'Civic access', desc: 'Benefits eligibility, multilingual help, and transit-aware service design.' },
-  { title: 'Language and culture', desc: 'Tools for low-resource languages: corpora, translation, speech, and search.' },
-  { title: 'Development and nonprofits', desc: 'Survey analysis, donor reporting, and secure financial tracking.' },
-  { title: 'Early-stage ventures', desc: 'From idea to a working product with real users.' },
+  'Startups',
+  'Businesses',
+  'Operations teams',
+  'Schools',
+  'Nonprofits',
 ]
 
 export const bankeromLearnTiles = [
   {
     title: 'Workshops',
-    desc: HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-      ? 'Half-day sessions on gen AI and agentic AI: what is real, what is hype, and what to do on Monday.'
-      : 'Half-day sessions on gen AI and agentic AI: what is real, what is hype, and what to do on Monday. From $1,800.',
+    desc: 'Half-day sessions on gen AI and agentic AI.',
   },
-  { title: 'Cohorts', desc: 'Multi-week programs that take staff from first prompt to a working automation. Built around your own tasks.' },
-  { title: 'Curriculum licensing', desc: 'Ready-made AI and data courses for universities and training programs, with instructor guides.' },
-  { title: 'Speaking', desc: "Keynotes and talks for conferences, schools, and communities, including Who's Teaching the Machine?, a 45-minute interactive talk for ages 12 to 18." },
+  { title: 'Cohorts', desc: 'Multi-week programs built around your own tasks.' },
+  { title: 'Curriculum licensing', desc: 'AI and data courses with instructor guides.' },
+  { title: 'Speaking', desc: "Talks for conferences, schools, and communities, including Who's Teaching the Machine?" },
 ]
 
 export const bankeromWorkCards = [
-  { id: 'naath', title: 'Naath AI', desc: 'A retrieval-based app and shared text corpus for the Nuer language, built with partners including Google Translate and BBC World News.' },
-  { id: 'ntu', title: 'AI and Indigenous Innovations', desc: 'A 16-week curriculum developed for Navajo Technical University.' },
-  { id: 'jow', title: 'Jow Nath', desc: 'A live music streaming platform for Nuer artists, heading to mobile stores.' },
-  { id: 'church', title: 'Source Church', desc: 'A custom website connected to Planning Center for giving, events, visitors, and kids check-in.' },
+  {
+    id: 'church',
+    title: 'Source Church',
+    line: 'Technological tools',
+    desc: 'A live church site for giving, events, visitors, and check-in.',
+    image: '/bankerom/projects/source-church.jpg',
+    imageAlt: 'Source Church homepage',
+  },
+  {
+    id: 'jowcal',
+    title: 'Jow Calendar',
+    line: 'Intelligent AI systems',
+    desc: 'Voice scheduling for 200+ students.',
+    image: '/bankerom/projects/jow-calendar.jpg',
+    imageAlt: 'Jow Calendar product screen',
+  },
+  {
+    id: 'jow',
+    title: 'Jow Nath',
+    line: 'Technological tools',
+    desc: '500 signups in week one. Live music streaming.',
+    image: '/bankerom/projects/jow-nath.jpg',
+    imageAlt: 'Jow Nath home screen',
+  },
+  {
+    id: 'kume',
+    title: "Kume's Kitchen",
+    line: 'Technological tools',
+    desc: 'A live booking site for a private chef.',
+    image: '/bankerom/projects/kumes-kitchen.jpg',
+    imageAlt: "Kume's Kitchen homepage",
+  },
+  {
+    id: 'claro',
+    title: 'Claro',
+    line: 'Intelligent AI systems',
+    desc: 'SCET Pitch Winner. Benefits matching for seniors.',
+    image: '/bankerom/claro/democracy-tech-screen.jpg',
+    imageAlt: 'Claro presentation screen at Democracy Tech 2026',
+  },
+  {
+    id: 'naath',
+    title: 'Naath AI',
+    line: 'Intelligent AI systems',
+    desc: '40,000+ parallel pairs in a live retrieval assistant.',
+    image: '/bankerom/projects/naath-ai.jpg',
+    imageAlt: 'Naath AI homepage',
+  },
 ]
 
 export const bankeromCases = {
+  church: {
+    t: 'Source Church',
+    s: 'A website and operations setup for a new church in Omaha.',
+    p: 'A new church needed giving, events, visitors, and kids check-in ready before opening.',
+    b: 'A Next.js site connected to Planning Center for visits, giving, events, and check-in.',
+    r: 'Live at sourcechurchne.org. The team runs daily operations in Planning Center.',
+    k: 'Next.js, Planning Center API, forms, embeds',
+    m: ['Visits, giving, events, check-in', '40+ children expected at opening'],
+    offerKey: 'auto',
+    image: '/bankerom/projects/source-church.jpg',
+    href: 'https://www.sourcechurchne.org/',
+  },
+  jowcal: {
+    t: 'Jow Calendar',
+    s: 'A voice-first AI scheduling assistant.',
+    p: 'People needed a faster way to book meetings than clicking through menus.',
+    b: 'A voice and text assistant for scheduling, availability, and daily briefings.',
+    r: 'Live at jowcalendar.com. Used by 200+ UC Berkeley students.',
+    k: 'Next.js, voice, calendar intelligence',
+    m: ['200+ active users', 'Voice and text scheduling'],
+    offerKey: 'bot',
+    image: '/bankerom/projects/jow-calendar.jpg',
+    href: 'https://jowcalendar.com',
+  },
+  jow: {
+    t: 'Jow Nath',
+    s: 'A streaming home for music, live on the web.',
+    p: 'Artists and listeners needed a streaming platform with listener, artist, and admin tools.',
+    b: 'A music streaming web app at jownath.com, plus an Expo mobile app. Android launches first.',
+    r: '500 signups in the first week and 250 active listeners. Store launch is in progress.',
+    k: 'Next.js, Supabase, Cloudflare R2, Expo (React Native)',
+    m: ['Web app live', 'Android first'],
+    offerKey: 'app',
+    image: '/bankerom/projects/jow-nath.jpg',
+    href: 'https://jownath.com',
+  },
+  kume: {
+    t: "Kume's Kitchen",
+    s: 'A booking site for a private chef and cooking classes.',
+    p: 'A small food business needed menus, classes, and a way for clients to get in touch.',
+    b: 'A public site for dishes, catering, classes, and contact.',
+    r: 'Live at kumekitchen.vercel.app.',
+    k: 'Web design, menus, contact flows',
+    m: ['Menus, catering, classes', 'Live booking site'],
+    offerKey: 'app',
+    image: '/bankerom/projects/kumes-kitchen.jpg',
+    href: 'https://kumekitchen.vercel.app',
+  },
+  claro: {
+    t: 'Claro',
+    s: 'A mobile-first platform helping seniors discover and apply for government benefits.',
+    p: 'Seniors needed a clearer way to find and apply for benefits.',
+    b: 'A mobile-first platform built with Next.js, Supabase, Prisma, and LLM integration, informed by 50+ senior interviews.',
+    r: 'SCET Pitch Winner. Democracy Tech Champion 2026, then the Collider Cup.',
+    k: 'Next.js, Supabase, Prisma, LLM integration',
+    m: ['SCET Pitch Winner', '50+ senior interviews'],
+    offerKey: 'app',
+    image: '/bankerom/claro/democracy-tech-screen.jpg',
+    href: 'https://clarobenefits.com',
+  },
   naath: {
     t: 'Naath AI',
-    s: 'A retrieval-based app and shared text corpus for the Nuer language.',
-    p: 'Nuer has very little digital text, and mainstream translation and AI tools barely support it.',
-    b: 'A retrieval-based language app on Next.js and Supabase, with a shared corpus drawn from Bible, storybook, dictionary and learner-text sources. Built through the Thok Nath Research Institute, which has partnerships with Google Translate and BBC World News.',
-    r: 'Live at naathai.vercel.app, with a corpus of 40,000+ parallel Nuer and English pairs that other tools can build on.',
+    s: 'A retrieval-based assistant and shared text corpus.',
+    p: 'The work needed a corpus and a retrieval app of its own.',
+    b: 'A retrieval app on Next.js and Supabase, with a shared corpus from Bible, storybook, dictionary, and learner texts.',
+    r: 'Live at naathai.vercel.app, with 40,000+ parallel pairs.',
     k: 'Retrieval-augmented generation, corpus building, NLP, Python, Next.js, Supabase',
     m: ['40,000+ parallel pairs', 'Corpus-verified answers'],
     offerKey: 'lang',
+    image: '/bankerom/projects/naath-ai.jpg',
+    href: 'https://naathai.vercel.app',
   },
   ntu: {
     t: 'AI and Indigenous Innovations',
     s: 'A university course on AI, grounded in Indigenous innovation.',
-    p: 'Navajo Technical University needed an AI course built around Indigenous innovation, not a generic syllabus.',
-    b: 'A complete 16-week course developed in partnership with UC Berkeley and the NTU faculty team, built around the Diné Philosophy of Education, with open-access readings and a single assignment track.',
-    r: 'The course ends in Week 16 with student capstone presentations before tribal leaders. It is the model for Bankerom curriculum licensing.',
+    p: 'Navajo Technical University needed an AI course built around Indigenous innovation.',
+    b: 'A 16-week course with UC Berkeley and NTU faculty, built around the Diné Philosophy of Education.',
+    r: 'Week 16 ends with student capstones before tribal leaders.',
     k: 'Curriculum design, AI literacy, open-access readings, capstone projects',
     m: ['16 weeks', 'Capstones before tribal leaders'],
     offerKey: 'team',
   },
-  jow: {
-    t: 'Jow Nath',
-    s: 'A streaming home for Nuer music.',
-    p: 'Nuer artists and listeners needed a streaming platform built for them.',
-    b: 'A music streaming web app for listeners, artists and admins, live at jownath.com, plus a mobile app built with Expo. Android launches first.',
-    r: 'Live on the web, with the mobile store launch in progress.',
-    k: 'Next.js, Supabase, Cloudflare R2, Expo (React Native)',
-    m: ['Web app live', 'Android first'],
-    offerKey: 'app',
-  },
-  church: {
-    t: 'Source Church',
-    s: 'A website and operations setup for a new church in Omaha.',
-    p: 'A new church needed service times, giving, events, visitor follow-up, and kids check-in for 40+ children ready before its grand opening.',
-    b: 'A custom Next.js website connected to Planning Center. The visit form creates People records, giving and events embed on the site, and lobby iPads run Planning Center check-in.',
-    r: 'Built for sourcechurchne.org, so the team can run visitors, events and giving from Planning Center tools it controls.',
-    k: 'Next.js, Planning Center API, forms, embeds',
-    m: ['Visits, giving, events, check-in', '40+ children expected at opening'],
-    offerKey: 'auto',
-  },
 }
 
 export const bankeromProcessSteps = [
-  { title: 'Audit', desc: 'We map your goals, data, and risks.' },
-  { title: 'Prototype', desc: 'A working demo in two weeks, tested on your real material.' },
-  { title: 'Launch', desc: 'Production build with privacy and accuracy checks.' },
-  { title: 'Handover', desc: 'Training, documentation, and optional monthly support.' },
+  { title: 'Embed', desc: 'We learn your workflow from inside your team.' },
+  { title: 'Define success', desc: 'We write the outcome and what done means.' },
+  { title: 'Build in production', desc: 'We ship a working use case to real users.' },
+  { title: 'Scale and hand over', desc: 'We document the work and leave your team able to run it.' },
 ]
 
 export const bankeromTrustPrinciples = [
-  { title: 'Your data stays in your accounts', desc: 'We build inside your cloud and tools where possible, and delete our copies at handover.' },
-  { title: 'Answers come with sources', desc: 'Assistants answer only from approved documents and show where each answer came from.' },
-  { title: 'People approve what matters', desc: 'Agents draft and suggest. A person signs off on sensitive steps.' },
+  { title: 'Your data stays in your accounts', desc: 'We build in your tools and delete our copies at handover.' },
+  { title: 'Answers come with sources', desc: 'Assistants answer from approved documents and show the source.' },
+  { title: 'People approve what matters', desc: 'Agents draft. A person signs off on sensitive steps.' },
   { title: 'You own the work', desc: 'Code, prompts, and documentation are yours at handover.' },
 ]
 
 export const bankeromFaqs = [
-  { q: 'How long does a project take?', a: 'An audit takes one to two weeks. Most builds take four to ten weeks after that.' },
+  { q: 'Who do you work with?', a: 'If the work needs software or AI that people will use, we can scope it.' },
+  { q: 'How long does a project take?', a: 'Discovery takes one to two weeks. Most builds take four to ten weeks after that.' },
   { q: 'Do you train models on our data?', a: 'No. We do not use client data to train public models.' },
-  { q: 'What happens after launch?', a: 'You can run it yourself with our documentation, or add a monthly plan for monitoring and improvements.' },
-  { q: 'Can you work with a small budget?', a: 'Yes. Start with the audit or a workshop, then build in stages as funding allows.' },
-  { q: 'Do you work in languages other than English?', a: 'Yes. Language AI for under-served languages is a core part of our work.' },
+  { q: 'What happens after launch?', a: 'Run it with our documentation, or add monthly monitoring and improvements.' },
+  { q: 'Can you work with a small budget?', a: 'Yes. Start with discovery or a workshop, then build in stages.' },
+  { q: 'Do you work in languages other than English?', a: 'Yes. We can build for the languages a project needs.' },
 ]
 
 export const bankeromMetaDescription =
-  'Bankerom plans, builds, and teaches AI for nonprofits, universities, and civic and education ventures.'
+  'Bankerom builds software and AI with your team, shipped to production.'
 
 /** AI readiness scorecard — matches HTML prototype QZ / AREAS */
 export const bankeromQuizQuestions = [
@@ -312,35 +455,37 @@ export const bankeromQuizQuestions = [
     'Many people, no guidance',
     'Everyone, with shared guidelines',
   ],
-  HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-    ? [
-        'How soon do you want to start?',
-        'No timeline yet',
-        'In 3 to 6 months',
-        'In 1 to 3 months',
-        'Ready to start now',
-      ]
-    : [
-        'What budget is ready?',
-        'None yet',
-        'Under $5,000',
-        '$5,000 to $20,000',
-        'Over $20,000',
-      ],
+  [
+    'How soon do you want to start?',
+    'No timeline yet',
+    'In 3 to 6 months',
+    'In 1 to 3 months',
+    'Ready to start now',
+  ],
 ]
 
-export const bankeromQuizAreas = HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-  ? ['Strategy', 'Data', 'Ownership', 'Privacy', 'Skills', 'Timeline']
-  : ['Strategy', 'Data', 'Ownership', 'Privacy', 'Skills', 'Budget']
+export const bankeromQuizAreas = ['Strategy', 'Data', 'Ownership', 'Privacy', 'Skills', 'Timeline']
+
+/** Stored for later public pricing. Not shown on Bankerom pages. */
+export const bankeromQuizBudgetQuestion = [
+  'What budget is ready?',
+  'None yet',
+  'Under $5,000',
+  '$5,000 to $20,000',
+  'Over $20,000',
+]
 
 export const bankeromBookingSlots = ['9:00 AM', '10:30 AM', '1:00 PM', '2:30 PM', '4:00 PM']
 
-const bankeromRetainerPlansDollars = [
+const bankeromRetainerPlansStored = [
   ['Essentials', '$1,500', 'Monitoring and accuracy checks, 4 support hours, monthly report'],
   ['Growth', '$3,000', 'Everything in Essentials, plus monthly improvements, 10 support hours, quarterly review'],
   ['Partner', '$5,500', 'Everything in Growth, plus a fractional AI lead, 20 support hours, priority response'],
 ]
 
-export const bankeromRetainerPlans = HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-  ? bankeromRetainerPlansDollars.map(([name, price, inc]) => [name, publicMoneyCell(price), inc])
-  : bankeromRetainerPlansDollars
+/** Price strings stay in bankeromRetainerPlansStored. Public rows never include dollar amounts. */
+export const bankeromRetainerPlans = bankeromRetainerPlansStored.map(([name, price, inc]) => [
+  name,
+  publicMoneyCell(price),
+  inc,
+])

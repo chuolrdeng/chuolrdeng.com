@@ -1,4 +1,3 @@
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 import { bankeromOffers, bankeromQuizAreas } from './consultingData'
 
 const SLOTS_KEY = 'bankerom-booked-slots-v1'
@@ -69,9 +68,7 @@ export function scorecardText(answers, tot, stage, offerKey) {
     '',
     ...bankeromQuizAreas.map((n, i) => `${n}: ${answers[i]} of 3`),
     '',
-    HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW
-      ? `Suggested start: ${offer.n} (${offer.t})`
-      : `Suggested start: ${offer.n} (${offer.t}, ${offer.p.toLowerCase()})`,
+    `Suggested start: ${offer.n} (${offer.t})`,
     '',
   ].join('\n')
 }

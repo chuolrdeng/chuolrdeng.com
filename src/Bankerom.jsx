@@ -20,7 +20,6 @@ import { BankeromHomePage } from './bankerom/BankeromHome'
 import { bankeromMetaDescription } from './bankerom/consultingData'
 import { useReducedMotion, fadeUpMotion, pageFade } from './bankerom/motion'
 import { trackBankeromResource } from './analytics'
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from './siteFlags'
 
 function onBankeromResourceClick(resource, location) {
   return () => trackBankeromResource({ resource, location })
@@ -80,23 +79,13 @@ function BackToTop() {
   )
 }
 
-function Accent({ children }) {
-  return <span className="bankerom-accent">{children}</span>
-}
-
-function BankeromEyebrow({ linked = false }) {
-  if (!linked) {
-    return <p className="bankerom-eyebrow">Bankerom</p>
-  }
-  return null
-}
-
 function BankeromLegacyShell({
   title,
   documentTitle,
   linkEyebrow = false,
   enableBankeromMeta = false,
   metaDescription,
+  hero,
   children,
 }) {
   const ref = useRef(null)
@@ -110,8 +99,7 @@ function BankeromLegacyShell({
       <div className="wrap">
         <Link to="/bankerom">← Bankerom home</Link>
         {' · '}
-        {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? 'Packages live on ' : 'Packages and pricing live on '}
-        <Link to="/bankerom#packages">Bankerom home</Link>.
+        <Link to="/bankerom#packages">What we build</Link>
       </div>
     </div>
   ) : null
@@ -122,6 +110,7 @@ function BankeromLegacyShell({
       metaDescription={metaDescription}
       banner={banner}
     >
+      {hero}
       <motion.div
         ref={ref}
         className="page-layout bankerom-page"
@@ -130,13 +119,15 @@ function BankeromLegacyShell({
         transition={pageMotion.transition}
       >
         <section className="section">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            {title}
-          </motion.div>
+          {title ? (
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+            >
+              {title}
+            </motion.div>
+          ) : null}
           <motion.div variants={stagger} initial="hidden" animate={isInView ? 'show' : 'hidden'}>
             {children}
           </motion.div>
@@ -155,23 +146,8 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
     <div id={sectionId} className="bankerom-services-container bankerom-services-embedded">
       {showIntro && (
         <motion.div className="bankerom-services-hero" {...sectionMotion}>
-          <p className="bankerom-services-intro">
-            Bankerom works with startups, businesses, NGOs, and universities who want AI, data, and digital tools built and put to use, not just explained. Chuol has built and shipped real platforms, including Naath AI and Thok Nath, and understands both the technical work and the mission driven context early stage teams and organizations operate in.
-          </p>
           <BankeromProofBadges />
           <BankeromPartnerStrip />
-          <div className="bankerom-hero-actions">
-            <Link
-              to={bankeromContactUrl({ interest: 'Not sure yet', subject: 'Bankerom project inquiry' })}
-              className="btn"
-              onClick={() => trackBankeromCta('hero')}
-            >
-              Get in touch
-            </Link>
-            <Link to="/projects" className="btn ghost">
-              See projects
-            </Link>
-          </div>
         </motion.div>
       )}
 
@@ -197,9 +173,9 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
       </motion.section>
 
       <motion.section id="bankerom-consulting" className="bankerom-service" {...sectionMotion}>
-        <ServiceHeading number="02">AI and data consulting</ServiceHeading>
+        <ServiceHeading number="02">Intelligent AI systems</ServiceHeading>
         <p className="bankerom-service-body">
-          Help with the parts of AI and data that are easy to get stuck on, from figuring out where to start to keeping things running once they&apos;re live.
+          Assistants, agent workflows, and AI inside products. People approve what matters.
         </p>
         <BankeromOutcomes items={bankeromServiceOutcomes.consulting} />
         <ul className="bankerom-consulting-list">
@@ -208,17 +184,17 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
           ))}
         </ul>
         <BankeromMidCta
-          heading="Have a data or AI problem but not sure where to start?"
+          heading="Have an AI system in mind but not sure where to start?"
           location="after-consulting"
-          interest="AI Consultant"
-          subject="Bankerom — AI and data consulting"
+          interest="AI Engineer"
+          subject="Bankerom — Intelligent AI systems"
         />
       </motion.section>
 
       <motion.section id="bankerom-web" className="bankerom-service" {...sectionMotion}>
-        <ServiceHeading number="03">Web development</ServiceHeading>
+        <ServiceHeading number="03">Technological tools</ServiceHeading>
         <p className="bankerom-service-body">
-          Websites and web applications built end to end, from an idea to something live.
+          Apps, internal tools, dashboards, and integrations.
         </p>
         <BankeromOutcomes items={bankeromServiceOutcomes.web} />
         <div className="bankerom-examples-list">
@@ -238,7 +214,7 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
       <motion.section id="bankerom-workshops" className="bankerom-service" {...sectionMotion}>
         <ServiceHeading number="04">Workshops and training</ServiceHeading>
         <p className="bankerom-service-body">
-          Hands on sessions for people who want to actually use AI tools in their own work, not just hear about them.
+          Hands-on sessions for people who will use the tools.
         </p>
         <BankeromOutcomes items={bankeromServiceOutcomes.workshops} />
         <ul className="bankerom-consulting-list">
@@ -261,7 +237,7 @@ function BankeromServicesContent({ sectionId = 'bankerom-services', showIntro = 
       </motion.div>
 
       <motion.p className="bankerom-projects-link" {...sectionMotion}>
-        <Link to="/projects">See more of what I&apos;ve built →</Link>
+        <Link to="/projects">See more work →</Link>
       </motion.p>
 
       <motion.div className="bankerom-final-cta" {...sectionMotion}>
@@ -334,8 +310,8 @@ export function BankeromLearnPage() {
     const newAnswers = { ...quizAnswers, [question]: answer }
     setQuizAnswers(newAnswers)
 
-    if (Object.keys(newAnswers).length === 2) {
-      const toolNames = quizCategories[answer] || []
+    if (newAnswers.main && newAnswers.time) {
+      const toolNames = quizCategories[newAnswers.main] || []
       const tools = bankeromTools.filter(t => toolNames.includes(t.name))
       setQuizRecommendations(tools.slice(0, 3))
     }
@@ -348,7 +324,7 @@ export function BankeromLearnPage() {
   }
 
   const showGrouped = activeCategory === 'Everything' && !searchTerm.trim()
-  const stackTools = filteredTools.filter((t) => t.tag === 'In my stack')
+  const stackTools = filteredTools.filter((t) => t.tag === 'In our stack')
   const worthTools = filteredTools.filter((t) => t.tag === 'Worth knowing')
 
   return (
@@ -357,11 +333,16 @@ export function BankeromLearnPage() {
       linkEyebrow
       enableBankeromMeta
       metaDescription={bankeromLearnMetaDescription}
-      title={
-        <>
-          <h1 className="page-title">The AI tools in my stack</h1>
-          <p className="bankerom-learn-subhead">What I actually use, organized so you can find what fits your work. More honest picks get added as I test them.</p>
-        </>
+      hero={
+        <div className="hero hero--page">
+          <div className="wrap">
+            <div className="hero-copy">
+              <p className="bk-kicker">Learn</p>
+              <h1>AI tools we use.</h1>
+              <p>Short notes, playbooks, and a quiz to pick a starting stack.</p>
+            </div>
+          </div>
+        </div>
       }
     >
       <motion.div variants={fadeUp}>
@@ -402,7 +383,7 @@ export function BankeromLearnPage() {
 
       <motion.section className="bankerom-quiz-section bankerom-quiz-section-prominent" variants={fadeUp}>
         <h2 className="bankerom-quiz-heading">Not sure where to start?</h2>
-        <p className="bankerom-quiz-intro">Answer a few quick questions and I'll point you to two or three tools from this list worth trying first.</p>
+        <p className="bankerom-quiz-intro">Answer two questions and we will point you to a few tools worth trying first.</p>
 
         {!showQuiz ? (
           <button type="button" onClick={() => setShowQuiz(true)} className="btn">
@@ -430,7 +411,7 @@ export function BankeromLearnPage() {
                 number={2}
                 question="How much time do you want to spend learning a new tool?"
                 options={[
-                  'Just tell me the one',
+                  'Just recommend one',
                   'A weekend',
                   'However long it takes',
                 ]}
@@ -459,8 +440,8 @@ export function BankeromLearnPage() {
       {showGrouped ? (
         <>
           <motion.div variants={fadeUp}>
-            <h2 className="bankerom-learn-group-heading">In my stack</h2>
-            <p className="bankerom-learn-group-desc">Tools I personally use and stand behind.</p>
+            <h2 className="bankerom-learn-group-heading">In our stack</h2>
+            <p className="bankerom-learn-group-desc">Tools we use and stand behind.</p>
           </motion.div>
           <motion.div
             className="bankerom-tool-grid"
@@ -475,7 +456,7 @@ export function BankeromLearnPage() {
           </motion.div>
           <motion.div variants={fadeUp}>
             <h2 className="bankerom-learn-group-heading">Worth knowing</h2>
-            <p className="bankerom-learn-group-desc">Honest recommendations I have not personally adopted yet.</p>
+            <p className="bankerom-learn-group-desc">Recommendations we have not adopted yet.</p>
           </motion.div>
           <motion.div
             className="bankerom-tool-grid"
@@ -571,7 +552,7 @@ function ToolCard({ tool, compact = false, defaultExpanded = false }) {
             aria-controls={panelId}
             onClick={() => setExpanded((v) => !v)}
           >
-            {expanded ? 'Hide how I use it' : 'How I use it'}
+            {expanded ? 'Hide how we use it' : 'How we use it'}
           </button>
           <AnimatePresence initial={false}>
             {expanded && (
@@ -613,9 +594,9 @@ function BankeromTopStack() {
 
   return (
     <motion.section className="bankerom-top-stack" variants={fadeUp} aria-labelledby="bankerom-top-stack-heading">
-      <h2 id="bankerom-top-stack-heading" className="bankerom-top-stack-heading">Start here — my daily stack</h2>
+      <h2 id="bankerom-top-stack-heading" className="bankerom-top-stack-heading">Start here</h2>
       <p className="bankerom-top-stack-desc">
-        Five tools I use constantly. Expand any card for a short playbook; open the tool only when you&apos;re ready.
+        Five tools we use constantly. Expand a card for a short playbook.
       </p>
       <div className="bankerom-top-stack-grid">
         {tools.map((tool) => (
@@ -720,10 +701,10 @@ const speakingEvents = [
   },
   {
     id: 'democracy-tech-2026',
-    title: 'Democracy Tech 2026 Demo Day',
+    title: 'Democracy Tech 2026',
     shortDescription: 'Democracy Tech Champion - Claro',
     location: 'Democracy Tech Event 2026',
-    description: 'Participated in the Democracy Tech 2026 Demo Day as a champion, showcasing innovation in democracy and technology with the support of Claro.',
+    description: 'Participated in Democracy Tech 2026 as a champion, showcasing innovation in democracy and technology with the support of Claro.',
     photos: [
       '/bankerom/speaking/democracy-tech-2026-1.jpg',
     ],
@@ -1210,7 +1191,7 @@ function SpeakingAndTeaching() {
     <motion.section id="bankerom-speaking" className="bankerom-service bankerom-speaking-section" variants={fadeUp}>
       <ServiceHeading number="05">Speaking and teaching</ServiceHeading>
       <p className="bankerom-service-body">
-        Chuol has taught, presented, and spoken beyond one on one client work. That includes developing a full 16 week AI and Indigenous Innovations course at Navajo Technical University, in partnership with UC Berkeley and structured around the Diné Philosophy of Education, designed for student capstone work grounded in Indigenous innovation. He has also presented on generative AI at the North American Nuer Christian Youth conference and demoed platforms like Thok Nath to community learners.
+        We teach, present, and speak beyond client builds. That includes a 16-week AI course at Navajo Technical University with UC Berkeley.
       </p>
 
       <div className="bankerom-events-grid">
@@ -1335,7 +1316,7 @@ function ProjectCard({ example, featured = false }) {
         <div className="bankerom-example-content">
           <div className={(featured || example.metric) ? 'bankerom-example-header' : undefined}>
             <h3 className="bankerom-example-title">{example.name}</h3>
-            {featured && <span className="bankerom-demo-day-badge">Demo Day winner</span>}
+            {featured && <span className="bankerom-demo-day-badge">SCET Pitch Winner</span>}
             {!featured && example.metric && (
               <span className="bankerom-example-metric">{example.metric}</span>
             )}
@@ -1381,23 +1362,30 @@ export function BankeromServicesPage() {
       documentTitle="Services"
       metaDescription={bankeromMetaDescription}
       linkEyebrow
-      title={
-        <>
-          <p className="bankerom-eyebrow">Services</p>
-          <h1 className="projects-section-title bankerom-mission-title">
-            <span className="bankerom-hero-accent">AI and data built for real context,</span>{' '}
-            <em>not demos.</em>
-          </h1>
-        </>
+      hero={
+        <div className="hero hero--page">
+          <div className="wrap">
+            <div className="hero-copy">
+              <p className="bk-kicker">Services</p>
+              <h1>Tools and AI, in production.</h1>
+              <p>Software and AI, built with your team.</p>
+              <div className="row">
+                <Link
+                  to={bankeromContactUrl({ interest: 'Not sure yet', subject: 'Bankerom project inquiry' })}
+                  className="btn"
+                  onClick={() => trackBankeromCta('hero')}
+                >
+                  Get in touch
+                </Link>
+                <Link to="/projects" className="btn ghost">
+                  See projects
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       }
     >
-      <motion.div className="bankerom-intro-text" variants={fadeUp}>
-        <p>
-          Full detail on consulting, web builds, workshops, and speaking — the long-form view behind the{' '}
-          <Link to="/bankerom#packages">package ladder on the home page</Link>.
-        </p>
-      </motion.div>
-
       <motion.div variants={fadeUp}>
         <BankeromPrimaryNav />
       </motion.div>

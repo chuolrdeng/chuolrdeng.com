@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { BankeromLogo } from './BankeromLogo'
 import { bankeromContactUrl, bankeromScorecardContactUrl } from './contactUrl'
 import { contactInterestForPkg, saveBankeromLeadDraft } from './leadDraft'
 import {
@@ -29,7 +30,6 @@ import {
   trackScorecardDownload,
   trackScorecardStart,
 } from '../analytics'
-import { HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW } from '../siteFlags'
 
 const PanelContext = createContext(null)
 
@@ -60,7 +60,9 @@ function PanelShell({ onClose, children, titleId }) {
   return (
     <div id="bk-panel" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <div className="pbar">
-        <b className="logo">Bankerom</b>
+        <span className="logo">
+          <BankeromLogo />
+        </span>
         <button type="button" className="exit" ref={closeRef} onClick={onClose}>
           Close
         </button>
@@ -89,6 +91,16 @@ function CasePanelBody({ caseKey, onClose }) {
       <div className="case">
         <h2 id={titleId}>{c.t}</h2>
         <p className="lede">{c.s}</p>
+        {c.image ? (
+          <div className="case-shot">
+            <img src={c.image} alt="" />
+          </div>
+        ) : null}
+        {c.href ? (
+          <a className="case-live" href={c.href} target="_blank" rel="noopener noreferrer">
+            Visit the live site →
+          </a>
+        ) : null}
         <dl>
           <dt>The problem</dt>
           <dd>{c.p}</dd>
@@ -169,14 +181,12 @@ function QuizPanel({ onClose }) {
         ))}
         {result.answers[3] <= 1 ? (
           <p>
-            <b>Note:</b> your privacy and consent answer suggests starting with a risk review, which the audit
-            covers.
+            <b>Note:</b> start with a risk review. The discovery sprint covers it.
           </p>
         ) : null}
         <h3 style={{ fontSize: '26px', margin: '32px 0 6px' }}>Suggested start: {offer.n}</h3>
         <p className="lede" style={{ margin: '0 0 20px' }}>
-          {offer.d} {offer.t}
-          {HIDE_BANKEROM_PRICING_FOR_SCHOOL_REVIEW ? '.' : `, ${offer.p.toLowerCase()}.`}
+          {offer.d} {offer.t}.
         </p>
         <div className="field">
           <input
@@ -236,7 +246,7 @@ function QuizPanel({ onClose }) {
     <PanelShell onClose={onClose} titleId={titleId}>
       <h2 id={titleId}>AI readiness scorecard</h2>
       <p className="lede">
-        Question {index + 1} of {bankeromQuizQuestions.length}. No right answers, just an honest picture.
+        Question {index + 1} of {bankeromQuizQuestions.length}.
       </p>
       <ProgressBar step={index} total={bankeromQuizQuestions.length} />
       <h3 style={{ fontSize: '26px', marginBottom: '12px' }}>{q[0]}</h3>
